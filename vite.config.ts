@@ -83,10 +83,14 @@ export default defineConfig({
 				// '*' is every page the crawler finds from the home page (the default).
 				// /logos.svg is only used by <use href>, and nothing links to /sitemap.xml
 				// (search engines are told about it), so the crawler finds neither.
-				entries: ['*', '/logos.svg', '/sitemap.xml']
-				// A route nobody links to fails the build (SvelteKit's default for
-				// handleUnseenRoutes). Until the first post was published, /blog/[slug] and
-				// /blog/tags/[tag] had no pages in a build and needed an exception.
+				entries: ['*', '/logos.svg', '/sitemap.xml'],
+				// A route nobody links to fails the build (SvelteKit's default). The homelab
+				// section has no published posts yet, so in a build these two have no pages.
+				// Delete this once the first one is published (the blog needed the same).
+				handleUnseenRoutes: ({ routes, message }) => {
+					const empty = ['/homelab/[slug]', '/homelab/tags/[tag]'];
+					if (routes.some((route) => !empty.includes(route))) throw new Error(message);
+				}
 			}
 		})
 	],

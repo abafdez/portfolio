@@ -56,3 +56,8 @@ All four only make sense once `feat/mdsvex` is merged. Each has an `.es.md` with
 
 - `2026-11-27-components-as-directives`: what directives are, and every one the site has (`:kbd`, `:::details`, `:::compare`, mdsvex's steps, tabs and toc), each used in the post itself; the `keys` trick; what GitHub and Obsidian show. No links to drafts. Needs `feat/mdsvex` and `feat/directives` merged.
 - `2026-11-27-live-demos-in-posts`: ` ```svelte run ` blocks, `run=client`, `:::demo`, and the CMS preview's sandboxed frame (opaque origin, CORS from `null`, the hostile-demo test, the `parent` surprise). No links to drafts. Same branches.
+
+## The homelab section, 2026-11-29 (branch `feat/homelab`)
+
+- `2026-11-29-a-code-sample-that-named-my-drafts`: the drafts plugin changed its marker inside a published code sample, the fix, and searching a build's output. No links to drafts, no cover, `.es.md` with `reviewed: false`. **Publish after the fix is live.**
+- The homelab posts have their own list: [homelab-series.md](homelab-series.md).

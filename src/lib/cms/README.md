@@ -25,7 +25,7 @@ Sveltia keeps the token in the browser's storage for `abafdez.github.io`, which 
 
 ## The content it edits
 
-- `content/blog/{published,drafts}/<slug>/<slug>.md`, and `content/bitacora/<slug>/<slug>.md` (the dev log): one folder per entry, its images next to it, written `![alt](./diagram.png)`.
+- `content/blog/posts/<slug>/<slug>.md`, `content/homelab/<slug>/<slug>.md` (the same fields), and `content/bitacora/<slug>/<slug>.md` (the dev log): one folder per entry, its images next to it, written `![alt](./diagram.png)`.
 - `<slug>.es.md` next to the English file: the Spanish version, with only the words in its frontmatter (`title`, `description`, `cover` (the cover's alt text), `reviewed`).
 - Directives for components: `::yt[…](…)`, `::video[…](…)` (fields checked by `src/lib/blocks.ts`), and `:kbd`, `:::details`, `:::compare`, `:::tabs`, `:::steps`, `::toc`, written by hand (`content/blog/posts/README.md`).
 - `content/awesome/<slug>.yaml`: the Awesome lists, a folder collection (New makes a list, its file name from the English title), every text `{ en, es }`, an icon picked with the icon picker.

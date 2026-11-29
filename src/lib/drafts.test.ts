@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
-import { draftFolders, excludeDrafts, marker } from './drafts.ts';
+import { draftFolders, excludeDrafts, isMarkdown, marker } from './drafts.ts';
 
 describe('excludeDrafts', () => {
 	const code = `import.meta.glob(['/content/blog/posts/*/*.md', ${marker}], { eager: true });`;
@@ -22,6 +22,17 @@ describe('excludeDrafts', () => {
 	test('replaces every marker in the file', () => {
 		const twice = `${code}\n${code}`;
 		expect(excludeDrafts(twice, ['/content/x']).match(/!\/content\/x\/\*\*/g)).toHaveLength(2);
+	});
+});
+
+describe('isMarkdown', () => {
+	test.each([
+		['/content/blog/posts/a/a.md', true],
+		['/content/blog/posts/a/a.es.md?raw', true],
+		['/src/lib/content.ts', false],
+		['/src/routes/blog/[slug]/+page.ts', false]
+	])('%s: %s', (id, expected) => {
+		expect(isMarkdown(id)).toBe(expected);
 	});
 });
 
