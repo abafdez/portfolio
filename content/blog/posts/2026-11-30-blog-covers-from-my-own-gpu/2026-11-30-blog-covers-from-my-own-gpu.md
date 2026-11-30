@@ -200,6 +200,8 @@ They look like one set, and the titles I checked are spelled correctly. None has
 
 **The batch also stopped twice.** My script stops after an image if Windows has promised more than 52 GB of memory to programs, and it did. The first time, I was also running a dev server and a browser. The second time it stopped after just one image, with SwarmUI's Python process using 23 GB on its own. Asking SwarmUI to free its memory, with an API call, brought the total down from 47.9 to 29.0 GB, and the rest of the batch finished with a peak of 51.9 GB. The model still needs a lot of memory at this size, so there isn't much room for anything else.
 
-## What's next
+## What happened next
 
-Next come the titles: straight, and narrow enough for the square crop. Then the shared part of the prompt becomes a SwarmUI preset, with `{value}` where each post's scene goes, and a script makes the covers. I'll still look at every one before it goes up.
+The next morning, I looked at the 24 covers again and **dropped this style**. They looked like one set, but they were too cartoonish, and said much less than my older covers. The tests still paid off. The model, the memory limits, the two components and most of what I learned about prompts are still part of how I make covers.
+
+There are two more posts. [The first](./2026-11-30-fewer-things-clearer-titles) is about finding a new style, with a calmer background and titles you can read. [The second](./2026-11-30-covers-that-change-with-the-theme) shows how one cover can change with the site's theme. I also stopped making covers at 2048 × 1152. My site never shows one wider than 1600 px, so I now make them at almost exactly that size.

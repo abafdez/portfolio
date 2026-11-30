@@ -12,7 +12,8 @@ Rewritten 2026-11-29: **SwarmUI on Windows** replaces the first plan (ComfyUI in
 
 ## What a cover must be
 
-- **The house style** (the 57 published covers): dark navy background; **one isometric 3D object or scene in the middle** that explains the post; glowing cyan, orange and magenta; small UI panels, icons and connecting lines around it. Most have a big title above and below (cyan on top, orange underneath) and a small white subtitle.
+- **The original covers** (57, corrected on 2026-11-30: this used to say "one isometric 3D object", and that mistake led to the toy style in rounds 1 to 5): most of the ones looked at again (12) are **neon infographics** that show how something works, with connected steps, interface panels, icons, arrows and short labels. Only two of the 12 are clearly isometric scenes. They use dark navy with cyan, orange and magenta. Most have a big, bold, condensed title above and below, and a small white subtitle.
+- **What new covers need (Alfonso, 2026-11-30):** as much information as the originals, and nothing cartoonish. Isometric is fine. They should have a style of their own.
 - **The small text is a weak point:** many labels inside the old pictures are filler. New covers should have few or none.
 - **The shape:** most are square art on a blurred or plain 16:9 background. New ones can be 16:9 from the start, with **everything important inside the middle square**, because cards crop to it.
 - **The site's rules:** `cover.avif` (quality 70 or more) in the post's folder, 16:9, at least 1600 × 900, with `cover:` alt text in both languages.
@@ -181,6 +182,117 @@ All with Typnosis 0.8 + Detail Slider +0.5, on the minigames post.
 The full prompt (`{value}` is the scene, `{top}` and `{bottom}` the title lines):
 
 > A realistic isometric 3D render of chunky, rounded miniature models, like a collectible toy set. One continuous dark navy scene fills the whole wide image from edge to edge. {value} The camera looks down from a high three-quarter isometric angle. The subject is centred, sits slightly below the middle of the frame and fills a little under half of the frame height. Its whole outline, from top to bottom, is visible near the centre of the image, with the title lines directly above and below it. Exactly two small floating glass panels hover very close to the subject, one on the left and one on the right, joined to it by thin glowing cyan lines; each panel is a smooth, blank, unmarked sheet of translucent glass. The background is a deep navy blue with a soft blue glow behind the subject and a faint fine grid on the floor that fades into the dark edges. Large soft cyan light from the left wraps around every shape, strong warm orange light from the right fills the front faces, and a few small magenta accents add contrast. The subject is brightly lit and stands out clearly from the background. Thick solid shapes with wide rounded edges, matte painted plastic and frosted glass with visible fine surface texture, smooth shading, soft contact shadows and gentle reflections on the floor. Above the subject, one line of large, thick, rounded 3D letters in glowing cyan reads "{top}". Below the subject, one line of slightly smaller, thick, rounded 3D letters in glowing orange reads "{bottom}". Both lines are straight, centred, compact and the same width. They use small letters, and each line is no wider than the subject itself. Every letter of the top line is cyan, and every letter of the bottom line is orange. The top line floats just in front of the top edge of the subject, high enough that only the bottoms of its middle letters touch it and only dark background shows above and behind the rest of the letters. The bottom line stands on the floor in front of the scene. Every letter is complete, in front of everything else and easy to read. These two lines are the only lettering; every other surface is plain and unmarked.
+
+### Round 6, new styles (2026-11-30)
+
+**Alfonso dropped the toy style from rounds 1 to 5** (too cartoonish, with too little information), so its 24 covers are no longer candidates. Alfonso also said unclear licences shouldn't rule out models or LoRAs while we're experimenting.
+
+Each cover is now planned as a diagram of its post with a few short labels, and the scene stays the same in every style. Round 6 made 50 images with seed 1001. The exact prompts are in [cover-styles.json](cover-styles.json).
+
+- **Five styles without LoRAs (15 images at 1344 × 768):** neon infographic, isometric tech, dark blueprint, poster, and "half drawn, half built". **The prompt adds the information, not a LoRA.** All five are dense and none looks like a toy. Titles are correct, but small labels sometimes aren't. The glob poster repeats its own art at the sides.
+- **Claude's pick: "half drawn, half built".** Phosphor-green blueprint lines on the left turn into a real machine lit in amber on the right, and the title changes with them. It matches the site's blueprint grid and green theme. **Alfonso hasn't chosen yet.** Isometric tech is second.
+- **Ostris' style reference LoRA (9 images; 1 or 2 original covers as references, strength 1.0, `enablereferencelatents: index_timestep_zero`):** works in SwarmUI without custom nodes, but the images are worse than the plain prompts. It copies words from the references ("FORM VALIDATTION", "CARDS TO PAGE"), garbles titles and takes about twice as long. Lower strengths and references without text weren't tested.
+- **Other LoRAs (20 images, glob and least privilege; no loading warnings):** Neon Wireframe 0.4 gives the drawing brighter lines. CircuitCraft 0.5 adds the most detail and a circuit board floor, but more label mistakes. Detail Slider +1 makes the machines crisper, and its labels are clearer. Golden Blueprint 0.6 loses some of the green-to-amber contrast. At 1.0, it's finer but fainter in the blueprint style. Geometric Engraving 0.8 makes good technical drawings, but one title became a serif font.
+- **Final size (6 images at 2048 × 1152, "half drawn, half built"):**
+  - **Neon Wireframe 0.4 + Detail Slider +0.5 (Claude's pick):** straight, clear titles that fit the square crop, and strong contrast at 192 px.
+  - **CircuitCraft 0.3 + Detail Slider +0.5:** more realistic machines, but some titles tilt, "FOR WORKFLOWS" touches the crop's edges, and glob has two orange files instead of one.
+- **To fix:** small labels can be wrong, repeated or on the wrong part (Neon Wireframe puts "DEPLOY" on the write machine). Measurement lines repeat labels or contain made-up text. The minigames aren't very accurate. The square crop cuts the outer parts of the diagrams. Next, try fewer labels, ask for measurement lines without text, and keep the main parts in the middle half. If labels still aren't reliable, leave them blank and add them with a script.
+- **Not tested:** other seeds, more posts with the final settings, Neon Circuit Diagram and Techno Trash (not found in the LoRA folder), Qwen, Z-Image and MOSS.
+- **Speed and memory:** at 1344 × 768, usually 13 to 35 s (50 to 96 s with a reference, up to 163 s when the model loads). At final size, 38 to 66 s, and 129 s for the first. Some images were slower than in earlier rounds, with about 2 GB of free RAM throughout. Committed memory peaked at 49.5 of 55.9 GB, below the 52 GB limit.
+
+### Round 7, isometric hardware with solid titles (2026-11-30)
+
+**Alfonso's feedback on round 6:** "half drawn, half built" would be lazy on every cover, so keep it for special posts. Use one style everywhere: round 6's isometric tech look, with the calmer background of "half drawn, half built". **The titles matter most:** they should stay part of the scene, but not share the machines' neon colours.
+
+Round 7 used no LoRAs, seed 1001 and 1344 × 768. It tested glob, UTF-8, light theme and minigames. The exact prompts for the final 24 images are under `round7` in [cover-styles.json](cover-styles.json).
+
+- **Title wording (5 test images before the final 24):** "large letters standing on the floor" tilted the title and put it behind the machine. "Large solid 3D letters that belong to the scene" made it huge, also behind the machine. **What worked:** one line "at the top", one "at the bottom", both "in front of everything else", and made of a solid material that doesn't glow. Some lines still follow the machine's angle or touch it.
+- **Palettes (6 × 4 posts = 24 images; all title lines look correct).** Each was also checked as a small card in colour and in grey. A title that still stands out in grey doesn't depend on its colour.
+  - **Ivory + teal, with an orange key part:** one of the two clearest in grey, and the calmest. **Claude's pick.**
+  - **White + phosphor green:** just as clear, and it matches the site's theme. The machines are the darkest.
+  - **Lime + violet:** the strongest colour contrast, but it makes the machines look more like plastic.
+  - **Yellow + steel:** strong in colour, weaker in grey.
+  - **Vermilion + silver:** good in colour, but almost the same grey as the machine, so it's out.
+  - **Ice + copper:** lovely machines, but the glass letters let the machine show through, so it's out.
+- **To fix:** there's less information than in round 6, because each scene is now one compact machine with few labels. The key colour doesn't always reach the right part (in ivory + teal, glob's orange covers several cards). Small labels are hard to read. Glob's gauge doesn't point far to the right, and the minigames are still simple.
+- **Not tested:** other seeds, the final size, or LoRAs with this style.
+
+### Round 8, ivory, teal neon and one green detail (2026-11-30)
+
+**Alfonso chose ivory + teal from round 7**, with visible teal neon and phosphor green, instead of orange, for the detail that catches the eye. Round 8 made 20 images without LoRAs, using round 7's four posts. The exact prompts are under `round8` in [cover-styles.json](cover-styles.json).
+
+- **First version (8 images, seeds 1001 and 2002):** naming where the neon goes (edge strips, cable cores, glass edges) makes the teal clearly visible. Round 7 had asked for "small, dim" lights. Each machine is now a sequence of 5 or 6 parts, so there's much more information and the background stays empty. But calling something "the key part" and setting its colour later doesn't work: the green landed on the wrong parts, and some titles turned greenish.
+- **Second version (8 images, same seeds):** **describe the green on the object itself, where the scene first mentions it, and nowhere else.** It's on the right idea in 7 of 8 images (Glob shows a block of cards instead of one; Light Theme's display is teal with seed 1001). "Warm ivory white, like piano keys" under "neutral white studio light" fixed the titles. The games are easy to recognise. Plain "phosphor green" looks too much like the teal.
+- **Final size (4 images at 2048 × 1152):** "bright yellowish phosphor green, the colour of fresh lime" is clearly different from the teal, but closer to lime yellow than the site's green. Glob has one green card, UTF-8 a green key and Light Theme a green display. Minigames' ball stayed white.
+- **To fix:** titles tilt with the machine in 3 of the 4 final images, though they were straighter in most of the small ones. A different size gives a different image, even with the same seed, so a good small draft doesn't carry over. The square crop cuts off the "I" in UTF-8's "IS", and the titles in Light Theme and Minigames touch its edges. Glob repeats its labels, and its gauge still doesn't point far right. The machines are still wide rows, though the prompt asks for a compact group.
+- **Next idea: choose a small draft, then enlarge that same image** (SwarmUI's refiner/upscale, or image to image with low creativity). This should keep the layout, so we can make several cheap drafts (about 13 s each) and only enlarge the best. Not tested.
+- **Memory:** the small runs peaked at 51.3 and 51.5 GB. At final size, the script cancelled the second image at 52.4 GB, so **the cancel works**. Clearing memory before each of the other three kept them at 50.2 to 50.4 GB, but each took 106 to 116 s. That's fine for a few images, not for a batch.
+
+### Round 9, the final size, front-facing titles and colours for the masks (2026-11-30)
+
+**Alfonso's decisions:** no AI upscaling or refining (both changed the text and swapped objects, and upscaling needs another model). Titles always face the front, and small overlaps are fine. The scripts live in the repo, so Alfonso can make covers without Claude: **`pnpm covers`** ([guide](../scripts/covers/README.md)). The current prompts are in [covers.yaml](../scripts/covers/covers.yaml).
+
+- **Size:** 1600 × 912, trimmed to 1600 × 900. The site never shows a cover wider than 1600 px, so nothing is upscaled. The first image took 98 s and the others 17 to 26 s. Memory peaked at 48.2 GB.
+- **Titles:** "not part of the isometric perspective… like the title on a film poster" kept them level and facing the front in all 20 images (12 colour tests and 8 drafts). One was misspelt ("THEMEE"), and two of the eight drafts had titles too big for the card.
+- **Colours for the masks** (12 images: 4 pairs × 3 posts, seed 1001; the hues of pixels with chroma over 0.06):
+  - **Magenta + lime wins:** 310° to 340° and 100° to 120°, and no other 10° step reached 1%. The glass stays colourless.
+  - Teal + lime: extra blue in one image (21% of its coloured pixels) and greenish glass.
+  - Blue + lime: separate, but the light is dark.
+  - Magenta + cyan: the hues vary too much from one image to the next (the magenta goes from 310°, past 0°, to 20°).
+  - The ivory titles kept almost the same colour with all four pairs (chroma 0.014 to 0.020).
+- **Covers for the two new posts:** four drafts each with brighter neon. Claude picked seed 1003 for both, because the machines are compact and fit the card. **Alfonso can change them** with `pnpm covers use`.
+
+## Covers that follow the site's theme (built on 2026-11-30)
+
+**What was built** (the trial below came first; the Devlog is `2026-11-30-covers-that-follow-the-theme`):
+
+- **`cover.avif` is the finished cover in Phosphor's colours**, not a grey base, so it's also the fallback, the link preview and the CMS image. Phosphor doesn't need the colour layers or the detail mask. It only loads the neon mask for the glow. The trade-off: where a mask is partly transparent, a little green shows through. It's visible in the faintest reflections in Rosé Pine and Gruvbox.
+- **Masks:** 16 to 21 KB a pair (34 to 36 KB in the trial). Chroma ranges that were too wide cut the leftover purple from 4.5–5.2% to 0.14–0.15%, but made the floor glow. Now `masks.ts` uses the narrower ranges and turns faint traces grey instead, which leaves 0.14–0.16% without the glow.
+- **Checked in Chromium (dev):** theme changes, dark colours in light mode, blocked masks, print, forced colours, reduced motion, the glow stopping, the demo, 320 px and no JavaScript, with no console errors. **Not checked:** Firefox, Safari, the card-to-page animation, Lighthouse, or `/blog` with many themed cards.
+
+**The trial, before it was built:**
+
+**Alfonso's colours after round 8:** phosphor green for the light strips and cables, and teal for the detail that catches the eye (the other way round from round 8). Alfonso also asked whether the accents could match the site's themes, without generating more images.
+
+**They can, and it also makes that swap on the round 8 covers.** Krea's colours only need to show where the accents are. CSS sets the final colours:
+
+1. **Split each cover once** (sharp, per pixel, in OKLCH) into a **base** with the accents turned grey (same luma, 0.2126/0.7152/0.0722), a **neon mask** and a **detail mask**. The edges of each range are soft (smoothstep). The trial used:
+   - Neon: hue 170 to 235 (15° soft edges), chroma fading in from 0.012 to 0.045.
+   - Detail: hue 104 to 128 (6° soft edges), chroma fading in from 0.07 to 0.13.
+2. **Put two coloured layers over the base:** `mask-image` is the mask's alpha channel, and `mix-blend-mode: color` keeps the base's light and shadow. The wrapper needs `isolation: isolate`.
+3. **Use the theme's tokens:** `--brand` for the neon and `--code-type` for the detail. In Phosphor they're the green and teal Alfonso asked for. The covers are always dark, so use the tokens' dark values in light mode too (`data-theme="dark"` on the wrapper may be enough, since `tokens.css` and the themes set the tokens again on `[data-theme]`; not tested on the site).
+
+**Trial:** Light Theme and Glob from round 8, in Chromium, with the dark values of all seven themes. It was a separate test page, not the site. Every theme's colours were clear, and the titles kept their ivory colour. At 1600 × 900, the original AVIF was 66 to 68 KB. The base (63 to 64 KB) and masks (34 to 36 KB together, 800 × 450 WebP) were 97 to 100 KB in total, about 50% more. The detail mask is only 1 to 2 KB. The neon mask could probably be smaller.
+
+**To watch for:**
+
+- **The masks follow colour, not objects.** Glob's teal glass becomes part of the neon, so whole blocks change colour. Small green details outside the detail range (circuit boards, small lights, edges) keep their own colour. Colours that are further apart and used nowhere else would make cleaner masks, like a green screen. **The generated colours don't have to be the final ones.**
+- **Some theme pairs are close:** Gruvbox's orange and yellow, and Tokyo Night's blue and cyan. Rosé Pine's neon is muted. A pair of cover tokens per theme could fix that.
+- **Upscaling and refining can change the colours**, so make the masks from the final image.
+- **Fixed colours where CSS can't reach:** link previews (`og:image`) and the CMS need a finished Phosphor version. Use the same image if a mask is missing or can't load; a grey base on its own would look wrong.
+- **Check on the site:** many blended cards on `/blog` (speed), the card-to-page animation, theme transitions, printing, and Firefox and Safari.
+- **The older 57 covers** use many colours, so leave them as they are.
+
+**Not worth it:** `filter: hue-rotate()` changes every colour, titles included, and can't change the two accents separately. Making a finished copy per theme needs no blending, but means seven copies of every cover at every size.
+
+## Memory: what we know and what to study
+
+Measured on 2026-11-30 with `mem.csv`, one line a second:
+
+- **Memory doesn't build up with each image.** Loading Krea adds about 20 to 22 GB of committed memory, then it levels off. Round 6's first 15 images (no LoRA) peaked at 46.2 to 47.4 GB. In round 7, the 24 final images stayed at around 50 GB, with no climb from start to end.
+- **The starting point changes.** It was 25.8, 29.5, 29.7 and 32.5 GB in four runs, each just after clearing SwarmUI's memory. The last one reached 54.1 GB and stopped. Closing some Brave pages took Brave from 6.1 to 2.0 GB and the starting point to 26.7 GB. SwarmUI's Python process keeps about 4.8 GB after clearing (3 GB when first checked). We haven't explained the whole increase or ruled out a small leak between runs.
+- **Why it's kept:** reloading from D: (a hard drive) takes 100 to 170 s. SwarmUI clears VRAM after 10 idle minutes and RAM after 60 (`ClearVRAMAfterMinutes`, `ClearSystemRAMAfterMinutes`). One of ComfyUI's checks tries to leave about 2 GB of RAM available. The checks we read look at RAM, not at Windows' committed memory.
+- **Pagefile:** it stayed at 24 GB even at 54.1 GB committed, so don't count on it growing in time.
+- **The test script:** records memory use by app before each run. It won't start if the starting point plus 22 GB is over 52 GB (skipped with `--keep`, when Krea is already loaded). It checks every second and cancels the image over 52 GB. The cancel worked in round 8, at 52.4 GB. The final script needs the same checks.
+
+To study later, one at a time, comparing time, VRAM and the added committed memory:
+
+1. **`--disable-pinned-memory`** in the backend's ExtraArgs. ComfyUI can pin up to 13 GB of RAM, which may explain much of the gap between 12.4 GB of files and 20 to 22 GB. VRAM reserved on Windows may explain part of it too. Neither has been measured.
+2. **A bigger pagefile** (24 to 32 GB on E:): raises Windows' limit from 55.9 to about 64 GB, but adds no RAM.
+3. **Krea and its text encoder on an SSD:** reloading would be much faster, so freeing memory more often would cost less. It won't lower the peak.
+4. **Restarting the backend** between sessions, to see if the extra memory left in Python goes away.
+
+Freeing memory after every image isn't worth it: each one would need a slow reload, and the peak would be the same.
 
 ## Writing the prompts
 

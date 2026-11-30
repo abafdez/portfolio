@@ -198,6 +198,8 @@ Parecen de la misma serie, y los títulos que he revisado están bien escritos. 
 
 **El lote también se detuvo dos veces.** Mi script se detiene después de una imagen si Windows ha prometido más de 52 GB de memoria a los programas, y eso fue lo que pasó. La primera vez, también tenía en marcha un servidor de desarrollo y un navegador. La segunda vez se detuvo tras una sola imagen, y solo el proceso de Python de SwarmUI usaba 23 GB. Al pedirle a SwarmUI por su API que liberara memoria, el total bajó de 47,9 a 29,0 GB, y el resto del lote terminó con un máximo de 51,9 GB. A este tamaño, el modelo sigue necesitando mucha memoria, así que no queda mucho espacio para nada más.
 
-## Lo siguiente
+## Qué pasó después
 
-Ahora tocan los títulos: rectos y lo bastante estrechos para el recorte cuadrado. Después, la parte común del prompt será un ajuste predefinido de SwarmUI, con `{value}` donde va la escena de cada artículo, y un script hará las portadas. Seguiré mirándolas todas antes de publicarlas.
+A la mañana siguiente volví a mirar las 24 portadas y **descarté este estilo**. Parecían de la misma serie, pero eran demasiado caricaturescas y contaban mucho menos que las antiguas. Las pruebas sirvieron igualmente: el modelo, los límites de memoria, los dos componentes y casi todo lo que aprendí sobre los prompts siguen formando parte de cómo hago las portadas.
+
+Hay dos artículos más. [El primero](./2026-11-30-fewer-things-clearer-titles) trata sobre cómo encontré un estilo nuevo, con un fondo más tranquilo y títulos que se pueden leer. [El segundo](./2026-11-30-covers-that-change-with-the-theme) explica cómo una misma portada puede cambiar con el tema de la web. También dejé de hacer portadas de 2048 × 1152. Mi web nunca muestra ninguna de más de 1600 px de ancho, así que ahora las hago casi exactamente a ese tamaño.
