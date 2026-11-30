@@ -2,19 +2,15 @@
 // the few things it can change. plugin.ts checks where each request comes from first.
 // Drafts are made by running the same command as a terminal (pnpm covers draft), in its
 // own process, so there's one way to make them and it can't slow down the dev server.
-import { spawn, type ChildProcess } from 'node:child_process';
+import { execFile, spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import {
-	loadConfig,
-	promptFor,
-	sceneProblem,
-	type Config
-} from '../../../scripts/covers/config.ts';
+import { loadConfig, promptFor, type Config } from '../../../scripts/covers/config.ts';
 import * as library from '../../../scripts/covers/library.ts';
+import { sceneProblem } from '../../../scripts/covers/scene.ts';
 import { readEntry } from '../content-files.ts';
-import type { Draft, DraftOptions, Job, Overview, Post } from './types.ts';
+import type { Alt, Draft, DraftOptions, Job, Overview, Post } from './types.ts';
 
 // A mistake in a request: its message is shown on the page.
 export class BadRequest extends Error {}
@@ -103,7 +99,13 @@ export function overview(): Overview {
 		})
 		.sort((a, b) => b.slug.localeCompare(a.slug));
 	const running = library.runningProcess() !== undefined || (kept.__covergen?.job.running ?? false);
-	return { posts, steps: config.settings.steps, job: kept.__covergen?.job, busy: running };
+	return {
+		posts,
+		bases: config.bases,
+		steps: config.settings.steps,
+		job: kept.__covergen?.job,
+		busy: running
+	};
 }
 
 // A draft's cover and masks, as `use` would make them, kept in memory: each takes about a
@@ -188,7 +190,8 @@ function start(args: string[]) {
 
 type Body = Record<string, unknown>;
 
-export const actions: Record<string, (body: Body) => void | Promise<void>> = {
+// What an action returns is its answer. Most return nothing, and the answer is the overview.
+export const actions: Record<string, (body: Body) => void | Alt | Promise<void | Alt>> = {
 	reject({ slug: name, seed: value, rejected }) {
 		const config = loadConfig();
 		const slug = postSlug(name);
@@ -204,12 +207,35 @@ export const actions: Record<string, (body: Body) => void | Promise<void>> = {
 		writeFileSync(library.retryFile, library.withPost(retryList(), slug, retry === true));
 	},
 
-	async scene({ slug: name, top, bottom, scene }) {
+	async scene({ slug: name, ...fields }) {
 		const slug = postSlug(name);
-		const next = { top: String(top), bottom: String(bottom), scene: String(scene) };
-		const problem = sceneProblem(next);
+		const text = (field: string) => String(fields[field] ?? '');
+		const next = {
+			top: text('top'),
+			bottom: text('bottom'),
+			scene: text('scene'),
+			base: text('base'),
+			object: text('object'),
+			changes: text('changes')
+		};
+		const problem = sceneProblem(next, loadConfig().bases);
 		if (problem) throw new BadRequest(problem);
 		await library.saveScene(slug, next);
+	},
+
+	// A suggestion for the alt text. Nothing is saved: the page shows it, to be checked.
+	alt({ slug: name, seed: value }) {
+		const config = loadConfig();
+		const slug = postSlug(name);
+		const seed = seedOf(config, slug, value);
+		if (!Object.hasOwn(config.covers, slug)) throw new BadRequest(`${slug} needs a scene first`);
+		if (overview().busy) throw new BadRequest('SwarmUI is busy: try again when it finishes');
+		const args = ['scripts/covers/covers.ts', 'alt', slug, String(seed), '--json'];
+		return new Promise<Alt>((resolve, reject) => {
+			execFile(process.execPath, args, { cwd: root }, (error, out, problem) =>
+				error ? reject(new Error(problem.trim() || error.message)) : resolve(JSON.parse(out))
+			);
+		});
 	},
 
 	// The cover and its alt text, together: the site fails with one and not the other.

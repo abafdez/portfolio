@@ -402,7 +402,7 @@
 
 	/* Two lights, each with its own layer. The neon always breathes, faintly and slowly
 	   (.cover-glow). Pointing at the cover, or reaching its card with the keyboard, fades
-	   in a second light (::after) to its brightest and keeps it there. One layer for both
+	   in a second light (::after) and keeps it there, below full strength: at 1 it glared. One layer for both
 	   didn't work: the loop kept changing the opacity, so how bright it got, and how
 	   suddenly, depended on where the loop was. With reduced motion there's no loop, and
 	   the second light comes on at once. */
@@ -423,7 +423,7 @@
 
 		.themed-cover:hover::after,
 		[data-morph-card]:is(:hover, :has(a:focus-visible)) .themed-cover::after {
-			opacity: 1;
+			opacity: 0.6;
 			transition-duration: 500ms;
 		}
 

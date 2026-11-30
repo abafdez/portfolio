@@ -2,8 +2,10 @@ import { describe, expect, test } from 'vitest';
 import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { readFileSync } from 'node:fs';
-import { config, configFile, pick, promptFor, sceneProblem, withScene } from './config.ts';
+import { altFrom, altPrompt } from './alt.ts';
+import { config, configFile, promptFor, withScene } from './config.ts';
 import { namesIn, withPost } from './library.ts';
+import { pick, sceneProblem, sceneText } from './scene.ts';
 import { belongs, chromaAndHue, makeCover, size, tint } from './masks.ts';
 
 const colours = config.colours[config.settings.colours];
@@ -23,7 +25,20 @@ describe('covers.yaml', () => {
 		expect(prompt).toContain(`"${config.covers[slug].bottom}"`);
 		expect(prompt).not.toMatch(/[{}]/);
 		// The scene says which object has the detail colour.
-		expect(config.covers[slug].scene).toContain('{detail}');
+		expect(sceneProblem(config.covers[slug], config.bases)).toBeUndefined();
+	});
+
+	test.each(Object.keys(config.bases))('the base "%s" has one bright object', (base) => {
+		const text = sceneText({ top: 'A', bottom: 'B', base }, config.bases);
+		expect(text.match(/\{\w+\}/g)).toEqual(['{detail}']);
+		expect(text).toContain('{detail} cube');
+	});
+
+	test('a base takes an object and changes', () => {
+		const cover = { top: 'A', bottom: 'B', base: 'hub', object: 'key', changes: 'It is old.' };
+		const text = sceneText(cover, config.bases);
+		expect(text).toContain('{detail} key');
+		expect(text.endsWith('It is old.')).toBe(true);
 	});
 
 	test('a name that is not there says which ones are', () => {
@@ -107,16 +122,55 @@ describe('changing a scene', () => {
 		expect(out).toContain(`top: "TWO: PARTS"\n    bottom: "IT'S $& FINE"`);
 	});
 
+	test('a base keeps only the fields that have text', () => {
+		const cover = {
+			top: 'A',
+			bottom: 'B',
+			scene: 'Old.',
+			base: 'hub',
+			object: ' ',
+			changes: 'C: D'
+		};
+		const out = withScene(yaml, '2026-12-01-new', cover);
+		expect(out.endsWith('    bottom: "B"\n    base: "hub"\n    changes: "C: D"\n')).toBe(true);
+	});
+
 	test('adds a new one at the end', () => {
 		expect(withScene(yaml, '2026-12-01-new', scene).startsWith(yaml.trimEnd())).toBe(true);
 	});
 
 	test('says what is wrong with one', () => {
-		expect(sceneProblem(scene)).toBeUndefined();
-		expect(sceneProblem({ ...scene, top: ' ' })).toContain('title');
-		expect(sceneProblem({ ...scene, top: 'A "B"' })).toContain('"');
-		expect(sceneProblem({ ...scene, scene: 'A cube.' })).toContain('{detail}');
-		expect(sceneProblem({ ...scene, scene: 'A {detail} {colour} cube.' })).toContain('{colour}');
+		const problem = (changed: object) => sceneProblem({ ...scene, ...changed }, config.bases);
+		expect(problem({})).toBeUndefined();
+		expect(problem({ top: ' ' })).toContain('title');
+		expect(problem({ top: 'A "B"' })).toContain('"');
+		expect(problem({ scene: 'A cube.' })).toContain('{detail}');
+		expect(problem({ scene: 'A {detail} {colour} cube.' })).toContain('{colour}');
+		expect(problem({ base: 'hub', scene: '' })).toBeUndefined();
+		expect(problem({ base: 'toString' })).toContain('toString');
+		expect(problem({ base: 'hub', object: '{neon} key' })).toContain('object');
+		expect(problem({ base: 'hub', changes: 'A {detail} key.' })).toContain('already');
+	});
+});
+
+describe('alt text', () => {
+	const cover = { top: 'DARK MODE', bottom: 'IN CSS', scene: 'A {detail} cube.' };
+
+	test('asks about the scene, without the colours Krea paints with', () => {
+		const prompt = altPrompt(cover, config.bases);
+		expect(prompt).toContain('A cube.');
+		expect(prompt).not.toMatch(/[{}]/);
+	});
+
+	test('adds the title to both languages', () => {
+		expect(altFrom('A desk with a key.  \n\n"Una mesa con una llave"\n', cover)).toEqual({
+			en: 'A desk with a key. Its title says “DARK MODE IN CSS”.',
+			es: 'Una mesa con una llave. El título dice «DARK MODE IN CSS».'
+		});
+	});
+
+	test('fails without both languages', () => {
+		expect(() => altFrom('A desk.', cover)).toThrow('A desk.');
 	});
 });
 

@@ -8,13 +8,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { palettes, defaultPalette } from '#lib/palettes.ts';
-	import type { Scene } from '../../../scripts/covers/config.ts';
+	import type { Scene } from '../../../scripts/covers/scene.ts';
 	import { currentPicture, draftPicture, getOverview, send, type Part } from './api.ts';
 	import CoverPreview from './CoverPreview.svelte';
 	import MakeDrafts from './MakeDrafts.svelte';
 	import SceneForm from './SceneForm.svelte';
 	import UseDialog from './UseDialog.svelte';
-	import type { Draft, Overview, Post } from './types.ts';
+	import type { Alt, Draft, Overview, Post } from './types.ts';
 
 	let data = $state.raw<Overview>();
 	let message = $state('');
@@ -120,7 +120,7 @@
 		);
 	}
 
-	async function use(alt: { en: string; es?: string }) {
+	async function use(alt: Alt) {
 		if (!post || !draft) return;
 		// Not through change(): the dialog shows its own problems.
 		data = await send('use', { slug: post.slug, seed: draft.seed, ...alt });
@@ -352,7 +352,11 @@
 			<div class="forms">
 				<section>
 					<h3>Scene</h3>
-					{#key post.slug}<SceneForm scene={post.scene} onsave={saveScene} />{/key}
+					{#key post.slug}<SceneForm
+							scene={post.scene}
+							bases={data!.bases}
+							onsave={saveScene}
+						/>{/key}
 				</section>
 				<section>
 					<h3>New drafts for {checked.length ? 'the checked posts' : 'this post'}</h3>
@@ -373,7 +377,7 @@
 </div>
 
 {#if using && post && draft}
-	<UseDialog {post} seed={draft.seed} onuse={use} onclose={() => (using = false)} />
+	<UseDialog {post} {draft} onuse={use} onclose={() => (using = false)} />
 {/if}
 
 <style>

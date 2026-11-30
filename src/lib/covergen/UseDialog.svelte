@@ -3,17 +3,18 @@
 	the post has. A native <dialog>: Escape closes it, and focus goes back by itself.
 -->
 <script lang="ts">
-	import type { Post } from './types.ts';
+	import { draftPicture, writeAlt } from './api.ts';
+	import type { Alt, Draft, Post } from './types.ts';
 
 	interface Props {
 		post: Post;
-		seed: number;
+		draft: Draft;
 		// Resolves once it's saved, or throws what went wrong.
-		onuse: (alt: { en: string; es?: string }) => Promise<void>;
+		onuse: (alt: Alt) => Promise<void>;
 		onclose: () => void;
 	}
 
-	let { post, seed, onuse, onclose }: Props = $props();
+	let { post, draft, onuse, onclose }: Props = $props();
 
 	// A cover from this page has the same scene, so its text is a good start. An older
 	// one shows something else: its text is only shown below, to look at.
@@ -24,7 +25,22 @@
 	// svelte-ignore state_referenced_locally
 	let es = $state(keep ? (post.alt.es ?? '') : '');
 	let saving = $state(false);
+	let writing = $state(false);
 	let problem = $state('');
+
+	// Krea's text encoder looks at the draft and its scene (scripts/covers/alt.ts).
+	async function write() {
+		writing = true;
+		problem = '';
+		try {
+			const alt = await writeAlt(post.slug, draft.seed);
+			en = alt.en;
+			es = alt.es ?? '';
+		} catch (error) {
+			problem = error instanceof Error ? error.message : String(error);
+		}
+		writing = false;
+	}
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
@@ -48,20 +64,31 @@
 )}
 	<label>
 		{label}
-		<textarea rows="3" required {lang} bind:value={get, set}></textarea>
+		<textarea rows="3" required disabled={writing} {lang} bind:value={get, set}></textarea>
 	</label>
 	{#if old && !keep}<p class="old" {lang}>Now: {old}</p>{/if}
 {/snippet}
 
 <dialog {@attach (dialog) => dialog.showModal()} {onclose} aria-labelledby="use-title">
 	<form onsubmit={submit}>
-		<h2 id="use-title">Use draft {seed}</h2>
+		<h2 id="use-title">Use draft {draft.seed}</h2>
+		<img src={draftPicture(post.slug, draft, 'cover')} alt="" />
 		<p>
 			{post.cover
 				? 'This replaces the current cover. If the old one is committed, Git still has it.'
 				: "This is the post's first cover."}
 			Say what the picture shows, with its title, for someone who can't see it.
 		</p>
+		<div class="write">
+			<button type="button" disabled={writing || saving || !post.scene} onclick={write}>
+				{writing ? 'Writing…' : 'Write it for me'}
+			</button>
+			<small role="status">
+				{writing
+					? 'The first one takes about 45 seconds, then about 4.'
+					: 'It can make mistakes: check it against the picture.'}
+			</small>
+		</div>
 		{@render field(
 			'Alt text, English',
 			'en',
@@ -83,7 +110,9 @@
 			<button type="button" onclick={(e) => e.currentTarget.closest('dialog')?.close()}>
 				Cancel
 			</button>
-			<button class="main" disabled={saving}>{saving ? 'Saving…' : 'Use this cover'}</button>
+			<button class="main" disabled={saving || writing}
+				>{saving ? 'Saving…' : 'Use this cover'}</button
+			>
 		</div>
 	</form>
 </dialog>
@@ -115,6 +144,18 @@
 	label {
 		display: grid;
 		gap: var(--size-1);
+	}
+
+	img {
+		inline-size: 100%;
+		border-radius: var(--radius-2);
+	}
+
+	.write {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--size-2);
 	}
 
 	.old {

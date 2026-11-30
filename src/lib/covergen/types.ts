@@ -1,5 +1,5 @@
 // What the picker's server (server.ts) and its page (Covergen.svelte) tell each other.
-import type { Scene } from '../../../scripts/covers/config.ts';
+import type { Bases, Scene } from '../../../scripts/covers/scene.ts';
 
 export type Draft = {
 	seed: number;
@@ -20,7 +20,7 @@ export type Post = {
 	used?: number; // the draft its cover was made from, if it's known
 	// The cover it has now. Older ones have no masks.
 	cover?: { version: string; masks: boolean };
-	alt: { en: string; es?: string }; // no es: no Spanish file
+	alt: Alt;
 };
 
 // The command being run, or the last one.
@@ -28,10 +28,14 @@ export type Job = { command: string; log: string[]; running: boolean; failed: bo
 
 export type Overview = {
 	posts: Post[];
+	bases: Bases;
 	steps: number;
 	job?: Job;
 	busy: boolean; // also when the drafts are being made from a terminal
 };
+
+// A cover's alt text. No es: the post has no Spanish file.
+export type Alt = { en: string; es?: string };
 
 export type DraftOptions = {
 	posts: string[];

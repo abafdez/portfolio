@@ -18,6 +18,9 @@ settings:
   memory:
     limit: 52 # GB of Windows' committed memory; above it the image is cancelled
     model: 22 # GB that loading Krea adds
+    encoder: 11 # GB that loading only the text encoder adds
+  # Krea's text encoder. It's also a language model that can see, so it writes the alt text.
+  encoder: qwen3vl_4b.safetensors
 
 # The colours Krea paints with. They mark where the light is: the site sets the final
 # colours with the masks, so they only need to be easy to tell apart. Magenta and lime
@@ -74,7 +77,48 @@ style:
     named above, each spelled exactly as written. All other surfaces and displays use only simple
     shapes.
 
-# One per post, by its folder name. The scene shows how the post's idea works, in 5 or 6 parts,
+# Machines that work for any post, so a cover can be just two titles. {object} is the bright
+# object: a cube, unless the post says something else. Each part is easy to name, so a
+# post's changes can say more about one ("The wide display shows a padlock.").
+bases:
+  production line: >-
+    The machine is a production line with five connected stations, read from left to right. First,
+    a tray holds a neat stack of blank cards. Second, a tall checking gate has a large round lens.
+    Third, a press has two thick metal rollers. Fourth, one single large glowing {detail} {object}
+    stands on a round metal platform. Fifth, there is a wide display.
+  workbench: >-
+    The machine is an engineer's workbench with five connected instruments. In the centre, one
+    single large glowing {detail} {object} is held by a precise metal clamp. On the left, a jointed
+    robot arm reaches towards it, next to a small rack of thin tools. On the right, a large round
+    magnifying lens stands on a jointed stand, next to a wide display. In front, a control panel
+    has a row of round knobs.
+  control desk: >-
+    The machine is a control desk with five connected sections, read from left to right. First, a
+    large lever. Second, a panel has two rows of round knobs. Third, one single large glowing
+    {detail} {object} stands in a square metal frame. Fourth, there is a wide display. Fifth, a
+    panel has a column of sliders and a round dial.
+  archive: >-
+    The machine is an automatic archive with five connected parts, read from left to right. First,
+    a tall cabinet has many small drawers, and one of them is open. Second, a robot arm on a
+    vertical rail reaches into the open drawer. Third, a flat tray holds one single large glowing
+    {detail} {object}. Fourth, a scanner has a large round lens. Fifth, there is a wide display.
+  hub: >-
+    The machine is a connection hub with five connected stations, read from left to right. First, a
+    small server rack has rows of drives. Second, a switchboard has many thick cables plugged into
+    it. Third, one single large glowing {detail} {object} stands on a low round metal platform.
+    Fourth, a panel has a keyboard and a round dial. Fifth, there are three small displays on
+    separate stands.
+
+# One per post, by its folder name. Either a base (with an object and changes, if you want):
+#
+#   2026-12-05-my-new-post:
+#     top: A SHORT TITLE
+#     bottom: IN TWO LINES
+#     base: workbench
+#     object: padlock
+#     changes: The wide display shows a key.
+#
+# or a scene of its own. The scene shows how the post's idea works, in 5 or 6 parts,
 # with one {detail} object described where it first appears, and 3 short labels at most.
 covers:
   2026-11-30-covers-that-change-with-the-theme:

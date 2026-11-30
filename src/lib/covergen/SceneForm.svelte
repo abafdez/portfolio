@@ -1,33 +1,45 @@
-<!-- A post's titles and scene, saved to covers.yaml. Made again ({#key}) for each post. -->
+<!--
+	A post's titles and scene, saved to covers.yaml. With a base machine, the titles are
+	enough. Made again ({#key}) for each post.
+-->
 <script lang="ts">
-	import type { Scene } from '../../../scripts/covers/config.ts';
+	import { sceneText, type Bases, type Scene } from '../../../scripts/covers/scene.ts';
 
 	interface Props {
 		scene?: Scene;
+		bases: Bases;
 		// Whether it was saved.
 		onsave: (scene: Scene) => Promise<boolean>;
 	}
 
-	let { scene: saved, onsave }: Props = $props();
+	let { scene: saved, bases, onsave }: Props = $props();
 
-	const empty: Scene = {
-		top: '',
-		bottom: '',
-		scene:
-			'The machine is a …, with its parts read from left to right. First, … Second, … Third, one single glowing {detail} …'
-	};
-	// svelte-ignore state_referenced_locally
-	let values = $state({ ...(saved ?? empty) });
-	const changed = $derived(
-		values.top !== saved?.top || values.bottom !== saved?.bottom || values.scene !== saved?.scene
-	);
+	// Every field as text, so the inputs have something to bind to.
+	const filled = (scene: Scene): Required<Scene> => ({
+		scene: '',
+		base: '',
+		object: '',
+		changes: '',
+		...scene
+	});
+	// A new post starts with the first base: it only needs its titles.
+	const start = (): Scene => saved ?? { top: '', bottom: '', base: Object.keys(bases)[0] };
+
+	let values = $state(filled(start()));
+	const changed = $derived(!saved || JSON.stringify(values) !== JSON.stringify(filled(saved)));
 	let saving = $state(false);
+
+	// The base's text, with the object and changes, as a scene to edit freely.
+	function editAll() {
+		const scene = sceneText(values, bases);
+		Object.assign(values, { scene, base: '', object: '', changes: '' });
+	}
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
 		saving = true;
 		// Shown as it was saved (a scene's line breaks become spaces), or left to fix.
-		if ((await onsave($state.snapshot(values))) && saved) values = { ...saved };
+		if ((await onsave($state.snapshot(values))) && saved) values = filled(saved);
 		saving = false;
 	}
 </script>
@@ -40,10 +52,43 @@
 	<p class="hint">
 		{values.top.length} and {values.bottom.length} characters. Around 13 or fewer usually fit the card.
 	</p>
-	<label>Scene <textarea rows="7" required bind:value={values.scene}></textarea></label>
-	<p class="hint">
-		5 or 6 parts. Write <code>{'{detail}'}</code> where the one bright object first appears.
-	</p>
+	<label>
+		Machine
+		<select bind:value={values.base}>
+			<option value="">Its own scene</option>
+			{#each Object.keys(bases) as name (name)}<option value={name}>Base: {name}</option>{/each}
+		</select>
+	</label>
+	{#if values.base}
+		<label>
+			Bright object (optional)
+			<input placeholder="cube" bind:value={values.object} />
+		</label>
+		<label>
+			Changes (optional)
+			<textarea rows="2" placeholder="The wide display shows a padlock." bind:value={values.changes}
+			></textarea>
+		</label>
+		<p class="hint">
+			<strong>The scene:</strong>
+			{sceneText(values, bases)}
+		</p>
+		<p class="hint">
+			Changes work best when they add to a part. To replace or remove one, edit the whole scene.
+		</p>
+		<button type="button" onclick={editAll}>Edit the whole scene</button>
+	{:else}
+		<label
+			>Scene <textarea
+				rows="7"
+				required
+				placeholder="The machine is a …, read from left to right. First, … Second, one single glowing {'{detail}'} …"
+				bind:value={values.scene}></textarea></label
+		>
+		<p class="hint">
+			5 or 6 parts. Write <code>{'{detail}'}</code> where the one bright object first appears.
+		</p>
+	{/if}
 	<button disabled={!changed || saving}>Save to covers.yaml</button>
 	{#if changed}<span class="hint">Not saved yet. New drafts use the saved text.</span>{/if}
 </form>

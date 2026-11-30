@@ -11,12 +11,14 @@
 //       --free           unload it at the end, to give Windows its memory back
 //   pnpm covers free
 //   pnpm covers use <post> <seed>
+//   pnpm covers alt <post> [<seed>]   suggests its alt text (the draft in use, unless you say)
 //
-// draft and use also take --colours (covers.yaml's pair, unless you say). A post is its
+// draft, use and alt also take --colours (covers.yaml's pair, unless you say). A post is its
 // folder name, or any part of it that matches only one in covers.yaml.
 import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
+import { altFrom, altPrompt } from './alt.ts';
 import { config, promptFor } from './config.ts';
 import * as library from './library.ts';
 import { OutOfMemory, Swarm } from './swarm.ts';
@@ -74,7 +76,9 @@ const { positionals, values } = parseArgs({
 		colours: { type: 'string', default: config.settings.colours },
 		file: { type: 'string' },
 		keep: { type: 'boolean', default: false },
-		free: { type: 'boolean', default: false }
+		free: { type: 'boolean', default: false },
+		// For the picker: alt answers with JSON.
+		json: { type: 'boolean', default: false }
 	}
 });
 const [command, ...names] = positionals;
@@ -200,14 +204,32 @@ async function use() {
 	console.log(
 		`The neon covers ${(neon * 100).toFixed(1)} % of the image, the detail ${(detail * 100).toFixed(1)} %`
 	);
-	console.log('Now write its alt text: cover: in the post, in both languages');
+	console.log('Now add its alt text (cover: in the post, in both languages).');
+	console.log(`For a suggestion: pnpm covers alt ${slug}`);
+}
+
+// Krea's text encoder stays loaded, so the next one only takes a few seconds.
+async function alt() {
+	const slug = slugOf(names[0]);
+	const seed = names[1] === undefined ? library.readState().used[slug] : Number(names[1]);
+	if (seed === undefined) throw new Error(`${slug} has no draft in use: add a seed`);
+	const file = library.draftFile(slug, values.colours, seed);
+	if (!existsSync(file)) throw new Error(`There's no draft ${file}`);
+	library.lock();
+	const image = await sharp(file).resize(1024).jpeg({ quality: 90 }).toBuffer();
+	const swarm = new Swarm();
+	await swarm.connect();
+	const cover = config.covers[slug];
+	const text = altFrom(await swarm.describe(image, altPrompt(cover, config.bases)), cover);
+	console.log(values.json ? JSON.stringify(text) : `${text.en}\n${text.es}`);
 }
 
 const commands: Record<string, () => void | Promise<void>> = {
 	list: () => console.log(Object.keys(config.covers).join('\n')),
 	draft,
 	free,
-	use
+	use,
+	alt
 };
 
 try {

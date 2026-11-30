@@ -11,8 +11,9 @@ import { fileURLToPath } from 'node:url';
 import { format } from 'prettier';
 import prettierConfig from '../../prettier.config.js';
 import { readEntry, writeEntry } from '../../src/lib/content-files.ts';
-import { configFile, pick, withScene, type Config, type Scene } from './config.ts';
+import { configFile, withScene, type Config } from './config.ts';
 import { makeCover } from './masks.ts';
+import { pick, type Scene } from './scene.ts';
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 export const drafts = path('../../.covers/');

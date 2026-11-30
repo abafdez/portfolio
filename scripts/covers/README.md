@@ -2,13 +2,20 @@
 
 The covers are made with Krea 2 Turbo in SwarmUI, on your own PC. You describe a scene, make a few drafts, and choose one. **Krea only makes the drafts.** Everything after that is ordinary code that never redraws the picture.
 
+## Quick start
+
+1. **Open SwarmUI** on Windows and wait until it's ready. The page and the commands both need it to make drafts or suggest alt text.
+2. Then use either of these:
+   - **The page:** run `pnpm dev`, leave it running, and open <http://localhost:5173/covergen>.
+   - **Only the terminal:** run `pnpm covers draft <post>`. It doesn't need `pnpm dev`.
+
 ## The picker page
 
 Run `pnpm dev` and open **<http://localhost:5173/covergen>**. It only exists in dev, and no build has it. You can do everything there except write a new post:
 
-- **Choose a cover:** see each draft as the site will show it, in any theme, with its real card in colour and grey, next to the current cover. **Use this cover** asks for the alt text, then saves the cover, its masks and the text together. The first time you open a draft, its preview takes about a second.
+- **Choose a cover:** see each draft as the site will show it, in any theme, with its real card in colour and grey, next to the current cover. **Use this cover** asks for the alt text (**Write it for me** suggests it in both languages), then saves the cover, its masks and the text together. The first time you open a draft, its preview takes about a second.
 - **Reject** hides a draft but doesn't delete it. **Retry later** adds the post to `.covers/retry.txt`. Using a cover takes its post off that list.
-- **Edit the titles and scene,** and save them to `covers.yaml`. Drafts made before the change say so (only drafts made since the picker was added).
+- **Edit the titles and scene,** and save them to `covers.yaml`. With a **base machine** you only need the two titles. Add a bright object and some changes if you like, or choose **Edit the whole scene** to write your own from it. Drafts made before the change say so (only drafts made since the picker was added).
 - **Make drafts** for the open post, or for all the posts you check in the list. Filter by **Retry** and use **Check all** for the whole retry list. Choose how many drafts, the seeds and the steps. **Next free ones** carries on from each post's highest seed. The page runs the same `pnpm covers draft` command, and shows it so you can copy it.
 - **Keys:** `←` `→` drafts, `J` `K` posts, `U` use, `X` reject, `R` retry. They don't work while you're typing.
 
@@ -19,7 +26,20 @@ The rest of this guide uses the terminal. Everything works the same way in both.
 ## Make a cover
 
 1. **Open SwarmUI.** In WSL, the commands reach it through Windows' `curl.exe`, so there's nothing to set up.
-2. **Describe the scene.** Add the post to `covers:` in [covers.yaml](covers.yaml), by its folder name (the post's folder has to exist):
+2. **Add the post** to `covers:` in [covers.yaml](covers.yaml), by its folder name (the post's folder has to exist). The quickest way is a **base machine**, which only needs two titles:
+
+   ```yaml
+   2026-12-05-my-new-post:
+     top: A SHORT TITLE
+     bottom: IN TWO LINES
+     base: workbench
+     object: padlock # optional: a cube, unless you say
+     changes: The wide display shows a simple drawing of a key. # optional
+   ```
+
+   The bases are `production line`, `workbench`, `control desk`, `archive` and `hub`. Read them under `bases:`, where you can change them or add your own. Each needs exactly one `{detail} {object}`. **Changes are added to the end of the base, so use them to say more about a part.** To replace or remove a part, write a whole scene. If you change a base, the new text is used for every post with that base, but only for new drafts.
+
+   For a machine that explains the post's own idea, write the whole scene instead:
 
    ```yaml
    2026-12-05-my-new-post:
@@ -55,7 +75,15 @@ The rest of this guide uses the terminal. Everything works the same way in both.
 
    This writes `cover.avif`, `cover-neon.webp` and `cover-detail.webp` next to the post. Changed your mind? Run it again with another seed. Commit all three files together.
 
-6. **Write the alt text:** `cover:` in the post's frontmatter, in both languages. The build fails without it.
+6. **Write the alt text:** `cover:` in the post's frontmatter, in both languages. The build fails without it. For a suggestion (it isn't saved anywhere):
+
+   ```sh
+   pnpm covers alt my-new-post      # the draft in use
+   pnpm covers alt my-new-post 1003 # or another one
+   ```
+
+   **Check it against the picture and fix the Spanish.** It's a small model: it can name parts that aren't there, and make grammar mistakes.
+
 7. **Look at it on the site:** run `pnpm dev` and try a few colour themes.
 
 ### Several posts at once
@@ -92,23 +120,31 @@ covers.yaml ──config.ts──▶ prompt ──swarm.ts──▶ draft (PNG, 
 | File                                                              | What it does                                                                                                                            |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | [covers.yaml](covers.yaml)                                        | The settings, the shared style, the colours and every scene. **Usually the only file you'll edit.**                                     |
+| [scene.ts](scene.ts)                                              | Builds a scene from its own text or a base, and checks it. The page uses it too.                                                        |
+| [alt.ts](alt.ts)                                                  | What to ask for the alt text, and how to read the answer.                                                                               |
 | [config.ts](config.ts)                                            | Reads it, and joins the style and a scene into one prompt.                                                                              |
 | [swarm.ts](swarm.ts)                                              | Asks SwarmUI for images, and cancels one if memory goes over the limit.                                                                 |
 | [masks.ts](masks.ts)                                              | Finds the two colours, makes the masks, and paints the cover in the default theme's colours.                                            |
 | [library.ts](library.ts)                                          | The drafts on disk, which ones are used or rejected, the retry list and the lock. The commands and the picker share it.                 |
 | [src/lib/covergen/](../../src/lib/covergen/)                      | The picker page: `plugin.ts` (serves it in dev and checks each request), `server.ts` (what it can do) and `Covergen.svelte` (the page). |
-| [covers.ts](covers.ts)                                            | The commands: `list`, `draft`, `free` and `use`.                                                                                        |
+| [covers.ts](covers.ts)                                            | The commands: `list`, `draft`, `free`, `use` and `alt`.                                                                                 |
 | [ThemedCover.svelte](../../src/lib/components/ThemedCover.svelte) | Puts the theme's colours over a cover on the site (styles in `global.css`, under `.themed-cover`).                                      |
 
 ### The prompt
 
-It's always the same five parts, in this order: `before`, the post's `scene`, `machine`, `titles` and `background`. **The scene is the only part that changes for each post.** These lessons took the most tests to learn:
+It's always the same five parts, in this order: `before`, the post's scene (its own, or its base with the object and changes), `machine`, `titles` and `background`. **The scene is the only part that changes for each post.** These lessons took the most tests to learn:
 
 - **Show how the idea works:** 5 or 6 connected parts, not one symbol.
 - **Say the colour where the object first appears** ("one single glowing {detail} key"). Krea puts it on the wrong things if it only comes later.
 - **Say what you want, not what you don't.** At CFG 1, a negative prompt does nothing.
 - **Use 3 short labels at most.** Krea often gets small text wrong.
 - **The titles are described as separate from the isometric scene.** Words like "standing on the floor" or "part of the scene" tilt them or put them behind the machine.
+
+### The alt text
+
+Krea only makes images, but the text encoder that reads its prompts, Qwen3-VL 4B, is a language model that can also see. `pnpm covers alt` sends it the draft and its scene through SwarmUI's ComfyUI (the `TextGenerateV2` node), and asks for one sentence in each language. [alt.ts](alt.ts) adds the titles itself, so they always match `covers.yaml`. **They might not match a misspelt draft.** There's nothing to download, and nothing leaves your PC. The same draft and scene should get the same answer.
+
+The encoder adds about 11 GB of committed memory and takes about 45 seconds to load. After that, each answer takes about 4 seconds. The 52 GB limit applies here too. It stays loaded until you run `pnpm covers free`, choose **Free the memory** or make drafts without `--keep`.
 
 ### The seed
 

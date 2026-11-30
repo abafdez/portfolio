@@ -74,8 +74,8 @@ async function answer(req: IncomingMessage, res: ServerResponse, url: URL) {
 		}
 		const name = path.slice(1);
 		if (!Object.hasOwn(server.actions, name)) return json(404, { error: 'Not found' });
-		await server.actions[name](await readBody(req));
-		json(200, server.overview());
+		const result = await server.actions[name](await readBody(req));
+		json(200, result ?? server.overview());
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
 		json(error instanceof server.BadRequest ? 400 : 500, { error: message });

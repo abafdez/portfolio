@@ -1,7 +1,8 @@
-// The page's side of the API (plugin.ts). Every change answers with the new overview.
-import type { Overview } from './types.ts';
+// The page's side of the API (plugin.ts). Every change answers with the new overview;
+// only `alt`, which changes nothing, answers with its text.
+import type { Alt, Overview } from './types.ts';
 
-async function read(response: Response): Promise<Overview> {
+async function read<T = Overview>(response: Response): Promise<T> {
 	const answer = await response.json();
 	if (!response.ok) throw new Error(answer.error);
 	return answer;
@@ -9,14 +10,16 @@ async function read(response: Response): Promise<Overview> {
 
 export const getOverview = async () => read(await fetch('/covergen/api/overview'));
 
-export const send = async (action: string, body: object = {}) =>
-	read(
+export const send = async <T = Overview>(action: string, body: object = {}) =>
+	read<T>(
 		await fetch(`/covergen/api/${action}`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(body)
 		})
 	);
+
+export const writeAlt = (slug: string, seed: number) => send<Alt>('alt', { slug, seed });
 
 export type Part = 'cover' | 'neon' | 'detail' | 'draft';
 

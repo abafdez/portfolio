@@ -31,8 +31,11 @@ const curl = (path: string, ...args: string[]) =>
 
 type Answer = { error?: string; [key: string]: unknown };
 
+// SwarmUI passes these requests on to its ComfyUI.
+const comfy = 'ComfyBackendDirect/';
+
 async function call(name: string, body: object): Promise<Answer> {
-	const [command, args] = curl(`API/${name}`, '-H', 'Content-Type: application/json', '-d', '@-');
+	const [command, args] = curl(name, '-H', 'Content-Type: application/json', '-d', '@-');
 	let out: Buffer;
 	try {
 		out = await run(command, args, JSON.stringify(body));
@@ -40,7 +43,7 @@ async function call(name: string, body: object): Promise<Answer> {
 		throw new Error(`SwarmUI didn't answer ${name} at ${url}. Is it running?`);
 	}
 	const answer: Answer = JSON.parse(out.toString());
-	if (answer.error) throw new Error(`SwarmUI (${name}): ${answer.error}`);
+	if (answer.error) throw new Error(`SwarmUI (${name}): ${JSON.stringify(answer.error)}`);
 	return answer;
 }
 
@@ -61,9 +64,9 @@ export class Swarm {
 	#session = '';
 
 	async connect() {
-		this.#session = String((await call('GetNewSession', {})).session_id);
+		this.#session = String((await call('API/GetNewSession', {})).session_id);
 		// A missing model must stop us here: SwarmUI could use another one.
-		const { files } = await call('ListModels', {
+		const { files } = await call('API/ListModels', {
 			session_id: this.#session,
 			path: '',
 			depth: 8,
@@ -76,12 +79,12 @@ export class Swarm {
 
 	// Cancels the image being made.
 	async interrupt() {
-		await call('InterruptAll', { session_id: this.#session, other_sessions: false });
+		await call('API/InterruptAll', { session_id: this.#session, other_sessions: false });
 	}
 
 	// Unloads the models. The next image loads them again (about 100 s from a hard drive).
 	async free() {
-		await call('FreeBackendMemory', {
+		await call('API/FreeBackendMemory', {
 			session_id: this.#session,
 			system_ram: true,
 			backend: 'all'
@@ -89,23 +92,93 @@ export class Swarm {
 		await seconds(8);
 	}
 
-	// Frees the memory and checks that the model fits under the limit.
-	async makeRoom() {
+	// Frees the memory and checks that a model (Krea, unless it says) fits under the limit.
+	async makeRoom(model = config.settings.memory.model) {
 		await this.free();
-		const { limit, model } = config.settings.memory;
+		const { limit } = config.settings.memory;
 		const now = await committed();
 		if (now === undefined) return;
-		console.log(`Memory: ${now.toFixed(1)} GB committed, about ${model} GB more for the model`);
+		console.error(`Memory: ${now.toFixed(1)} GB committed, about ${model} GB more for the model`);
 		if (now + model > limit)
 			throw new Error(`Not enough room under ${limit} GB: close some apps and try again`);
 	}
 
-	// Makes one image (a PNG). Checks the memory while it's made, and cancels above the limit.
-	async image(prompt: string, seed: number, steps: number): Promise<Buffer> {
-		const { model, cfg, width, height, memory } = config.settings;
+	// Waits for a request, checking the memory meanwhile. Above the limit, cancels it.
+	async #watch<T>(request: Promise<T>, cancel: () => Promise<unknown>) {
+		const { limit } = config.settings.memory;
 		let done = false;
 		let peak = 0;
-		const request = call('GenerateText2Image', {
+		const ended = request.then(
+			() => void (done = true),
+			() => void (done = true)
+		);
+		while (!done) {
+			const now = await committed();
+			if (now !== undefined) peak = Math.max(peak, now);
+			if (peak > limit) {
+				await cancel();
+				await ended;
+				await this.free();
+				throw new OutOfMemory(`Cancelled: memory reached ${peak.toFixed(1)} GB (limit ${limit})`);
+			}
+			await Promise.race([ended, seconds(1)]);
+		}
+		return { answer: await request, peak };
+	}
+
+	// Asks the text encoder about an image (a small JPEG). It's a ComfyUI workflow: SwarmUI
+	// has nothing for this, but passes requests on to its ComfyUI. With no sampling, the
+	// same question gets the same answer.
+	async describe(image: Buffer, prompt: string): Promise<string> {
+		const { encoder, memory } = config.settings;
+		const now = await committed();
+		// Krea may still be loaded.
+		if (now !== undefined && now + memory.encoder > memory.limit)
+			await this.makeRoom(memory.encoder);
+
+		const workflow = {
+			clip: { class_type: 'CLIPLoader', inputs: { clip_name: encoder, type: 'krea2' } },
+			image: {
+				class_type: 'SwarmLoadImageB64',
+				inputs: { image_base64: image.toString('base64') }
+			},
+			write: {
+				class_type: 'TextGenerateV2',
+				inputs: {
+					clip: ['clip', 0],
+					'images.image1': ['image', 0],
+					prompt,
+					max_length: 400,
+					sampling_mode: 'off'
+				}
+			},
+			show: { class_type: 'PreviewAny', inputs: { source: ['write', 0] } }
+		};
+		const { prompt_id: id } = await call(`${comfy}prompt`, { prompt: workflow });
+		if (typeof id !== 'string') throw new Error("ComfyUI didn't accept the workflow");
+
+		const { answer } = await this.#watch(this.#result(id), () =>
+			run(...curl(`${comfy}interrupt`, '-X', 'POST'))
+		);
+		return answer;
+	}
+
+	// A workflow's text, once ComfyUI has finished it. It gives up after five minutes.
+	async #result(id: string): Promise<string> {
+		for (let i = 0; i < 300; i++) {
+			const history = JSON.parse((await run(...curl(`${comfy}history/${id}`))).toString());
+			const { status, outputs } = history[id] ?? {};
+			if (status?.status_str === 'error') throw new Error("ComfyUI couldn't write the text");
+			if (status?.completed) return String(outputs?.show?.text?.[0] ?? '');
+			await seconds(1);
+		}
+		throw new Error('ComfyUI took too long to write the text');
+	}
+
+	// Makes one image (a PNG). Checks the memory while it's made, and cancels above the limit.
+	async image(prompt: string, seed: number, steps: number): Promise<Buffer> {
+		const { model, cfg, width, height } = config.settings;
+		const request = call('API/GenerateText2Image', {
 			session_id: this.#session,
 			images: 1,
 			model,
@@ -116,25 +189,9 @@ export class Swarm {
 			aspectratio: 'Custom',
 			width,
 			height
-		}).finally(() => (done = true));
-		// Handled below, but it may fail while we wait for a memory check.
-		request.catch(() => {});
-
-		while (!done) {
-			const now = await committed();
-			if (now !== undefined) peak = Math.max(peak, now);
-			if (peak > memory.limit) {
-				await this.interrupt();
-				await request.catch(() => {});
-				await this.free();
-				throw new OutOfMemory(
-					`Cancelled: memory reached ${peak.toFixed(1)} GB (limit ${memory.limit})`
-				);
-			}
-			await Promise.race([request.catch(() => {}), seconds(1)]);
-		}
-		const { images } = await request;
-		const path = (images as string[] | undefined)?.[0];
+		});
+		const { answer, peak } = await this.#watch(request, () => this.interrupt());
+		const path = (answer.images as string[] | undefined)?.[0];
 		if (!path) throw new Error('SwarmUI made no image');
 		const [command, args] = curl(path.split('/').map(encodeURIComponent).join('/'));
 		console.log(`  memory peak ${peak.toFixed(1)} GB`);
