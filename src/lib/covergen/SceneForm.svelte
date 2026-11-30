@@ -1,5 +1,6 @@
 <!--
-	A post's titles and scene, saved to covers.yaml. With a base machine, the titles are
+	A post's titles and scene, saved to the list of covers to make (content/covers.yaml),
+	even if it has a cover: a new scene is for a new one. With a base machine, the titles are
 	enough. Made again ({#key}) for each post.
 -->
 <script lang="ts">
@@ -89,8 +90,11 @@
 			5 or 6 parts. Write <code>{'{detail}'}</code> where the one bright object first appears.
 		</p>
 	{/if}
-	<button disabled={!changed || saving}>Save to covers.yaml</button>
-	{#if changed}<span class="hint">Not saved yet. New drafts use the saved text.</span>{/if}
+	<button disabled={!changed || saving}>Save to the list</button>
+	{#if changed}<span class="hint"
+			>Not saved yet. New drafts use the saved text. Saving puts the post on the list of covers to
+			make.</span
+		>{/if}
 </form>
 
 <style>

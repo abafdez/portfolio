@@ -1,34 +1,37 @@
 // Makes the posts' covers with Krea 2 in SwarmUI. README.md has the whole process, and
 // the page at /covergen (pnpm dev) runs these same commands.
 //
-//   pnpm covers list
+//   pnpm covers list                 the posts waiting for a cover (content/covers.yaml)
 //   pnpm covers draft <post> [<post>…] [options]
-//   pnpm covers draft --file <list.txt> [options]
+//   pnpm covers draft --waiting [options]   every post on that list
 //       --seeds 4        how many drafts for each post
 //       --from 1001      the first seed, or "next" for each post's next free one
 //       --steps 8        how many steps (covers.yaml's, unless you say)
 //       --keep           Krea is already loaded, so don't unload it first
 //       --free           unload it at the end, to give Windows its memory back
 //   pnpm covers free
-//   pnpm covers use <post> <seed>
-//   pnpm covers alt <post> [<seed>]   suggests its alt text (the draft in use, unless you say)
+//   pnpm covers use <post> <seed>    makes a draft the cover, and deletes the others
+//   pnpm covers remake [<post>…]     the cover and masks again, from the original (all of them,
+//                                    unless you say)
+//   pnpm covers alt <post> [<seed>]   suggests its alt text (for its cover, or a draft)
 //
 // draft, use and alt also take --colours (covers.yaml's pair, unless you say). A post is its
-// folder name, or any part of it that matches only one in covers.yaml.
-import { existsSync, readFileSync } from 'node:fs';
+// folder name, or any part of it that matches only one post.
+import { existsSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { altFrom, altPrompt } from './alt.ts';
 import { config, promptFor } from './config.ts';
 import * as library from './library.ts';
+import { sceneProblem, type Scene } from './scene.ts';
 import { OutOfMemory, Swarm } from './swarm.ts';
 
 function slugOf(text = ''): string {
-	const slugs = Object.keys(config.covers);
+	const slugs = library.postSlugs();
 	const found = slugs.includes(text) ? [text] : slugs.filter((slug) => text && slug.includes(text));
 	if (found.length !== 1) {
 		throw new Error(
-			`"${text}" matches ${found.length} covers. covers.yaml has:\n  ${slugs.join('\n  ')}`
+			`"${text}" matches ${found.length} posts:\n  ${(found.length ? found : slugs).join('\n  ')}`
 		);
 	}
 	return found[0];
@@ -74,7 +77,7 @@ const { positionals, values } = parseArgs({
 		from: { type: 'string', default: '1001' },
 		steps: { type: 'string', default: String(config.settings.steps) },
 		colours: { type: 'string', default: config.settings.colours },
-		file: { type: 'string' },
+		waiting: { type: 'boolean', default: false },
 		keep: { type: 'boolean', default: false },
 		free: { type: 'boolean', default: false },
 		// For the picker: alt answers with JSON.
@@ -86,15 +89,21 @@ const [command, ...names] = positionals;
 // Set by Ctrl+C, or by the picker's Stop button (SIGTERM).
 let stopping = false;
 
-// The posts to draft: the ones named, or the ones in --file. Every name is checked before
+// The posts to draft: the ones named, or the ones waiting. Every name is checked before
 // the first image, and a repeated one counts once.
 function postsToDraft(): string[] {
-	if (values.file !== undefined && names.length)
-		throw new Error('Name the posts or use --file, not both');
-	const list =
-		values.file === undefined ? names : library.namesIn(readFileSync(values.file, 'utf8'));
-	if (!list.length) throw new Error(values.file ? `${values.file} has no posts` : 'Name a post');
+	if (values.waiting && names.length) throw new Error('Name the posts or use --waiting, not both');
+	const list = values.waiting ? Object.keys(library.readQueue()) : names;
+	if (!list.length) throw new Error(values.waiting ? 'No posts are waiting' : 'Name a post');
 	return [...new Set(list.map(slugOf))];
+}
+
+function sceneFor(slug: string): Scene {
+	const scene = library.sceneOf(slug);
+	if (!scene) throw new Error(`${slug} has no scene: add one to content/covers.yaml`);
+	const problem = sceneProblem(scene, config.bases);
+	if (problem) throw new Error(`${slug}: ${problem}`);
+	return scene;
 }
 
 function wholeNumber(name: 'seeds' | 'from' | 'steps', min: number, max: number) {
@@ -125,16 +134,20 @@ async function draft() {
 	const steps = wholeNumber('steps', 1, 50);
 	const from = values.from === 'next' ? undefined : wholeNumber('from', 1, 999_999);
 	// Also checks every prompt before the first image.
-	const jobs = posts.map((slug) => ({
-		slug,
-		prompt: promptFor(slug, colours),
-		first: from ?? Math.max(1000, ...library.seedsOf(slug, colours)) + 1
-	}));
+	const jobs = posts.map((slug) => {
+		const scene = sceneFor(slug);
+		return {
+			slug,
+			scene,
+			prompt: promptFor(scene, colours),
+			first: from ?? library.nextSeed(slug, colours)
+		};
+	});
 
 	// One draft for every post, then the next one: if it stops early, more posts have a
 	// draft. Drafts that exist are skipped, so running it again carries on.
 	const missing = Array.from({ length: count }, (_, i) =>
-		jobs.map(({ slug, prompt, first }) => ({ slug, prompt, seed: first + i }))
+		jobs.map(({ first, ...job }) => ({ ...job, seed: first + i }))
 	)
 		.flat()
 		.filter(({ slug, seed }) => !existsSync(library.draftFile(slug, colours, seed)));
@@ -156,12 +169,12 @@ async function draft() {
 		try {
 			await swarm.connect();
 			if (!values.keep && !stopping) await swarm.makeRoom();
-			for (const [i, { slug, prompt, seed }] of missing.entries()) {
+			for (const [i, { slug, scene, prompt, seed }] of missing.entries()) {
 				if (stopping) break;
 				const start = performance.now();
 				console.log(`${i + 1}/${missing.length} ${slug}, seed ${seed}…`);
 				const image = await imageWithRetries(swarm, prompt, seed, steps);
-				library.saveDraft(slug, colours, seed, image, { prompt, steps });
+				library.saveDraft(slug, colours, seed, image, { scene, prompt, steps });
 				console.log(`  ${Math.round((performance.now() - start) / 1000)} s`);
 			}
 		} catch (error) {
@@ -193,14 +206,16 @@ async function free() {
 	console.log('Memory freed');
 }
 
-// Writes a draft's cover and masks next to its post (library.ts).
+const show = (files: { file: string; size: number }[]) => {
+	for (const { file, size } of files) console.log(`${file}  ${Math.round(size / 1024)} KB`);
+};
+
+// Makes a draft its post's cover (library.ts).
 async function use() {
 	const slug = slugOf(names[0]);
-	const seed = Number(names[1]);
-	const made = await library.coverFrom(config, slug, values.colours, seed);
-	for (const { file, size } of library.writeCover(slug, seed, made))
-		console.log(`${file}  ${Math.round(size / 1024)} KB`);
-	const { neon, detail } = made.share;
+	const ready = await library.prepare(config, slug, values.colours, Number(names[1]));
+	show(await library.finish(slug, ready));
+	const { neon, detail } = ready.made.share;
 	console.log(
 		`The neon covers ${(neon * 100).toFixed(1)} % of the image, the detail ${(detail * 100).toFixed(1)} %`
 	);
@@ -208,27 +223,44 @@ async function use() {
 	console.log(`For a suggestion: pnpm covers alt ${slug}`);
 }
 
+async function remake() {
+	const slugs = names.length
+		? names.map(slugOf)
+		: library.postSlugs().filter((slug) => library.readRecord(slug));
+	for (const slug of slugs) show(await library.remake(config, slug));
+}
+
 // Krea's text encoder stays loaded, so the next one only takes a few seconds.
 async function alt() {
 	const slug = slugOf(names[0]);
-	const seed = names[1] === undefined ? library.readState().used[slug] : Number(names[1]);
-	if (seed === undefined) throw new Error(`${slug} has no draft in use: add a seed`);
-	const file = library.draftFile(slug, values.colours, seed);
-	if (!existsSync(file)) throw new Error(`There's no draft ${file}`);
+	const { colours } = values;
+	const seed = names[1] === undefined ? undefined : Number(names[1]);
+	const file =
+		seed === undefined
+			? library.coverFile(slug, 'cover-original.webp')
+			: library.draftFile(slug, colours, seed);
+	if (!existsSync(file)) throw new Error(`There's no ${file}`);
+	// The scene this image was made from, which may not be the one that's waiting.
+	const scene =
+		seed === undefined ? library.readRecord(slug) : library.madeWith(slug, colours, seed).scene;
+	if (!scene) throw new Error(`${slug} has no cover.yaml`);
 	library.lock();
 	const image = await sharp(file).resize(1024).jpeg({ quality: 90 }).toBuffer();
 	const swarm = new Swarm();
 	await swarm.connect();
-	const cover = config.covers[slug];
-	const text = altFrom(await swarm.describe(image, altPrompt(cover, config.bases)), cover);
+	const text = altFrom(await swarm.describe(image, altPrompt(scene, config.bases)), scene);
 	console.log(values.json ? JSON.stringify(text) : `${text.en}\n${text.es}`);
 }
 
 const commands: Record<string, () => void | Promise<void>> = {
-	list: () => console.log(Object.keys(config.covers).join('\n')),
+	list() {
+		for (const [slug, { reason }] of Object.entries(library.readQueue()))
+			console.log(reason ? `${slug}  (${reason})` : slug);
+	},
 	draft,
 	free,
 	use,
+	remake,
 	alt
 };
 

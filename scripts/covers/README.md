@@ -13,20 +13,39 @@ The covers are made with Krea 2 Turbo in SwarmUI, on your own PC. You describe a
 
 Run `pnpm dev` and open **<http://localhost:5173/covergen>**. It only exists in dev, and no build has it. You can do everything there except write a new post:
 
-- **Choose a cover:** see each draft as the site will show it, in any theme, with its real card in colour and grey, next to the current cover. **Use this cover** asks for the alt text (**Write it for me** suggests it in both languages), then saves the cover, its masks and the text together. The first time you open a draft, its preview takes about a second.
-- **Reject** hides a draft but doesn't delete it. **Retry later** adds the post to `.covers/retry.txt`. Using a cover takes its post off that list.
-- **Edit the titles and scene,** and save them to `covers.yaml`. With a **base machine** you only need the two titles. Add a bright object and some changes if you like, or choose **Edit the whole scene** to write your own from it. Drafts made before the change say so (only drafts made since the picker was added).
-- **Make drafts** for the open post, or for all the posts you check in the list. Filter by **Retry** and use **Check all** for the whole retry list. Choose how many drafts, the seeds and the steps. **Next free ones** carries on from each post's highest seed. The page runs the same `pnpm covers draft` command, and shows it so you can copy it.
-- **Keys:** `←` `→` drafts, `J` `K` posts, `U` use, `X` reject, `R` retry. They don't work while you're typing.
+- **Find what's left:** filter by **Cover to make**, **Drafts to choose from**, **Picture to review**, **Alt text to review**, **Made with an older style** or **No scene**. "Cover to make" shows the posts on the list, and the ones that have no `cover.yaml`.
+- **Choose a cover:** see each draft as the site will show it, in any theme, with its real card in colour and grey, next to the current cover. **Use this cover** asks for the alt text (**Write it for me** suggests it in both languages), then saves everything together. It takes the post off the list and **deletes its other drafts**. The first time you open a draft, its preview takes about a second.
+- **Review:** a new cover starts with no review marks. Check **Picture reviewed**, then use **Review the alt text** to check or change its alt text in every language. Saving it marks it as reviewed. **Remove its mark** undoes that.
+- **Reject and delete** removes a draft for good. **Make a new cover** puts a post on the list with its scene, and clicking it again takes it off. Its cover doesn't change until you choose another.
+- **Edit the titles and scene.** Saving them puts the post on the list, even if it already has a cover. With a **base machine** you only need the two titles. Add a bright object and some changes if you like, or choose **Edit the whole scene** to write your own from it. Drafts made before the change say so.
+- **Make drafts** for the open post, or for all the posts you check. For the whole list, filter by **Cover to make**, then use **Check all**. Choose how many drafts, the seeds and the steps. **Next free ones** carries on from each post's highest seed, rejected drafts included. The page runs the same `pnpm covers draft` command, and shows it so you can copy it.
+- **How it was made,** under the current cover, shows its prompt, settings and credits.
+- **Keys:** `←` `→` drafts, `J` `K` posts, `U` use, `X` reject and delete, `R` on or off the list, `A` review the alt text. They don't work while you're typing.
+
+In dev, the site's menu has **Admin**, which opens the CMS (**Content**) and this page (**Covers**).
 
 **Stop** cancels the image and keeps the finished drafts. Only one job can run at a time, here or in a terminal. Stopping `pnpm dev` with `Ctrl+C` should stop a job started from the page too.
 
 The rest of this guide uses the terminal. Everything works the same way in both.
 
+## Where everything is
+
+Everything worth keeping is in `content/`, so **commit it all together**. None of these files needs a backup of its own once you've committed and pushed it.
+
+| File                                                        | What it's for                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [content/covers.yaml](../../content/covers.yaml)            | The posts waiting for a cover, or for a better one: their scenes and, optionally, a `reason`. Choosing a cover takes its post off this list. Comments you add are lost when it's saved, so use `reason`.                                           |
+| `<post>/cover.yaml`                                         | How the cover was made: its titles and scene, the **exact prompt**, the seed and settings, the credits (model, link, licence, file and hash, and SwarmUI's version), and the two review marks.                                                     |
+| `<post>/cover-original.webp`                                | The chosen draft in magenta and lime, as a lossless WebP: every pixel is the same as in the PNG. `remake` uses it to make the cover again without Krea. It's about 0.9 MB. Git keeps every version, so don't replace covers more than you need to. |
+| `<post>/cover.avif`, `cover-neon.webp`, `cover-detail.webp` | What the site shows. The alt text is still `cover:` in the post.                                                                                                                                                                                   |
+| `node_modules/.cache/covergen/`                             | Temporary drafts. **You can delete this folder at any time when no drafts are being made,** but you'll lose any drafts you haven't chosen.                                                                                                         |
+
+**`cover.yaml`, the list and the originals are never published on the site,** but anyone can see them in the public repo. Covers from before Krea have no `cover.yaml`. The details come from what SwarmUI wrote in the PNG, not from today's settings. `use` refuses a draft made with another model or a LoRA until `credits:` can describe it.
+
 ## Make a cover
 
 1. **Open SwarmUI.** In WSL, the commands reach it through Windows' `curl.exe`, so there's nothing to set up.
-2. **Add the post** to `covers:` in [covers.yaml](covers.yaml), by its folder name (the post's folder has to exist). The quickest way is a **base machine**, which only needs two titles:
+2. **Add the post** to [content/covers.yaml](../../content/covers.yaml), by its folder name (the post's folder has to exist). The quickest way is a **base machine**, which only needs two titles:
 
    ```yaml
    2026-12-05-my-new-post:
@@ -37,7 +56,7 @@ The rest of this guide uses the terminal. Everything works the same way in both.
      changes: The wide display shows a simple drawing of a key. # optional
    ```
 
-   The bases are `production line`, `workbench`, `control desk`, `archive` and `hub`. Read them under `bases:`, where you can change them or add your own. Each needs exactly one `{detail} {object}`. **Changes are added to the end of the base, so use them to say more about a part.** To replace or remove a part, write a whole scene. If you change a base, the new text is used for every post with that base, but only for new drafts.
+   The bases are `production line`, `workbench`, `control desk`, `archive` and `hub`. Read them under `bases:` in [covers.yaml](covers.yaml), where you can change them or add your own. Each needs exactly one `{detail} {object}`. **Changes are added to the end of the base, so use them to say more about a part.** To replace or remove a part, write a whole scene. If you change a base, the new text is used for every post with that base, but only for new drafts.
 
    For a machine that explains the post's own idea, write the whole scene instead:
 
@@ -50,7 +69,7 @@ The rest of this guide uses the terminal. Everything works the same way in both.
        Third, one single glowing {detail} key … Fifth, …
    ```
 
-3. **Make drafts.** Any part of the folder name works if it only matches one cover:
+3. **Make drafts.** Any part of the folder name works if it only matches one post:
 
    ```sh
    pnpm covers draft my-new-post             # seeds 1001 to 1004
@@ -59,7 +78,7 @@ The rest of this guide uses the terminal. Everything works the same way in both.
 
    The first one takes about 100 seconds while Krea loads, then about 18 seconds each. Add `--keep` if Krea is still loaded from the last drafts, so it isn't loaded again.
 
-4. **Compare them.** Open `.covers/<post>/magenta-lime/sheet.jpg`. Under each draft is its card at its real size, in colour and in grey. Check:
+4. **Compare them.** Open `node_modules/.cache/covergen/<post>/magenta-lime/sheet.jpg`. Under each draft is its card at its real size, in colour and in grey. Check:
    - **Every letter** of the titles, and that both lines are level and face the front. Small parts over a letter are fine if it's still easy to read.
    - **The card:** both titles fit, and you can tell what the machine does.
    - **The grey card:** the titles are still the clearest thing on it.
@@ -73,28 +92,29 @@ The rest of this guide uses the terminal. Everything works the same way in both.
    pnpm covers use my-new-post 1003
    ```
 
-   This writes `cover.avif`, `cover-neon.webp` and `cover-detail.webp` next to the post. Changed your mind? Run it again with another seed. Commit all three files together.
+   This writes the cover, its masks, the original and `cover.yaml`, takes the post off the list and **deletes its drafts**. Commit everything together. Changed your mind later? Make new drafts. The old cover stays until you use another.
 
 6. **Write the alt text:** `cover:` in the post's frontmatter, in both languages. The build fails without it. For a suggestion (it isn't saved anywhere):
 
    ```sh
-   pnpm covers alt my-new-post      # the draft in use
-   pnpm covers alt my-new-post 1003 # or another one
+   pnpm covers alt my-new-post      # its cover
+   pnpm covers alt my-new-post 1003 # or a draft
    ```
 
    **Check it against the picture and fix the Spanish.** It's a small model: it can name parts that aren't there, and make grammar mistakes.
 
-7. **Look at it on the site:** run `pnpm dev` and try a few colour themes.
+7. **Look at it on the site:** run `pnpm dev` and try a few colour themes. Then mark the picture and the alt text as reviewed, in the page or under `reviewed:` in `cover.yaml`.
 
 ### Several posts at once
 
-Put the posts in a text file, one per line, and use `--file` instead of a name:
+Name them all, or use `--waiting` for every post in `content/covers.yaml`:
 
 ```sh
-pnpm covers draft --file .covers/retry.txt --seeds 2 --from 6001
+pnpm covers list
+pnpm covers draft --waiting --seeds 2 --from next --free
 ```
 
-- **Each line** is a folder name, or any part of it that only matches one cover. Anything after the name is ignored, so a list with seeds works too. `#` starts a comment. A wrong name stops it before it makes any images.
+- **A wrong name or a scene with a problem** stops it before it makes any images.
 - **Every post gets one draft first,** then a second, and so on.
 - **You can stop it with `Ctrl+C`.** It cancels the image in SwarmUI, updates the sheets and keeps the finished drafts. Press it again to end it at once. To carry on, run the same command again: finished drafts are skipped (but not with `--from next`, which always makes new ones).
 - **If memory goes over the limit,** it cancels the image, frees the memory and tries again, up to three times in all. If that doesn't work, or there isn't enough room to try again, it stops and keeps the finished drafts.
@@ -102,12 +122,12 @@ pnpm covers draft --file .covers/retry.txt --seeds 2 --from 6001
 
 Other options: `--steps 8`, and `--free` to unload the model at the end. Without `--free` it stays loaded. `pnpm covers free` unloads it and gives Windows its memory back. Don't run it while SwarmUI is making an image.
 
-`pnpm covers list` shows the covers in `covers.yaml`. Drafts stay in `.covers/`, which git ignores. **If you change a scene or the style, use new seeds (`--from 6001`):** seeds that already have a draft are skipped. Don't delete the drafts you've used, because `use` needs them to make the covers again.
+**If you change a scene or the style, use new seeds (`--from next`):** seeds that already have a draft are skipped. `pnpm covers list` shows the list, with each reason.
 
 ## How it works
 
 ```text
-covers.yaml ──config.ts──▶ prompt ──swarm.ts──▶ draft (PNG, magenta and lime)
+covers.yaml + scene ──config.ts──▶ prompt ──swarm.ts──▶ draft (PNG, magenta and lime)
                                                   │
                                               masks.ts (no AI)
                                                   │
@@ -119,15 +139,15 @@ covers.yaml ──config.ts──▶ prompt ──swarm.ts──▶ draft (PNG, 
 
 | File                                                              | What it does                                                                                                                            |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [covers.yaml](covers.yaml)                                        | The settings, the shared style, the colours and every scene. **Usually the only file you'll edit.**                                     |
+| [covers.yaml](covers.yaml)                                        | The settings, the model's credits, the shared style, the colours and the base machines.                                                 |
 | [scene.ts](scene.ts)                                              | Builds a scene from its own text or a base, and checks it. The page uses it too.                                                        |
 | [alt.ts](alt.ts)                                                  | What to ask for the alt text, and how to read the answer.                                                                               |
 | [config.ts](config.ts)                                            | Reads it, and joins the style and a scene into one prompt.                                                                              |
 | [swarm.ts](swarm.ts)                                              | Asks SwarmUI for images, and cancels one if memory goes over the limit.                                                                 |
 | [masks.ts](masks.ts)                                              | Finds the two colours, makes the masks, and paints the cover in the default theme's colours.                                            |
-| [library.ts](library.ts)                                          | The drafts on disk, which ones are used or rejected, the retry list and the lock. The commands and the picker share it.                 |
+| [library.ts](library.ts)                                          | Every file in the table above, and the lock. The commands and the picker share it.                                                      |
 | [src/lib/covergen/](../../src/lib/covergen/)                      | The picker page: `plugin.ts` (serves it in dev and checks each request), `server.ts` (what it can do) and `Covergen.svelte` (the page). |
-| [covers.ts](covers.ts)                                            | The commands: `list`, `draft`, `free`, `use` and `alt`.                                                                                 |
+| [covers.ts](covers.ts)                                            | The commands: `list`, `draft`, `free`, `use`, `remake` and `alt`.                                                                       |
 | [ThemedCover.svelte](../../src/lib/components/ThemedCover.svelte) | Puts the theme's colours over a cover on the site (styles in `global.css`, under `.themed-cover`).                                      |
 
 ### The prompt
@@ -142,7 +162,7 @@ It's always the same five parts, in this order: `before`, the post's scene (its 
 
 ### The alt text
 
-Krea only makes images, but the text encoder that reads its prompts, Qwen3-VL 4B, is a language model that can also see. `pnpm covers alt` sends it the draft and its scene through SwarmUI's ComfyUI (the `TextGenerateV2` node), and asks for one sentence in each language. [alt.ts](alt.ts) adds the titles itself, so they always match `covers.yaml`. **They might not match a misspelt draft.** There's nothing to download, and nothing leaves your PC. The same draft and scene should get the same answer.
+Krea only makes images, but the text encoder that reads its prompts, Qwen3-VL 4B, is a language model that can also see. `pnpm covers alt` sends it the draft and its scene through SwarmUI's ComfyUI (the `TextGenerateV2` node), and asks for one sentence in each language. [alt.ts](alt.ts) adds the titles itself, so they always match the scene. **They might not match a misspelt draft.** There's nothing to download, and nothing leaves your PC. The same draft and scene should get the same answer.
 
 The encoder adds about 11 GB of committed memory and takes about 45 seconds to load. After that, each answer takes about 4 seconds. The 52 GB limit applies here too. It stays loaded until you run `pnpm covers free`, choose **Free the memory** or make drafts without `--keep`.
 
@@ -166,9 +186,9 @@ Krea's magenta and lime only say **where** the light is. For each pixel, `masks.
 
 `cover.avif` is painted with the same formula as the browser's [`mix-blend-mode: color`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode), so on its own it's a finished cover in the default theme. Link previews and the CMS use it, and so does the site if a mask doesn't load. The same draft and settings always give the same files (with the same version of sharp).
 
-`use` also says how much of the image each mask covers. Something between 3 and 10 % is normal for the neon. The detail is usually under 1 %. **If the detail is 0.0 %, it wasn't found:** check its colour in the draft. If you need to adjust a mask, change `hue` or `chroma` under `colours:` in `covers.yaml` a little at a time, then run `use` again. Check the image as well as the numbers.
+`use` also says how much of the image each mask covers. Something between 3 and 10 % is normal for the neon. The detail is usually under 1 %. **If the detail is 0.0 %, it wasn't found:** check its colour in the draft. If you need to adjust a mask, change `hue` or `chroma` under `colours:` in `covers.yaml` a little at a time, then run `pnpm covers remake <post>`. It uses the original, so it doesn't need Krea or the drafts. Check the image as well as the numbers.
 
-**If the default theme's dark `--brand` or `--code-type` changes** in `tokens.css`, change `theme:` in `covers.yaml` as well, then run `use` again for every cover. Keep the drafts you've used, because `use` needs them.
+**If the default theme's dark `--brand` or `--code-type` changes** in `tokens.css`, change `theme:` in `covers.yaml` as well, then run `pnpm covers remake` to make every cover again from its original. The pictures stay the same, so they keep their review marks.
 
 ## If something goes wrong
 

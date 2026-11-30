@@ -4,11 +4,11 @@
 // own process, so there's one way to make them and it can't slow down the dev server.
 import { execFile, spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadConfig, promptFor, type Config } from '../../../scripts/covers/config.ts';
 import * as library from '../../../scripts/covers/library.ts';
-import { sceneProblem } from '../../../scripts/covers/scene.ts';
+import { sceneProblem, type Scene } from '../../../scripts/covers/scene.ts';
 import { readEntry } from '../content-files.ts';
 import type { Alt, Draft, DraftOptions, Job, Overview, Post } from './types.ts';
 
@@ -26,9 +26,7 @@ const versionOf = (file: string) => String(Math.round(statSync(file).mtimeMs));
 
 function postSlug(value: unknown): string {
 	const slug = String(value);
-	const known = readdirSync(library.posts, { withFileTypes: true });
-	if (!known.some((entry) => entry.isDirectory() && entry.name === slug))
-		throw new BadRequest(`There's no post "${slug}"`);
+	if (!library.postSlugs().includes(slug)) throw new BadRequest(`There's no post "${slug}"`);
 	return slug;
 }
 
@@ -45,50 +43,59 @@ function whole(value: unknown, name: string, min: number, max: number): number {
 	return value;
 }
 
-const retryList = () =>
-	existsSync(library.retryFile) ? readFileSync(library.retryFile, 'utf8') : '';
+// A scene that doesn't fit the bases any more has no prompt.
+function promptOf(scene: Scene, colours: string, config: Config): string | undefined {
+	return sceneProblem(scene, config.bases) ? undefined : promptFor(scene, colours, config);
+}
 
 export function overview(): Overview {
 	const config = loadConfig();
 	const { colours } = config.settings;
-	const state = library.readState();
-	const retry = library.namesIn(retryList());
+	const queue = library.readQueue();
 	const masks = createHash('sha1')
 		.update(JSON.stringify([config.colours[colours], config.settings.theme]))
 		.digest('hex')
 		.slice(0, 8);
 
-	const posts = readdirSync(library.posts, { withFileTypes: true })
-		.filter(({ name }) => existsSync(library.postFile(name, 'en')))
-		.map(({ name: slug }): Post => {
+	const posts = library
+		.postSlugs()
+		.map((slug): Post => {
 			const read = (locale: 'en' | 'es') =>
 				readEntry(readFileSync(library.postFile(slug, locale), 'utf8'));
 			const en = read('en');
 			const spanish = existsSync(library.postFile(slug, 'es'));
-			const scene = Object.hasOwn(config.covers, slug) ? config.covers[slug] : undefined;
-			const prompt = scene && promptFor(slug, colours, config);
+			const waiting = Object.hasOwn(queue, slug);
+			const record = library.readRecord(slug);
+			const scene = library.sceneOf(slug, queue);
+			const prompt = scene && promptOf(scene, colours, config);
 			const drafts = library.seedsOf(slug, colours).map((seed): Draft => {
 				const made = library.madeWith(slug, colours, seed);
 				return {
 					seed,
-					rejected: state.rejected[slug]?.includes(seed) ?? false,
 					version: `${versionOf(library.draftFile(slug, colours, seed))}-${masks}`,
-					steps: made?.steps,
-					outdated: made && made.prompt !== prompt
+					steps: made.steps,
+					outdated: made.prompt !== prompt
 				};
 			});
-			const cover = `${library.posts}${slug}/cover.avif`;
+			const cover = library.coverFile(slug, 'cover.avif');
 			return {
 				slug,
 				title: String(en.title),
 				scene,
 				drafts,
-				retry: retry.some((name) => slug.includes(name)),
-				used: state.used[slug],
+				waiting,
+				reason: waiting ? queue[slug].reason : undefined,
+				record: record && {
+					reviewed: record.reviewed,
+					made: record.made,
+					credits: record.credits,
+					oldStyle:
+						promptOf(library.tidyScene(record), record.made.colours, config) !== record.made.prompt
+				},
 				cover: existsSync(cover)
 					? {
 							version: versionOf(cover),
-							masks: existsSync(cover.replace('cover.avif', 'cover-neon.webp'))
+							masks: existsSync(library.coverFile(slug, 'cover-neon.webp'))
 						}
 					: undefined,
 				alt: {
@@ -120,7 +127,7 @@ function preview(config: Config, slug: string, seed: number): Promise<Made> {
 	const key = JSON.stringify([file, versionOf(file), config.colours[colours], theme]);
 	let made = previews.get(key);
 	if (!made) {
-		made = last.then(() => library.coverFrom(config, slug, colours, seed, 'webp'));
+		made = last.then(() => library.coverFrom(config, file, colours, 'webp'));
 		last = made.catch(() => previews.delete(key));
 		previews.set(key, made);
 		// Maps keep their order, so the first key is the oldest.
@@ -191,46 +198,106 @@ function start(args: string[]) {
 type Body = Record<string, unknown>;
 
 // What an action returns is its answer. Most return nothing, and the answer is the overview.
+// The alt text, checked and ready to write, in every language the post has.
+function altFiles(slug: string, { en, es }: Body) {
+	const texts = [['en', en] as const, ['es', es] as const].filter(([locale]) =>
+		existsSync(library.postFile(slug, locale))
+	);
+	return Promise.all(
+		texts.map(async ([locale, text]) => {
+			const alt = typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : '';
+			if (!alt) throw new BadRequest('The alt text is needed in every language the post has');
+			const file = library.postFile(slug, locale);
+			return { file, text: await library.withAlt(file, alt) };
+		})
+	);
+}
+
+// These read a file, change it and write it back: one at a time, or two quick clicks
+// could lose a change.
+let changing: Promise<unknown> = Promise.resolve();
+function inTurn<T>(change: (body: Body) => Promise<T>) {
+	return (body: Body): Promise<T> => {
+		const turn = changing.then(() => change(body));
+		changing = turn.catch(() => {});
+		return turn;
+	};
+}
+
 export const actions: Record<string, (body: Body) => void | Alt | Promise<void | Alt>> = {
-	reject({ slug: name, seed: value, rejected }) {
+	// Deletes the draft's image.
+	reject({ slug: name, seed: value }) {
 		const config = loadConfig();
 		const slug = postSlug(name);
-		const seed = seedOf(config, slug, value);
-		library.changeState((state) => {
-			const others = (state.rejected[slug] ?? []).filter((other) => other !== seed);
-			state.rejected[slug] = rejected === true ? [...others, seed] : others;
-		});
+		library.rejectDraft(slug, config.settings.colours, seedOf(config, slug, value));
 	},
 
-	retry({ slug: name, retry }) {
+	// On or off the list of covers to make. On: with the scene its cover was made from.
+	waiting: inTurn(async ({ slug: name, waiting, reason }) => {
 		const slug = postSlug(name);
-		writeFileSync(library.retryFile, library.withPost(retryList(), slug, retry === true));
-	},
+		const { [slug]: now, ...others } = library.readQueue();
+		if (waiting !== true) {
+			// Its scene is only on the list until it has a cover.yaml.
+			if (!library.readRecord(slug)) throw new BadRequest('It still needs a cover');
+			return library.writeQueue(others);
+		}
+		const scene = now ?? library.sceneOf(slug);
+		if (!scene) throw new BadRequest('Save a scene first: that puts it on the list');
+		const why = String(reason ?? '')
+			.replace(/\s+/g, ' ')
+			.trim();
+		return library.writeQueue({
+			...others,
+			[slug]: { ...library.tidyScene(scene), ...(why && { reason: why }) }
+		});
+	}),
 
-	async scene({ slug: name, ...fields }) {
+	// Saved on the list: a new scene is for a new cover.
+	scene: inTurn(async ({ slug: name, ...fields }) => {
 		const slug = postSlug(name);
 		const text = (field: string) => String(fields[field] ?? '');
-		const next = {
+		const scene = library.tidyScene({
 			top: text('top'),
 			bottom: text('bottom'),
 			scene: text('scene'),
 			base: text('base'),
 			object: text('object'),
 			changes: text('changes')
-		};
-		const problem = sceneProblem(next, loadConfig().bases);
+		});
+		const problem = sceneProblem(
+			{ ...scene, top: text('top'), bottom: text('bottom') },
+			loadConfig().bases
+		);
 		if (problem) throw new BadRequest(problem);
-		await library.saveScene(slug, next);
-	},
+		const queue = library.readQueue();
+		const reason = queue[slug]?.reason;
+		await library.writeQueue({ ...queue, [slug]: { ...scene, ...(reason && { reason }) } });
+	}),
 
-	// A suggestion for the alt text. Nothing is saved: the page shows it, to be checked.
-	alt({ slug: name, seed: value }) {
-		const config = loadConfig();
+	// The review marks of the cover it has now.
+	review: inTurn(async ({ slug: name, picture }) => {
 		const slug = postSlug(name);
-		const seed = seedOf(config, slug, value);
-		if (!Object.hasOwn(config.covers, slug)) throw new BadRequest(`${slug} needs a scene first`);
+		if (!library.readRecord(slug)) throw new BadRequest('Its cover has no cover.yaml');
+		await library.review(slug, { picture: picture === true });
+	}),
+
+	// The alt text of the cover it has now, reviewed, or with reviewed: false, not any more.
+	reviewAlt: inTurn(async ({ slug: name, reviewed, ...texts }) => {
+		const slug = postSlug(name);
+		if (!library.readRecord(slug)) throw new BadRequest('Its cover has no cover.yaml');
+		if (reviewed !== false) {
+			for (const { file, text } of await altFiles(slug, texts)) writeFileSync(file, text);
+		}
+		await library.review(slug, { alt: reviewed !== false });
+	}),
+
+	// A suggestion for the alt text of a draft, or of the cover it has now. Nothing is
+	// saved: the page shows it, to be checked.
+	alt({ slug: name, seed: value }) {
+		const slug = postSlug(name);
+		const draft = value === undefined ? [] : [String(seedOf(loadConfig(), slug, value))];
 		if (overview().busy) throw new BadRequest('SwarmUI is busy: try again when it finishes');
-		const args = ['scripts/covers/covers.ts', 'alt', slug, String(seed), '--json'];
+		const args = ['scripts/covers/covers.ts', 'alt', slug, ...draft, '--json'];
 		return new Promise<Alt>((resolve, reject) => {
 			execFile(process.execPath, args, { cwd: root }, (error, out, problem) =>
 				error ? reject(new Error(problem.trim() || error.message)) : resolve(JSON.parse(out))
@@ -239,35 +306,22 @@ export const actions: Record<string, (body: Body) => void | Alt | Promise<void |
 	},
 
 	// The cover and its alt text, together: the site fails with one and not the other.
-	async use({ slug: name, seed: value, en, es }) {
+	// Everything is made and checked before the first file is written.
+	use: inTurn(async ({ slug: name, seed: value, ...texts }) => {
 		const config = loadConfig();
 		const slug = postSlug(name);
 		const seed = seedOf(config, slug, value);
-		const texts = [['en', en] as const, ['es', es] as const].filter(([locale]) =>
-			existsSync(library.postFile(slug, locale))
-		);
-		// Everything is made and checked before the first file is written.
-		const files = await Promise.all(
-			texts.map(async ([locale, text]) => {
-				const alt = typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : '';
-				if (!alt) throw new BadRequest('The alt text is needed in every language the post has');
-				const file = library.postFile(slug, locale);
-				return { file, text: await library.withAlt(file, alt) };
-			})
-		);
-		const made = await library.coverFrom(config, slug, config.settings.colours, seed);
-		library.writeCover(slug, seed, made);
+		const files = await altFiles(slug, texts);
+		const ready = await library.prepare(config, slug, config.settings.colours, seed);
 		for (const { file, text } of files) writeFileSync(file, text);
-		writeFileSync(library.retryFile, library.withPost(retryList(), slug, false));
-	},
+		await library.finish(slug, ready);
+	}),
 
 	draft(body) {
 		const { posts, seeds, from, steps, keep, free } = body as Partial<DraftOptions>;
-		const config = loadConfig();
 		if (!Array.isArray(posts) || !posts.length) throw new BadRequest('Choose at least one post');
 		for (const slug of posts) {
-			if (!Object.hasOwn(config.covers, postSlug(slug)))
-				throw new BadRequest(`${slug} needs a scene first`);
+			if (!library.sceneOf(postSlug(slug))) throw new BadRequest(`${slug} needs a scene first`);
 		}
 		start([
 			'draft',

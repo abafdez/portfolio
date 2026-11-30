@@ -86,8 +86,6 @@ export function covergen(): Plugin {
 	return {
 		name: 'covergen',
 		apply: 'serve',
-		// Drafts come and go while they're made: nothing on the site needs to know.
-		config: () => ({ server: { watch: { ignored: ['**/.covers/**'] } } }),
 		configureServer(server) {
 			server.middlewares.use((req, res, next) => {
 				const url = new URL(req.url ?? '/', 'http://localhost');

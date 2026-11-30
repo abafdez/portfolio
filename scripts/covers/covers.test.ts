@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
 import { altFrom, altPrompt } from './alt.ts';
-import { config, configFile, promptFor, withScene } from './config.ts';
-import { namesIn, withPost } from './library.ts';
-import { pick, sceneProblem, sceneText } from './scene.ts';
+import { config, promptFor } from './config.ts';
+import { coverFile, postSlugs, readQueue, readRecord, tidyScene, toYaml } from './library.ts';
+import { pick, sceneProblem, sceneText, type Scene } from './scene.ts';
 import { belongs, chromaAndHue, makeCover, size, tint } from './masks.ts';
 
 const colours = config.colours[config.settings.colours];
@@ -16,16 +16,6 @@ describe('covers.yaml', () => {
 		expect([width % 16, height % 16]).toEqual([0, 0]);
 		expect(width).toBe(size.width);
 		expect(height).toBeGreaterThanOrEqual(size.height);
-	});
-
-	test.each(Object.keys(config.covers))('%s has a post and a complete prompt', (slug) => {
-		expect(existsSync(`content/blog/posts/${slug}/${slug}.md`)).toBe(true);
-		const prompt = promptFor(slug, config.settings.colours);
-		expect(prompt).toContain(`"${config.covers[slug].top}"`);
-		expect(prompt).toContain(`"${config.covers[slug].bottom}"`);
-		expect(prompt).not.toMatch(/[{}]/);
-		// The scene says which object has the detail colour.
-		expect(sceneProblem(config.covers[slug], config.bases)).toBeUndefined();
 	});
 
 	test.each(Object.keys(config.bases))('the base "%s" has one bright object', (base) => {
@@ -106,37 +96,63 @@ describe('masks', () => {
 	}, 30_000);
 });
 
-describe('changing a scene', () => {
-	const yaml = readFileSync(configFile, 'utf8');
-	const slug = '2026-11-26-a-glob-is-a-list-you-ship';
+describe('the posts', () => {
+	const complete = (scene: Scene) => {
+		expect(sceneProblem(scene, config.bases)).toBeUndefined();
+		const prompt = promptFor(scene, config.settings.colours);
+		expect(prompt).toContain(`"${scene.top}"`);
+		expect(prompt).toContain(`"${scene.bottom}"`);
+		expect(prompt).not.toMatch(/[{}]/);
+	};
+
+	test.each(Object.entries(readQueue()))('%s, waiting, has a post and a scene', (slug, scene) => {
+		expect(postSlugs()).toContain(slug);
+		complete(scene);
+	});
+
+	const made = postSlugs().filter((slug) => readRecord(slug));
+	test.each(made)("%s's cover.yaml is complete and its files are there", (slug) => {
+		const { reviewed, made, credits, ...scene } = readRecord(slug)!;
+		complete(scene);
+		expect(Object.values(reviewed).map((mark) => typeof mark)).toEqual(['boolean', 'boolean']);
+		expect(made.prompt).toContain(`"${scene.top}"`);
+		expect(config.colours).toHaveProperty(made.colours);
+		expect(Number.isInteger(made.seed)).toBe(true);
+		expect(credits.model).toMatchObject({ name: expect.any(String), hash: expect.any(String) });
+		for (const file of [
+			'cover.avif',
+			'cover-neon.webp',
+			'cover-detail.webp',
+			'cover-original.webp'
+		] as const)
+			expect(existsSync(coverFile(slug, file)), file).toBe(true);
+	});
+
+	test('an original is never published', () => {
+		// Every file a glob matches is published, so this one has to leave them out.
+		expect(readFileSync('src/lib/markdown/media.ts', 'utf8')).toContain(
+			"'!**/cover-{neon,detail,original}.webp'"
+		);
+	});
+});
+
+describe('a scene', () => {
 	const scene = { top: 'TWO: PARTS', bottom: "IT'S $& FINE", scene: 'One {detail} cube.' };
 
-	test('changes only its own lines, whatever the text has in it', () => {
-		const out = withScene(yaml, slug, scene);
-		const [start, end] = [
-			yaml.indexOf(`  ${slug}:`),
-			yaml.indexOf('\n  2026', yaml.indexOf(`  ${slug}:`))
-		];
-		expect(out.startsWith(yaml.slice(0, start))).toBe(true);
-		expect(out.endsWith(yaml.slice(end))).toBe(true);
-		expect(out).toContain(`top: "TWO: PARTS"\n    bottom: "IT'S $& FINE"`);
+	test('keeps only the fields it uses that have text, on one line', () => {
+		expect(
+			tidyScene({ ...scene, base: 'hub', object: ' ', changes: 'C:\n  D', scene: 'Old.' })
+		).toEqual({ top: 'TWO: PARTS', bottom: "IT'S $& FINE", base: 'hub', changes: 'C: D' });
+		expect(tidyScene({ ...scene, base: '', object: 'key' })).toEqual(scene);
 	});
 
-	test('a base keeps only the fields that have text', () => {
-		const cover = {
-			top: 'A',
-			bottom: 'B',
-			scene: 'Old.',
-			base: 'hub',
-			object: ' ',
-			changes: 'C: D'
-		};
-		const out = withScene(yaml, '2026-12-01-new', cover);
-		expect(out.endsWith('    bottom: "B"\n    base: "hub"\n    changes: "C: D"\n')).toBe(true);
-	});
-
-	test('adds a new one at the end', () => {
-		expect(withScene(yaml, '2026-12-01-new', scene).startsWith(yaml.trimEnd())).toBe(true);
+	test('is the same after saving it, whatever the text has in it', async () => {
+		const long =
+			`A {detail} cube: "it's" # 1. ${'Then, a long part with words. '.repeat(9)}`.trim();
+		for (const text of ['yes', '- a', long, `"${long}"`]) {
+			const data = { post: { ...scene, scene: text } };
+			expect(parse(await toYaml(data, ' A comment'))).toEqual(data);
+		}
 	});
 
 	test('says what is wrong with one', () => {
@@ -172,13 +188,4 @@ describe('alt text', () => {
 	test('fails without both languages', () => {
 		expect(() => altFrom('A desk.', cover)).toThrow('A desk.');
 	});
-});
-
-test('a list of posts: adding and removing keeps the rest', () => {
-	const list = '# wide titles\none 5001\ntwo\n';
-	expect(namesIn(list)).toEqual(['one', 'two']);
-	expect(withPost(list, 'three', true)).toBe(`${list}three\n`);
-	expect(withPost(list, 'one', true)).toBe(list);
-	expect(withPost(list, 'one', false)).toBe('# wide titles\ntwo\n');
-	expect(withPost('one\n', 'one', false)).toBe('');
 });

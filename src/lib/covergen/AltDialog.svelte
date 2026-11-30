@@ -1,25 +1,25 @@
 <!--
-	Asks for the cover's alt text before using a draft: the site needs it in every language
-	the post has. A native <dialog>: Escape closes it, and focus goes back by itself.
+	Asks for a cover's alt text, in every language the post has: to use a draft (the site
+	needs it), or to review the current cover's. A native <dialog>: Escape closes it, and focus goes back by itself.
 -->
 <script lang="ts">
-	import { draftPicture, writeAlt } from './api.ts';
+	import { currentPicture, draftPicture, writeAlt } from './api.ts';
 	import type { Alt, Draft, Post } from './types.ts';
 
 	interface Props {
 		post: Post;
-		draft: Draft;
+		draft?: Draft; // none: the current cover
 		// Resolves once it's saved, or throws what went wrong.
-		onuse: (alt: Alt) => Promise<void>;
+		onsave: (alt: Alt) => Promise<void>;
 		onclose: () => void;
 	}
 
-	let { post, draft, onuse, onclose }: Props = $props();
+	let { post, draft, onsave, onclose }: Props = $props();
 
-	// A cover from this page has the same scene, so its text is a good start. An older
-	// one shows something else: its text is only shown below, to look at.
+	// The current cover's own text is there to check. A draft is another picture, so the
+	// old text is only shown below, to look at.
 	// svelte-ignore state_referenced_locally
-	const keep = post.used !== undefined;
+	const keep = draft === undefined;
 	// svelte-ignore state_referenced_locally
 	let en = $state(keep ? post.alt.en : '');
 	// svelte-ignore state_referenced_locally
@@ -33,7 +33,7 @@
 		writing = true;
 		problem = '';
 		try {
-			const alt = await writeAlt(post.slug, draft.seed);
+			const alt = await writeAlt(post.slug, draft?.seed);
 			en = alt.en;
 			es = alt.es ?? '';
 		} catch (error) {
@@ -47,7 +47,7 @@
 		saving = true;
 		problem = '';
 		try {
-			await onuse({ en, es: post.alt.es === undefined ? undefined : es });
+			await onsave({ en, es: post.alt.es === undefined ? undefined : es });
 		} catch (error) {
 			problem = error instanceof Error ? error.message : String(error);
 			saving = false;
@@ -71,16 +71,23 @@
 
 <dialog {@attach (dialog) => dialog.showModal()} {onclose} aria-labelledby="use-title">
 	<form onsubmit={submit}>
-		<h2 id="use-title">Use draft {draft.seed}</h2>
-		<img src={draftPicture(post.slug, draft, 'cover')} alt="" />
+		<h2 id="use-title">{draft ? `Use draft ${draft.seed}` : 'Review the alt text'}</h2>
+		{#if draft}
+			<img src={draftPicture(post.slug, draft, 'cover')} alt="" />
+		{:else if post.cover}
+			<img src={currentPicture(post.slug, post.cover, 'cover')} alt="" />
+		{/if}
 		<p>
-			{post.cover
-				? 'This replaces the current cover. If the old one is committed, Git still has it.'
-				: "This is the post's first cover."}
+			{#if draft}
+				{post.cover
+					? 'This replaces the current cover. If the old one is committed, Git still has it.'
+					: "This is the post's first cover."}
+				<strong>It deletes this post's other drafts.</strong>
+			{/if}
 			Say what the picture shows, with its title, for someone who can't see it.
 		</p>
 		<div class="write">
-			<button type="button" disabled={writing || saving || !post.scene} onclick={write}>
+			<button type="button" disabled={writing || saving} onclick={write}>
 				{writing ? 'Writing…' : 'Write it for me'}
 			</button>
 			<small role="status">
@@ -111,7 +118,7 @@
 				Cancel
 			</button>
 			<button class="main" disabled={saving || writing}
-				>{saving ? 'Saving…' : 'Use this cover'}</button
+				>{saving ? 'Saving…' : draft ? 'Use this cover' : 'Save as reviewed'}</button
 			>
 		</div>
 	</form>

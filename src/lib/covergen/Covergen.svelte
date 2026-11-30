@@ -10,10 +10,10 @@
 	import { palettes, defaultPalette } from '#lib/palettes.ts';
 	import type { Scene } from '../../../scripts/covers/scene.ts';
 	import { currentPicture, draftPicture, getOverview, send, type Part } from './api.ts';
+	import AltDialog from './AltDialog.svelte';
 	import CoverPreview from './CoverPreview.svelte';
 	import MakeDrafts from './MakeDrafts.svelte';
 	import SceneForm from './SceneForm.svelte';
-	import UseDialog from './UseDialog.svelte';
 	import type { Alt, Draft, Overview, Post } from './types.ts';
 
 	let data = $state.raw<Overview>();
@@ -22,9 +22,11 @@
 	// --- The posts, filtered ---
 	const filters: Record<string, (post: Post) => boolean> = {
 		All: () => true,
-		'To choose': (post) => post.used === undefined && post.drafts.some((d) => !d.rejected),
-		'No cover': (post) => !post.cover,
-		Retry: (post) => post.retry,
+		'Cover to make': (post) => post.waiting || !post.record,
+		'Drafts to choose from': (post) => post.drafts.length > 0,
+		'Picture to review': (post) => post.record?.reviewed.picture === false,
+		'Alt text to review': (post) => post.record?.reviewed.alt === false,
+		'Made with an older style': (post) => post.record?.oldStyle === true,
 		'No scene': (post) => !post.scene
 	};
 	let filter = $state('All');
@@ -42,15 +44,9 @@
 	const readHash = () => location.hash.slice(1).split('/');
 	let [slug, seedText] = $state.raw(readHash());
 	const post = $derived(posts.find((other) => other.slug === slug) ?? shown[0]);
-	let showRejected = $state(false);
-	const drafts = $derived(post?.drafts.filter((d) => showRejected || !d.rejected) ?? []);
-	// The chosen one, else the one in use, else the newest.
-	const draft = $derived(
-		drafts.find((d) => d.seed === Number(seedText)) ??
-			drafts.find((d) => d.seed === post?.used) ??
-			drafts.at(-1)
-	);
-	const rejected = $derived(post?.drafts.filter((d) => d.rejected).length ?? 0);
+	const drafts = $derived(post?.drafts ?? []);
+	// The chosen one, else the newest.
+	const draft = $derived(drafts.find((d) => d.seed === Number(seedText)) ?? drafts.at(-1));
 
 	function open(nextSlug: string, seed?: number) {
 		slug = nextSlug;
@@ -90,47 +86,51 @@
 		}
 	}
 
-	let using = $state(false);
+	// The alt text dialog: to use the open draft, or to review the current cover's.
+	let dialog = $state<'use' | 'review'>();
 
 	async function reject() {
 		if (!post || !draft) return;
 		const { slug } = post;
 		const { seed } = draft;
-		const next = !draft.rejected;
 		// Stay near: the draft after it, or the one before.
 		const i = drafts.indexOf(draft);
 		const near = drafts[i + 1] ?? drafts[i - 1];
-		if (
-			await change(
-				'reject',
-				{ slug, seed, rejected: next },
-				`${seed} ${next ? 'rejected' : 'restored'}`
-			)
-		)
-			if (next && !showRejected) open(slug, near?.seed);
+		if (await change('reject', { slug, seed }, `${seed} rejected, and deleted`))
+			open(slug, near?.seed);
 	}
 
-	async function retry() {
-		if (!post) return;
-		const next = !post.retry;
+	async function wait() {
+		// Without a cover.yaml it's there until it has a cover.
+		if (!post?.scene || (post.waiting && !post.record)) return;
+		const next = !post.waiting;
 		await change(
-			'retry',
-			{ slug: post.slug, retry: next },
-			next ? 'Added to retry.txt' : 'Removed from retry.txt'
+			'waiting',
+			{ slug: post.slug, waiting: next },
+			next ? 'On the list of covers to make' : 'Off the list: it keeps its cover'
 		);
 	}
 
-	async function use(alt: Alt) {
-		if (!post || !draft) return;
+	const reviewPicture = (picture: boolean) =>
+		post &&
+		change('review', { slug: post.slug, picture }, picture ? 'Picture reviewed' : 'Mark removed');
+
+	async function saveAlt(alt: Alt) {
+		if (!post) return;
 		// Not through change(): the dialog shows its own problems.
-		data = await send('use', { slug: post.slug, seed: draft.seed, ...alt });
-		message = `${post.title}: draft ${draft.seed} is its cover now`;
-		using = false;
+		if (dialog === 'use') {
+			data = await send('use', { slug: post.slug, seed: draft?.seed, ...alt });
+			message = `${post.title}: it has a new cover. Review its picture and its alt text.`;
+		} else {
+			data = await send('reviewAlt', { slug: post.slug, ...alt });
+			message = `${post.title}: alt text reviewed`;
+		}
+		dialog = undefined;
 	}
 
 	async function saveScene(scene: Scene) {
 		if (!post) return false;
-		return change('scene', { slug: post.slug, ...scene }, 'Saved to covers.yaml');
+		return change('scene', { slug: post.slug, ...scene }, 'Saved to the list');
 	}
 
 	// --- Which posts get new drafts: the checked ones, or the open one ---
@@ -157,7 +157,7 @@
 	function onkeydown(event: KeyboardEvent) {
 		const target = event.target as HTMLElement;
 		// Not while typing, choosing an option or in the dialog, and not browser shortcuts.
-		if (event.ctrlKey || event.metaKey || event.altKey || using) return;
+		if (event.ctrlKey || event.metaKey || event.altKey || dialog) return;
 		if (target.closest('input, textarea, select')) return;
 
 		const move = <T,>(list: T[], item: T | undefined, by: number) =>
@@ -167,9 +167,10 @@
 			ArrowRight: () => post && open(post.slug, move(drafts, draft, 1)?.seed),
 			k: () => shown.length && open(move(shown, post, -1).slug),
 			j: () => shown.length && open(move(shown, post, 1).slug),
-			u: () => draft && (using = true),
+			u: () => draft && (dialog = 'use'),
+			a: () => post?.record && (dialog = 'review'),
 			x: () => void reject(),
-			r: () => void retry()
+			r: () => void wait()
 		};
 		if (!Object.hasOwn(actions, event.key)) return;
 		event.preventDefault();
@@ -187,6 +188,7 @@
 <div class="picker">
 	<aside>
 		<h1>Cover picker</h1>
+		<p><a href="/">Site</a> · <a href="/admin">Content</a></p>
 		<label>Find a post <input type="search" bind:value={query} /></label>
 		<label>
 			Show
@@ -223,9 +225,15 @@
 					>
 						{item.title}
 						<small>
-							{item.drafts.length} drafts{item.used ? `, uses ${item.used}` : ''}{item.cover
-								? ''
-								: ', no cover'}{item.retry ? ', retry' : ''}{item.scene ? '' : ', no scene'}
+							{[
+								`${item.drafts.length} drafts`,
+								(item.waiting || !item.record) && 'cover to make',
+								item.record?.reviewed.picture === false && 'picture to review',
+								item.record?.reviewed.alt === false && 'alt to review',
+								!item.scene && 'no scene'
+							]
+								.filter(Boolean)
+								.join(', ')}
 						</small>
 					</button>
 				</li>
@@ -260,10 +268,9 @@
 					<h3>
 						{#if draft}
 							Draft {draft.seed}
-							{#if draft.seed === post.used}<span class="badge">in use</span>{/if}
 							{#if draft.outdated}<span class="badge">made before the scene or style changed</span
 								>{/if}
-							{#if draft.steps}<small>{draft.steps} steps</small>{/if}
+							<small>{draft.steps} steps</small>
 						{:else}
 							No drafts yet
 						{/if}
@@ -310,24 +317,60 @@
 					{:else}
 						<p>It has none.</p>
 					{/if}
+					{#if post.record}
+						{@const { reviewed, made, credits, oldStyle } = post.record}
+						<div class="row">
+							<label>
+								<input
+									type="checkbox"
+									bind:checked={() => reviewed.picture, (value) => void reviewPicture(value)}
+								/>
+								Picture reviewed
+							</label>
+							<button type="button" onclick={() => (dialog = 'review')}>
+								{reviewed.alt ? 'Alt text reviewed' : 'Review the alt text'} <kbd>A</kbd>
+							</button>
+							{#if reviewed.alt}
+								<button
+									type="button"
+									onclick={() =>
+										change('reviewAlt', { slug: post.slug, reviewed: false }, 'Mark removed')}
+								>
+									Remove its mark
+								</button>
+							{/if}
+							{#if oldStyle}<span class="badge">made with an older style</span>{/if}
+						</div>
+						<details>
+							<summary>How it was made</summary>
+							<p>
+								Seed {made.seed}, {made.steps} steps, {made.width} × {made.height}, {made.date}.
+								{credits.model.name} by {credits.model.by} ({credits.model.licence}), in {credits.app}.
+							</p>
+							<p>{made.prompt}</p>
+						</details>
+					{:else if post.cover}
+						<p>It has no cover.yaml: it's from before Krea.</p>
+					{/if}
 				</section>
 			</div>
 
 			<div class="row">
-				<button class="main" type="button" disabled={!draft} onclick={() => (using = true)}>
+				<button class="main" type="button" disabled={!draft} onclick={() => (dialog = 'use')}>
 					Use this cover <kbd>U</kbd>
 				</button>
 				<button type="button" disabled={!draft} onclick={reject}>
-					{draft?.rejected ? 'Restore' : 'Reject'} <kbd>X</kbd>
+					Reject and delete <kbd>X</kbd>
 				</button>
-				<button type="button" aria-pressed={post.retry} onclick={retry}>
-					{post.retry ? 'On the retry list' : 'Retry later'} <kbd>R</kbd>
+				<button
+					type="button"
+					aria-pressed={post.waiting}
+					disabled={!post.scene || (post.waiting && !post.record)}
+					onclick={wait}
+				>
+					{post.waiting ? 'On the list of covers to make' : 'Make a new cover'} <kbd>R</kbd>
 				</button>
-				{#if rejected}
-					<label
-						><input type="checkbox" bind:checked={showRejected} /> Show {rejected} rejected</label
-					>
-				{/if}
+				{#if post.reason}<small>{post.reason}</small>{/if}
 				<small><kbd>←</kbd> <kbd>→</kbd> drafts, <kbd>J</kbd> <kbd>K</kbd> posts</small>
 			</div>
 
@@ -336,14 +379,11 @@
 					<li>
 						<button
 							type="button"
-							class:rejected={item.rejected}
 							aria-current={item === draft ? 'true' : undefined}
 							onclick={() => open(post.slug, item.seed)}
 						>
 							<img src={draftPicture(post.slug, item, 'cover')} alt="" />
-							{item.seed}{item.seed === post.used ? ', in use' : ''}{item.rejected
-								? ', rejected'
-								: ''}
+							{item.seed}
 						</button>
 					</li>
 				{/each}
@@ -376,8 +416,13 @@
 	</main>
 </div>
 
-{#if using && post && draft}
-	<UseDialog {post} {draft} onuse={use} onclose={() => (using = false)} />
+{#if post && (dialog === 'review' || (dialog === 'use' && draft))}
+	<AltDialog
+		{post}
+		draft={dialog === 'use' ? draft : undefined}
+		onsave={saveAlt}
+		onclose={() => (dialog = undefined)}
+	/>
 {/if}
 
 <style>
@@ -446,7 +491,7 @@
 		position: sticky;
 		inset-block-start: 0;
 		display: grid;
-		grid-template-rows: auto auto auto auto minmax(0, 1fr);
+		grid-template-rows: repeat(5, auto) minmax(0, 1fr);
 		gap: var(--size-2);
 		block-size: 100vh;
 		padding: var(--size-3);
@@ -569,10 +614,6 @@
 			&[aria-current] {
 				border-color: var(--brand);
 				outline: 1px solid var(--brand);
-			}
-
-			&.rejected {
-				opacity: 0.5;
 			}
 		}
 

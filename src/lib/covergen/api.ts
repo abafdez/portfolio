@@ -19,7 +19,8 @@ export const send = async <T = Overview>(action: string, body: object = {}) =>
 		})
 	);
 
-export const writeAlt = (slug: string, seed: number) => send<Alt>('alt', { slug, seed });
+// With no seed, for the cover it has now.
+export const writeAlt = (slug: string, seed?: number) => send<Alt>('alt', { slug, seed });
 
 export type Part = 'cover' | 'neon' | 'detail' | 'draft';
 

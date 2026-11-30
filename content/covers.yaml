@@ -1,0 +1,139 @@
+# The posts waiting for a cover, or for a better one. The picker (/covergen) and
+# pnpm covers read and write it, so comments you add won't last: use "reason".
+# A post leaves the list when you choose its cover, and its scene goes to its cover.yaml.
+
+2026-10-20-sveltekit-3-github-pages-workflow:
+  top: SVELTEKIT 3
+  bottom: TO GITHUB PAGES
+  scene: >-
+    The machine is an automated release line, with its parts read from left to right. First, a
+    tray of plain source cards. Second, a checking gate with a round lens. Third, a press that
+    builds cards into one block. Fourth, a launch ramp with one glowing {detail} block on it.
+    Fifth, a wide display showing a finished web page.
+  reason: The drafts so far were not good enough
+2026-10-31-markdown-with-mdsvex:
+  top: MARKDOWN
+  bottom: INTO PAGES
+  scene: >-
+    The machine is a page press, with its parts read from left to right. First, a stack of plain
+    paper sheets with simple bars. Second, a feeder with rollers. Third, a central press with
+    one glowing {detail} stamp. Fourth, a conveyor belt. Fifth, three small displays in a row,
+    each showing a finished page layout.
+  reason: The drafts so far were not good enough
+2026-10-31-route-transitions-composition:
+  top: PAGES IN MOTION
+  bottom: VIEW TRANSITIONS
+  scene: >-
+    The machine is a sliding screen machine, with its parts read from left to right. First, a
+    left display with a simple page. Second, a right display with a different page. Third, a
+    long rail between them. Fourth, one glowing {detail} slider on the rail, halfway between the
+    displays. Fifth, an electric motor with a pulley.
+  reason: The drafts so far were not good enough
+2026-11-02-shiki-with-design-tokens:
+  top: SYNTAX COLOURS
+  bottom: FROM TOKENS
+  scene: >-
+    The machine is a code painting machine, with its parts read from left to right. First, a
+    paper strip with plain grey bars. Second, a row of four small glass ink tanks in different
+    greys, with only one tank glowing {detail}. Third, four fine nozzles on a rail. Fourth, a
+    display with neat rows of bars.
+  reason: The drafts so far were not good enough
+2026-11-02-tag-pages-from-frontmatter:
+  top: TAG PAGES
+  bottom: FROM FRONTMATTER
+  scene: >-
+    The machine is a tag sorting machine, with its parts read from left to right. First, a stack
+    of white sheets, each with a small paper tag. Second, a scanner arm. Third, four sorting
+    slots in a rack. Fourth, neat stacks of sheets in the slots. Fifth, one single glowing
+    {detail} paper tag hanging from the rack.
+  reason: The drafts so far were not good enough
+2026-11-03-an-accordion-without-javascript:
+  top: AN ACCORDION
+  bottom: NO JAVASCRIPT
+  scene: >-
+    The machine is a folding mechanism, with its parts read from left to right. First, four long
+    horizontal drawers stacked in a tall cabinet. Second, exactly one drawer is open and shows
+    rows of bars. Third, a glowing {detail} handle on the open drawer. Fourth, thin metal rods
+    link all the drawers. Fifth, a bellows at the side.
+  reason: The drafts so far were not good enough
+2026-11-03-printing-a-cv-from-a-web-page:
+  top: PRINT YOUR CV
+  bottom: FROM THE WEB
+  scene: >-
+    The machine is a printing line, with its parts read from left to right. First, a display
+    with a simple document layout. Second, a thick cable. Third, a large detailed open printer
+    with visible rollers. Fourth, one long white sheet coming out, printed with neat bars.
+    Fifth, one round glowing {detail} print button on the printer.
+  reason: The drafts so far were not good enough
+2026-11-04-unit-tests-with-vitest:
+  top: UNIT TESTS
+  bottom: MY FIRST ONES
+  scene: >-
+    The machine is a component test bench, with its parts read from left to right. First, a tray
+    with three small, different gears. Second, a test jig that holds one gear. Third, three
+    round lamps in a row, two grey and one glowing {detail}. Fourth, a probe on a jointed arm.
+    Fifth, a printer with a paper strip.
+  reason: The drafts so far were not good enough
+2026-11-06-caching-between-github-actions-runs:
+  top: CACHE BETWEEN
+  bottom: CI RUNS
+  scene: >-
+    The machine is a storage machine, with its parts read from left to right. First, a conveyor
+    belt with small picture plates. Second, a slow press with many gears. Third, a large glass
+    storage vault full of finished plates. Fourth, one glowing {detail} plate that slides out of
+    the vault on a short rail. Fifth, an output tray.
+  reason: The drafts so far were not good enough
+2026-11-06-does-a-deploy-bust-the-cache:
+  top: DOES A DEPLOY
+  bottom: BUST THE CACHE?
+  scene: >-
+    The machine is a file comparison machine, with its parts read from left to right. First, two
+    identical racks of white file cards side by side. Second, a scanner bridge between them that
+    compares each pair. Third, exactly one glowing {detail} card that sticks out of the second
+    rack. Fourth, a storage vault. Fifth, a counter with blank wheels.
+  reason: The drafts so far were not good enough
+2026-11-09-text-never-sits-on-the-grid:
+  top: TEXT NEVER SITS
+  bottom: ON THE GRID
+  scene: >-
+    The machine is a layering machine, with its parts read from left to right. First, a large
+    dark plate with a fine grey grid. Second, four thin metal posts. Third, a solid white sheet
+    with bars, raised above the grid. Fourth, one glowing {detail} corner clip on the sheet.
+    Fifth, a side lamp on a jointed arm. Sixth, a depth gauge.
+  reason: The drafts so far were not good enough
+2026-11-10-a-preview-built-from-my-own-build:
+  top: A CMS PREVIEW
+  bottom: FROM MY BUILD
+  scene: >-
+    The machine is a mirror rig, with its parts read from left to right. First, a keyboard and a
+    small editing display with bars. Second, a central build engine with gears under a glass
+    lid. Third, two identical large displays with exactly the same page layout. Fourth, one
+    glowing {detail} cable plug in the engine. Fifth, a row of knobs.
+  reason: The drafts so far were not good enough
+2026-11-18-least-privilege-for-a-pages-workflow:
+  top: LEAST PRIVILEGE
+  bottom: FOR WORKFLOWS
+  scene: >-
+    The machine is a divided factory, with its parts read from left to right. First, a stack of
+    white source cards. Second, a large building machine behind a shield with an eye symbol,
+    labelled "READ ONLY". Third, a thick metal wall. Fourth, a small locked booth that holds one
+    large glowing {detail} key. Fifth, a finished web page display.
+  reason: The drafts so far were not good enough
+2026-11-19-site-settings-without-a-yaml-parser:
+  top: SITE SETTINGS
+  bottom: NO YAML PARSER
+  scene: >-
+    The machine is a central control desk, with its parts read from left to right. First, a rack
+    of scattered old switches. Second, one neat panel with six sliders, exactly one of them with
+    a glowing {detail} knob. Third, a small press that makes thin metal plates. Fourth, one
+    light cable to a display. Fifth, a large unplugged grey machine behind.
+  reason: The drafts so far were not good enough
+2026-11-26-back-to-mdsvex-measured:
+  top: BACK TO MDSVEX
+  bottom: MEASURED FIRST
+  scene: >-
+    The machine is a comparison bench, with its parts read from left to right. First, two
+    identical stacks of white sheets on two flat plates. Second, a large balance scale with both
+    plates exactly level. Third, one glowing {detail} pointer at the centre of the scale.
+    Fourth, a long metal ruler. Fifth, a caliper on a stand.
+  reason: The drafts so far were not good enough

@@ -1,47 +1,175 @@
-// The drafts on disk and what was decided about them, for the commands (covers.ts) and
-// the picker page (src/lib/covergen/). Everything is in .covers/, which git ignores:
+// The covers' files, for the commands (covers.ts) and the picker page
+// (src/lib/covergen/). Everything worth keeping is in content/, and git has it:
 //
-//   <post>/<colours>/<seed>.png    a draft
-//   <post>/<colours>/<seed>.json   the prompt and steps it was made with
-//   state.json                     the drafts in use and the rejected ones
-//   retry.txt                      posts to draft again (pnpm covers draft --file)
-//   running.lock                   the process making drafts, while there is one
+//   content/covers.yaml              the posts waiting for a cover, and their scenes
+//   content/blog/posts/<post>/
+//     cover.avif, cover-neon.webp, cover-detail.webp   what the site shows
+//     cover-original.webp            the chosen draft, every pixel of it (never published)
+//     cover.yaml                     how it was made, its credits and review marks
+//
+// Drafts are temporary, in node_modules/.cache/covergen/:
+//
+//   <post>/<colours>/<seed>.png      a draft, until it's rejected or its post has a cover
+//   <post>/<colours>/<seed>.json     its scene and prompt. A rejected draft leaves it
+//                                    behind, so "next" doesn't make the same image again
+//   running.lock                     the process using SwarmUI, while there is one
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { format } from 'prettier';
+import sharp from 'sharp';
+import { Document, isScalar, parse, visit } from 'yaml';
 import prettierConfig from '../../prettier.config.js';
 import { readEntry, writeEntry } from '../../src/lib/content-files.ts';
-import { configFile, withScene, type Config } from './config.ts';
+import type { Config } from './config.ts';
 import { makeCover } from './masks.ts';
 import { pick, type Scene } from './scene.ts';
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
-export const drafts = path('../../.covers/');
+export const drafts = path('../../node_modules/.cache/covergen/');
 export const posts = path('../../content/blog/posts/');
-export const retryFile = `${drafts}retry.txt`;
+const queueFile = path('../../content/covers.yaml');
+
+// Prettier with the repo's options, like scripts/content-format.ts.
+const { plugins: _plugins, overrides: _overrides, ...options } = prettierConfig;
+
+// --- Posts ---
+
+// A post's markdown file, in English or Spanish.
+export const postFile = (slug: string, locale: 'en' | 'es') =>
+	`${posts}${slug}/${slug}${locale === 'es' ? '.es' : ''}.md`;
+
+export const postSlugs = () =>
+	readdirSync(posts).filter((slug) => existsSync(postFile(slug, 'en')));
+
+export const coverFile = (
+	slug: string,
+	name: 'cover.avif' | 'cover-neon.webp' | 'cover-detail.webp' | 'cover-original.webp'
+) => `${posts}${slug}/${name}`;
+
+// A post's file with a new alt text for its cover, as text to write: the same as
+// pnpm content:format would make it, so nothing else in the file changes.
+export async function withAlt(file: string, cover: string): Promise<string> {
+	const entry = { ...readEntry(readFileSync(file, 'utf8')), cover };
+	return format(writeEntry(entry), { ...options, parser: 'markdown' });
+}
+
+// --- cover.yaml and content/covers.yaml ---
+
+// YAML with its long texts in blocks (>-), to read them and see their changes in git.
+export async function toYaml(data: unknown, comment?: string): Promise<string> {
+	const doc = new Document(data);
+	if (comment) doc.commentBefore = comment;
+	visit(doc, {
+		Scalar(key, node) {
+			if (key !== 'key' && typeof node.value === 'string' && node.value.length > 80)
+				node.type = 'BLOCK_FOLDED';
+		}
+	});
+	visit(doc, {
+		Seq(_, seq) {
+			if (seq.items.every(isScalar)) seq.flow = true;
+		}
+	});
+	return format(doc.toString({ lineWidth: 96 }), { ...options, parser: 'yaml' });
+}
+
+export type Review = { picture: boolean; alt: boolean };
+
+// A post's cover.yaml.
+export type CoverRecord = Scene & {
+	// Marked by hand. A new cover starts without them.
+	reviewed: Review;
+	made: {
+		date: string;
+		seed: number;
+		steps: number;
+		cfg: number;
+		width: number;
+		height: number;
+		colours: string;
+		// What Krea got: the style and the bases may have changed since.
+		prompt: string;
+	};
+	credits: {
+		model: { name: string; by: string; url: string; licence: string; file: string; hash: string };
+		app: string;
+	};
+};
+
+const recordFile = (slug: string) => `${posts}${slug}/cover.yaml`;
+
+export function readRecord(slug: string): CoverRecord | undefined {
+	return existsSync(recordFile(slug)) ? parse(readFileSync(recordFile(slug), 'utf8')) : undefined;
+}
+
+export async function review(slug: string, marks: Partial<Review>) {
+	const record = readRecord(slug);
+	if (!record) throw new Error(`${slug} has no cover.yaml`);
+	const text = await toYaml({ ...record, reviewed: { ...record.reviewed, ...marks } });
+	writeFileSync(recordFile(slug), text);
+}
+
+// The posts waiting for a cover, or for a better one.
+export type Queue = Record<string, Scene & { reason?: string }>;
+
+const queueComment = ` The posts waiting for a cover, or for a better one. The picker (/covergen) and
+ pnpm covers read and write it, so comments you add won't last: use "reason".
+ A post leaves the list when you choose its cover, and its scene goes to its cover.yaml.`;
+
+export const readQueue = (): Queue =>
+	existsSync(queueFile) ? (parse(readFileSync(queueFile, 'utf8')) ?? {}) : {};
+
+export async function writeQueue(queue: Queue) {
+	const sorted = Object.fromEntries(Object.entries(queue).sort(([a], [b]) => a.localeCompare(b)));
+	writeFileSync(queueFile, await toYaml(sorted, queueComment));
+}
+
+// Only the fields a scene uses, and only the ones with text.
+export function tidyScene({ top, bottom, scene, base, object, changes }: Scene): Scene {
+	const fields = base ? { top, bottom, base, object, changes } : { top, bottom, scene };
+	return Object.fromEntries(
+		Object.entries(fields)
+			.map(([name, text = '']) => [name, text.replace(/\s+/g, ' ').trim()])
+			.filter(([, text]) => text)
+	) as Scene;
+}
+
+// The scene new drafts use: the one that's waiting, or the one the cover was made with.
+export function sceneOf(slug: string, queue = readQueue()): Scene | undefined {
+	const scene = Object.hasOwn(queue, slug) ? queue[slug] : readRecord(slug);
+	return scene && tidyScene(scene);
+}
+
+// --- Drafts ---
 
 export const folderOf = (slug: string, colours: string) => `${drafts}${slug}/${colours}`;
 export const draftFile = (slug: string, colours: string, seed: number) =>
 	`${folderOf(slug, colours)}/${seed}.png`;
+const madeFile = (slug: string, colours: string, seed: number) =>
+	`${folderOf(slug, colours)}/${seed}.json`;
 
-// A post's drafts, by seed, lowest first.
-export function seedsOf(slug: string, colours: string): number[] {
+const seedsIn = (slug: string, colours: string, files: RegExp): number[] => {
 	const folder = folderOf(slug, colours);
 	if (!existsSync(folder)) return [];
 	return readdirSync(folder)
-		.filter((file) => /^\d+\.png$/.test(file))
+		.filter((file) => files.test(file))
 		.map((file) => parseInt(file))
 		.sort((a, b) => a - b);
-}
+};
 
-// What a draft was made with. Drafts from before 2026-11-30's picker don't have it.
-export type Made = { prompt: string; steps: number };
-const madeFile = (slug: string, colours: string, seed: number) =>
-	draftFile(slug, colours, seed).replace(/png$/, 'json');
+// A post's drafts, by seed, lowest first.
+export const seedsOf = (slug: string, colours: string) => seedsIn(slug, colours, /^\d+\.png$/);
 
-export function madeWith(slug: string, colours: string, seed: number): Made | undefined {
-	const file = madeFile(slug, colours, seed);
-	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
+// The first seed higher than all its drafts', rejected ones too, and its cover's.
+export const nextSeed = (slug: string, colours: string) =>
+	Math.max(1000, readRecord(slug)?.made.seed ?? 0, ...seedsIn(slug, colours, /^\d+\.(png|json)$/)) +
+	1;
+
+// What a draft was made from.
+export type Made = { scene: Scene; prompt: string; steps: number };
+
+export function madeWith(slug: string, colours: string, seed: number): Made {
+	return JSON.parse(readFileSync(madeFile(slug, colours, seed), 'utf8'));
 }
 
 export function saveDraft(slug: string, colours: string, seed: number, png: Buffer, made: Made) {
@@ -51,90 +179,98 @@ export function saveDraft(slug: string, colours: string, seed: number, png: Buff
 	writeFileSync(draftFile(slug, colours, seed), png);
 }
 
-export type State = { used: Record<string, number>; rejected: Record<string, number[]> };
-const stateFile = `${drafts}state.json`;
+// Deletes a draft's image. Its .json stays (see nextSeed).
+export const rejectDraft = (slug: string, colours: string, seed: number) =>
+	rmSync(draftFile(slug, colours, seed), { force: true });
 
-export function readState(): State {
-	const saved = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : {};
-	return { used: {}, rejected: {}, ...saved };
-}
+// --- Covers ---
 
-export function changeState(change: (state: State) => void) {
-	const state = readState();
-	change(state);
-	mkdirSync(drafts, { recursive: true });
-	writeFileSync(stateFile, JSON.stringify(state, null, '\t'));
-}
-
-// The posts named in a list, one per line. Only a line's first word counts, so a list
-// with seeds works too. # starts a comment.
-export const firstWord = (line: string) => line.replace(/#.*/, '').trim().split(/\s+/)[0];
-export const namesIn = (list: string) => list.split('\n').map(firstWord).filter(Boolean);
-
-// Adds a post to a list, or takes it out, also when the list has only part of its name.
-// Other lines, comments too, stay as they are.
-export function withPost(list: string, slug: string, add: boolean): string {
-	const names = (line: string) => firstWord(line) !== '' && slug.includes(firstWord(line));
-	const lines = list.split('\n').filter((line) => line.trim() && (add || !names(line)));
-	if (add && !lines.some(names)) lines.push(slug);
-	return lines.length ? `${lines.join('\n')}\n` : '';
-}
-
-// The cover and masks a draft becomes. No AI here: the same draft always gives the same
-// files, and the only change to the picture is the colour of the light.
-export function coverFrom(
+// The cover and masks a draft or an original becomes. No AI here: the same image always
+// gives the same files, and the only change to the picture is the colour of the light.
+export const coverFrom = (
 	config: Config,
-	slug: string,
+	image: string,
 	colours: string,
-	seed: number,
 	format?: 'avif' | 'webp'
-) {
-	const file = draftFile(slug, colours, seed);
-	if (!existsSync(file)) throw new Error(`There's no draft ${file}`);
-	return makeCover(
-		file,
-		pick(config.colours, colours, 'colour pair'),
-		config.settings.theme,
-		format
-	);
-}
+) => makeCover(image, pick(config.colours, colours, 'colour pair'), config.settings.theme, format);
 
-// Writes them next to the post, and remembers which draft it was.
-export function writeCover(
-	slug: string,
-	seed: number,
-	made: Awaited<ReturnType<typeof coverFrom>>
-) {
-	const target = `${posts}${slug}/`;
-	if (!existsSync(target)) throw new Error(`There's no post folder ${target}`);
+type Files = Awaited<ReturnType<typeof coverFrom>>;
+
+function writeFiles(slug: string, made: Files) {
 	const files = {
-		'cover.avif': made.cover,
-		'cover-neon.webp': made.neon,
-		'cover-detail.webp': made.detail
+		[coverFile(slug, 'cover.avif')]: made.cover,
+		[coverFile(slug, 'cover-neon.webp')]: made.neon,
+		[coverFile(slug, 'cover-detail.webp')]: made.detail
 	};
-	for (const [name, data] of Object.entries(files)) writeFileSync(target + name, data);
-	changeState((state) => void (state.used[slug] = seed));
-	return Object.entries(files).map(([name, data]) => ({ file: target + name, size: data.length }));
+	for (const [file, data] of Object.entries(files)) writeFileSync(file, data);
+	return Object.entries(files).map(([file, data]) => ({ file, size: data.length }));
 }
 
-// Prettier with the repo's options, like scripts/content-format.ts.
-const { plugins: _plugins, overrides: _overrides, ...options } = prettierConfig;
-
-export async function saveScene(slug: string, scene: Scene) {
-	const yaml = withScene(readFileSync(configFile, 'utf8'), slug, scene);
-	writeFileSync(configFile, await format(yaml, { ...options, parser: 'yaml' }));
+// How a draft was made, from what SwarmUI wrote in the PNG: the truth about this image,
+// whatever the settings say now.
+export async function recordFor(config: Config, draft: string, colours: string, scene: Scene) {
+	const { comments = [] } = await sharp(draft).metadata();
+	const text = comments.find(({ keyword }) => keyword === 'parameters')?.text;
+	if (!text) throw new Error(`${draft} doesn't say how it was made`);
+	const { sui_image_params: made, sui_models: models, sui_extra_data: extra } = JSON.parse(text);
+	const model = models.find(({ param }: { param: string }) => param === 'model');
+	if (model?.name !== config.settings.model || models.length !== 1) {
+		const names = models.map(({ name }: { name: string }) => name).join(', ');
+		throw new Error(`covers.yaml has no credits for what made this draft: ${names}`);
+	}
+	return {
+		...tidyScene(scene),
+		reviewed: { picture: false, alt: false },
+		made: {
+			date: extra.date,
+			seed: made.seed,
+			steps: made.steps,
+			cfg: made.cfgscale,
+			width: made.width,
+			height: made.height,
+			colours,
+			prompt: made.prompt
+		},
+		credits: {
+			model: { ...config.settings.credits, file: model.name, hash: model.hash },
+			app: `SwarmUI ${made.swarm_version}`
+		}
+	} satisfies CoverRecord;
 }
 
-// A post's markdown file, in English or Spanish.
-export const postFile = (slug: string, locale: 'en' | 'es') =>
-	`${posts}${slug}/${slug}${locale === 'es' ? '.es' : ''}.md`;
-
-// A post's file with a new alt text for its cover, as text to write: the same as
-// pnpm content:format would make it, so nothing else in the file changes.
-export async function withAlt(file: string, cover: string): Promise<string> {
-	const entry = { ...readEntry(readFileSync(file, 'utf8')), cover };
-	return format(writeEntry(entry), { ...options, parser: 'markdown' });
+// Everything a draft becomes, made but not written, so a problem leaves the files alone.
+export async function prepare(config: Config, slug: string, colours: string, seed: number) {
+	const draft = draftFile(slug, colours, seed);
+	if (!existsSync(draft)) throw new Error(`There's no draft ${draft}`);
+	const made = await coverFrom(config, draft, colours);
+	const record = await recordFor(config, draft, colours, madeWith(slug, colours, seed).scene);
+	// Lossless: the same pixels, so the same masks, in a smaller file than the PNG.
+	const original = await sharp(draft).webp({ lossless: true, effort: 6 }).toBuffer();
+	return { made, record: await toYaml(record), original };
 }
+
+// Writes it all next to the post, takes the post off the list and deletes its drafts.
+export async function finish(slug: string, ready: Awaited<ReturnType<typeof prepare>>) {
+	writeFileSync(coverFile(slug, 'cover-original.webp'), ready.original);
+	writeFileSync(recordFile(slug), ready.record);
+	const files = writeFiles(slug, ready.made);
+	const { [slug]: _done, ...others } = readQueue();
+	await writeQueue(others);
+	// Last: until here, it can be done again.
+	rmSync(`${drafts}${slug}`, { recursive: true, force: true });
+	return files;
+}
+
+// The cover and masks again, from the original: after changing the masks' ranges or the
+// default theme's colours. The picture is the same, so its review marks stay.
+export async function remake(config: Config, slug: string) {
+	const record = readRecord(slug);
+	const original = coverFile(slug, 'cover-original.webp');
+	if (!record || !existsSync(original)) throw new Error(`${slug} has no original to use`);
+	return writeFiles(slug, await coverFrom(config, original, record.made.colours));
+}
+
+// --- One job at a time ---
 
 // Only one process may use SwarmUI at a time: two would fill the memory. The lock holds
 // the process's id, so one left behind by a crash doesn't count.

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import AdminMenu from '#lib/components/AdminMenu.svelte';
 	import { m, route } from '#lib/i18n/index.ts';
 	import { isInside, sections } from '#lib/links.ts';
 </script>
@@ -25,6 +26,9 @@
 				</a>
 			</li>
 		{/each}
+		<!-- Not $app/env's dev: that hides the menu in a build, but its code still ships.
+		     Vite writes this one as false, so the code is removed. -->
+		{#if import.meta.env.DEV}<li><AdminMenu /></li>{/if}
 	</ul>
 </nav>
 
