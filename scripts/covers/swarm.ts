@@ -54,6 +54,9 @@ export async function committed(): Promise<number | undefined> {
 	return Number(out.toString().trim()) / 1024;
 }
 
+// An image cancelled because of memory: the only failure worth trying again.
+export class OutOfMemory extends Error {}
+
 export class Swarm {
 	#session = '';
 
@@ -119,7 +122,9 @@ export class Swarm {
 				await call('InterruptAll', { session_id: this.#session, other_sessions: false });
 				await request.catch(() => {});
 				await this.free();
-				throw new Error(`Cancelled: memory reached ${peak.toFixed(1)} GB (limit ${memory.limit})`);
+				throw new OutOfMemory(
+					`Cancelled: memory reached ${peak.toFixed(1)} GB (limit ${memory.limit})`
+				);
 			}
 			await Promise.race([request.catch(() => {}), seconds(1)]);
 		}
