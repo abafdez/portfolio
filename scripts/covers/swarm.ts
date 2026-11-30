@@ -47,14 +47,23 @@ async function call(name: string, body: object): Promise<Answer> {
 	return answer;
 }
 
-// The memory Windows has promised to programs, in GB (Task Manager's "Committed").
-// Only known from WSL on Windows: anywhere else there's no check.
-export async function committed(): Promise<number | undefined> {
+// In GB: the memory Windows has promised to programs (Task Manager's "Committed"), and
+// the most we let it reach. That's a margin below what Windows can promise now (RAM plus
+// pagefile), read each time, so it follows the pagefile's size: near that point, any
+// program can fail. Only known from WSL on Windows: anywhere else there's no check.
+export async function readMemory(): Promise<{ used: number; limit: number } | undefined> {
 	if (!wsl) return undefined;
 	const script =
-		'$o = Get-CimInstance Win32_OperatingSystem; [int](($o.TotalVirtualMemorySize - $o.FreeVirtualMemory) / 1KB)';
+		'$o = Get-CimInstance Win32_OperatingSystem; [int](($o.TotalVirtualMemorySize - $o.FreeVirtualMemory) / 1KB); [int]($o.TotalVirtualMemorySize / 1KB)';
 	const out = await run('powershell.exe', ['-NoProfile', '-Command', script]);
-	return Number(out.toString().trim()) / 1024;
+	const [used, total] = out
+		.toString()
+		.trim()
+		.split(/\s+/)
+		.map((mb) => Number(mb) / 1024);
+	// A reading we can't understand must not turn the check off.
+	if (!(used > 0 && total > used)) throw new Error(`Couldn't read Windows' memory: ${out}`);
+	return { used, limit: total - config.settings.memory.margin };
 }
 
 // An image cancelled because of memory: the only failure worth trying again.
@@ -95,17 +104,21 @@ export class Swarm {
 	// Frees the memory and checks that a model (Krea, unless it says) fits under the limit.
 	async makeRoom(model = config.settings.memory.model) {
 		await this.free();
-		const { limit } = config.settings.memory;
-		const now = await committed();
-		if (now === undefined) return;
-		console.error(`Memory: ${now.toFixed(1)} GB committed, about ${model} GB more for the model`);
-		if (now + model > limit)
-			throw new Error(`Not enough room under ${limit} GB: close some apps and try again`);
+		const now = await readMemory();
+		if (!now) return;
+		const { used, limit } = now;
+		console.error(
+			`Memory: ${used.toFixed(1)} GB committed, about ${model} GB more for the model, limit ${limit.toFixed(1)} GB`
+		);
+		if (used + model > limit) {
+			throw new Error(
+				`Not enough room: get it below ${(limit - model).toFixed(1)} GB (close some apps) and try again`
+			);
+		}
 	}
 
 	// Waits for a request, checking the memory meanwhile. Above the limit, cancels it.
 	async #watch<T>(request: Promise<T>, cancel: () => Promise<unknown>) {
-		const { limit } = config.settings.memory;
 		let done = false;
 		let peak = 0;
 		const ended = request.then(
@@ -113,13 +126,15 @@ export class Swarm {
 			() => void (done = true)
 		);
 		while (!done) {
-			const now = await committed();
-			if (now !== undefined) peak = Math.max(peak, now);
-			if (peak > limit) {
+			const now = await readMemory();
+			if (now) peak = Math.max(peak, now.used);
+			if (now && now.used > now.limit) {
 				await cancel();
 				await ended;
 				await this.free();
-				throw new OutOfMemory(`Cancelled: memory reached ${peak.toFixed(1)} GB (limit ${limit})`);
+				throw new OutOfMemory(
+					`Cancelled: memory reached ${peak.toFixed(1)} GB (limit ${now.limit.toFixed(1)} GB)`
+				);
 			}
 			await Promise.race([ended, seconds(1)]);
 		}
@@ -131,10 +146,9 @@ export class Swarm {
 	// same question gets the same answer.
 	async describe(image: Buffer, prompt: string): Promise<string> {
 		const { encoder, memory } = config.settings;
-		const now = await committed();
+		const now = await readMemory();
 		// Krea may still be loaded.
-		if (now !== undefined && now + memory.encoder > memory.limit)
-			await this.makeRoom(memory.encoder);
+		if (now && now.used + memory.encoder > now.limit) await this.makeRoom(memory.encoder);
 
 		const workflow = {
 			clip: { class_type: 'CLIPLoader', inputs: { clip_name: encoder, type: 'krea2' } },

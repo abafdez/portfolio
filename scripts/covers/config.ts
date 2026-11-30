@@ -22,7 +22,7 @@ export type Config = {
 		colours: string;
 		// The default theme's neon and detail, as sRGB: cover.avif is painted with them.
 		theme: { neon: [number, number, number]; detail: [number, number, number] };
-		memory: { limit: number; model: number; encoder: number };
+		memory: { margin: number; model: number; encoder: number };
 		encoder: string;
 		// Who made the model. Its file and hash come from each image.
 		credits: { name: string; by: string; url: string; licence: string };

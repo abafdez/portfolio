@@ -113,17 +113,24 @@ function wholeNumber(name: 'seeds' | 'from' | 'steps', min: number, max: number)
 	return value;
 }
 
-// An image cancelled because of memory is tried twice more, with the model unloaded and
-// the memory checked first. The limit never changes.
-async function imageWithRetries(swarm: Swarm, prompt: string, seed: number, steps: number) {
-	for (let attempt = 1; ; attempt++) {
-		try {
-			return await swarm.image(prompt, seed, steps);
-		} catch (error) {
-			if (stopping || !(error instanceof OutOfMemory) || attempt === 3) throw error;
-			console.log(`  ${error.message}. Trying again…`);
-			await swarm.makeRoom();
+// Another program may have needed memory for a moment, so one cancelled image is tried
+// again, with the model unloaded and the memory checked first. Only once in each job: if
+// it happens again, Krea doesn't fit, and loading it again for every image takes forever.
+let retried = false;
+async function imageWithRetry(swarm: Swarm, prompt: string, seed: number, steps: number) {
+	try {
+		return await swarm.image(prompt, seed, steps);
+	} catch (error) {
+		if (stopping || !(error instanceof OutOfMemory)) throw error;
+		if (retried) {
+			throw new Error(
+				`${error.message}, for the second time. Krea doesn't fit: close some apps or make the pagefile bigger, then run this again. The finished drafts are saved`
+			);
 		}
+		retried = true;
+		console.log(`  ${error.message}. Trying again, once…`);
+		await swarm.makeRoom();
+		return imageWithRetry(swarm, prompt, seed, steps);
 	}
 }
 
@@ -173,7 +180,7 @@ async function draft() {
 				if (stopping) break;
 				const start = performance.now();
 				console.log(`${i + 1}/${missing.length} ${slug}, seed ${seed}…`);
-				const image = await imageWithRetries(swarm, prompt, seed, steps);
+				const image = await imageWithRetry(swarm, prompt, seed, steps);
 				library.saveDraft(slug, colours, seed, image, { scene, prompt, steps });
 				console.log(`  ${Math.round((performance.now() - start) / 1000)} s`);
 			}

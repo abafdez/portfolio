@@ -17,8 +17,11 @@ settings:
     neon: [89, 237, 123]
     detail: [96, 219, 212]
   memory:
-    limit: 52 # GB of Windows' committed memory; above it the image is cancelled
-    model: 22 # GB that loading Krea adds
+    # GB to leave free below what Windows can promise (its RAM plus its pagefile). Above
+    # that, the image is cancelled. For more room, make the pagefile bigger: a smaller
+    # margin could make other apps fail.
+    margin: 4
+    model: 25 # GB that Krea adds; the second image needs about 1 GB more than the first
     encoder: 11 # GB that loading only the text encoder adds
   # Krea's text encoder. It's also a language model that can see, so it writes the alt text.
   encoder: qwen3vl_4b.safetensors
