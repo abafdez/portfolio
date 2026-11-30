@@ -94,7 +94,7 @@ export default defineConfig({
 	// so a test imports files exactly like the site does (#lib/…, import.meta.glob).
 	// A test lives next to the file it tests: content.ts -> content.test.ts.
 	test: {
-		include: ['src/**/*.test.ts']
+		include: ['src/**/*.test.ts', 'scripts/**/*.test.ts']
 	},
 	// The base path for our own code, written into it at build time: '/portfolio' in a
 	// build, '' in dev. The reroute hook (src/hooks.ts) needs it to find the /es in a URL.

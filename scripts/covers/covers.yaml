@@ -1,0 +1,115 @@
+# Everything that decides how a cover looks. README.md, next to this file, explains it.
+# {neon} and {detail} become the chosen colour pair's words, {top} and {bottom} the titles.
+
+settings:
+  model: krea/Krea_2_Turbo_-_v1-0.safetensors
+  steps: 8
+  cfg: 1 # 1 is "no extra guidance" in SwarmUI; never 0 (Krea's own number for it)
+  # Sizes are multiples of 16. The 12 extra rows are trimmed to make exactly 1600 x 900,
+  # the biggest size the site shows, so a cover is never upscaled.
+  width: 1600
+  height: 912
+  colours: magenta-lime
+  # cover.avif is painted with the default theme's dark --brand and --code-type (tokens.css),
+  # as sRGB. Change them here too if they change there, and run "use" again.
+  theme:
+    neon: [89, 237, 123]
+    detail: [96, 219, 212]
+  memory:
+    limit: 52 # GB of Windows' committed memory; above it the image is cancelled
+    model: 22 # GB that loading Krea adds
+
+# The colours Krea paints with. They mark where the light is: the site sets the final
+# colours with the masks, so they only need to be easy to tell apart. Magenta and lime
+# were the cleanest of the four pairs tested (design/cover-generation.md, round 9).
+# masks: where each colour is, in OKLCH. hue: from and to, in degrees; soft: how many
+# degrees its edges fade over; chroma: where the mask starts, and where it's solid.
+colours:
+  magenta-lime:
+    neon: pure magenta
+    detail: bright yellowish lime green
+    masks:
+      neon: { hue: [300, 350], soft: 15, chroma: [0.02, 0.08] }
+      detail: { hue: [102, 128], soft: 6, chroma: [0.06, 0.12] }
+
+# The same in every cover, in this order: before, the scene, machine, titles, background.
+style:
+  before: >-
+    A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a
+    high three-quarter angle, like a premium product photograph.
+  machine: >-
+    The machine is made of thin layers of neutral graphite grey brushed metal and perfectly
+    colourless glass, with exposed black circuit boards, grey microchips, fine silver traces,
+    small screws, connectors and neat black cables. It is dense with small working parts, and each
+    station has its own clear shape. All its parts are packed close together in two staggered
+    rows. It has thin sharp edges, realistic materials and crisp reflections. It stands alone in
+    the middle of the image and fills a little less than half of the image height, with empty
+    dark space above and below it. Strong, bright {neon} neon
+    light runs through the whole machine and is easy to see at a small size: thick glowing light
+    tubes along all the main horizontal and vertical edges of every station, thick glowing cables
+    that join each station to the next, and clear reflections of that light on the metal and the
+    floor. Apart from the {neon} light and the one {detail} object, the machine is only grey,
+    black and white.
+  titles: >-
+    At the top, one straight horizontal title line reads "{top}". At the bottom, one straight
+    horizontal title line reads "{bottom}". The titles are not part of the isometric perspective:
+    they face the viewer exactly front-on, like the title on a film poster, perfectly level, with
+    every letter upright and the same height. Only the flat front faces of the letters are
+    visible. Both lines are centred, slightly narrower than the machine, complete, in front of the
+    scene and easy to read. They use bold condensed sans-serif capitals in solid matte warm ivory
+    white ceramic, evenly lit by a neutral white studio light. They do not glow, and they cast a
+    soft shadow on the scene behind them.
+  background: >-
+    The floor is smooth, near-black and empty, with only a very faint, fine grey drafting grid that
+    fades into darkness. The background is calm, dark, neutral empty space, continuous from edge
+    to edge of the whole wide image. The only words are the two title lines and the short labels
+    named above, each spelled exactly as written. All other surfaces and displays use only simple
+    shapes.
+
+# One per post, by its folder name. The scene shows how the post's idea works, in 5 or 6 parts,
+# with one {detail} object described where it first appears, and 3 short labels at most.
+covers:
+  2026-11-30-covers-that-change-with-the-theme:
+    top: ONE COVER
+    bottom: EVERY THEME
+    scene: >-
+      The machine is an optical workbench with five connected stations, read from left to right.
+      First, a small projector with a lens. Second, a square plate of grey glass in a metal frame.
+      Third, a second square glass plate in a metal frame, crossed by a pattern of thin glowing
+      {neon} lines. Fourth, a third square glass plate in a metal frame, completely clear except
+      for one large round glowing {detail} disc in its centre. Fifth, a flat display that shows a
+      simple drawing of a lamp. A control panel in front has a row of seven round knobs.
+  2026-11-30-fewer-things-clearer-titles:
+    top: LESS NOISE
+    bottom: CLEARER TITLES
+    scene: >-
+      The machine is an inspection bench with five connected stations, read from left to right.
+      First, an overfull tray holds a pile of many tiny mixed metal parts. Second, a precise robot
+      arm lifts parts out of the tray. Third, a large round magnifying lens stands upright on a
+      jointed stand, and its thick ring glows {detail}. Fourth, a flat plate holds only three neat,
+      simple metal shapes with space between them. Fifth, a small square display stands next to a
+      wide display, and both show the same three simple shapes.
+  2026-11-26-a-glob-is-a-list-you-ship:
+    top: A GLOB IS A LIST
+    bottom: YOU SHIP
+    scene: >-
+      The machine is a production line with five connected stations, read from left to right.
+      First, a tall rack is full of dozens of thin, colourless glass file cards, and one single
+      thin glowing {detail} file card stands alone on top of the rack in a small metal clip.
+      Second, a fan of many fine cables leads out of the rack. Third, a precise metal funnel with
+      a star-shaped opening has a plate labelled "GLOB". Fourth, a small press with metal rollers.
+      Fifth, a clear glass crate is packed so full of colourless glass cards that they stick out
+      of its open lid; it has a plate labelled "BUNDLE" and stands on a scale with a large round
+      white dial.
+  2026-11-18-a-light-theme-that-looks-like-paper:
+    top: A LIGHT THEME
+    bottom: LIKE PAPER
+    scene: >-
+      The machine is a design test bench with six connected instruments. In the centre, a tilted
+      drawing tablet with a thin metal frame holds one thick sheet of white paper, printed with a
+      simple web page layout of dark bars and one picture block. Above it, a jointed metal lamp
+      lights the paper. On the left, a rack holds three square sample plates, one white, one grey
+      and one black, next to a small printer with a roll of white paper. On the right, a lens on a
+      jointed arm points at the paper, connected by a cable to a measuring instrument with a wide
+      glowing {detail} display that shows "4.5:1" in black. Below the tablet, an open drawer shows
+      rows of small control knobs.

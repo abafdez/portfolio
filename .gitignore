@@ -27,6 +27,9 @@ vite.config.ts.timestamp-*
 # Someone else's skill, with no licence: local only (github.com/AI-KSK/krea2-prompt-suite)
 .claude/skills/krea2-prompt-suite/
 
+# Cover drafts (pnpm covers)
+/.covers/
+
 # Playwright MCP screenshots and snapshots
 .playwright-mcp/
 
