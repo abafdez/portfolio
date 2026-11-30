@@ -74,6 +74,11 @@ export class Swarm {
 			throw new Error(`SwarmUI doesn't have ${config.settings.model}`);
 	}
 
+	// Cancels the image being made.
+	async interrupt() {
+		await call('InterruptAll', { session_id: this.#session, other_sessions: false });
+	}
+
 	// Unloads the models. The next image loads them again (about 100 s from a hard drive).
 	async free() {
 		await call('FreeBackendMemory', {
@@ -96,8 +101,8 @@ export class Swarm {
 	}
 
 	// Makes one image (a PNG). Checks the memory while it's made, and cancels above the limit.
-	async image(prompt: string, seed: number): Promise<Buffer> {
-		const { model, steps, cfg, width, height, memory } = config.settings;
+	async image(prompt: string, seed: number, steps: number): Promise<Buffer> {
+		const { model, cfg, width, height, memory } = config.settings;
 		let done = false;
 		let peak = 0;
 		const request = call('GenerateText2Image', {
@@ -119,7 +124,7 @@ export class Swarm {
 			const now = await committed();
 			if (now !== undefined) peak = Math.max(peak, now);
 			if (peak > memory.limit) {
-				await call('InterruptAll', { session_id: this.#session, other_sessions: false });
+				await this.interrupt();
 				await request.catch(() => {});
 				await this.free();
 				throw new OutOfMemory(

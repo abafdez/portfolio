@@ -28,9 +28,11 @@ export type Config = {
 	covers: Record<string, Scene>;
 };
 
-export const config: Config = parse(
-	readFileSync(new URL('./covers.yaml', import.meta.url), 'utf8')
-);
+export const configFile = new URL('./covers.yaml', import.meta.url);
+
+// Reads the file each time: the picker page runs for hours, and the file changes.
+export const loadConfig = (): Config => parse(readFileSync(configFile, 'utf8'));
+export const config = loadConfig();
 
 // An entry by its name, or an error that lists the ones there are.
 export function pick<T>(list: Record<string, T>, name: string, what: string): T {
@@ -42,10 +44,10 @@ export function pick<T>(list: Record<string, T>, name: string, what: string): T 
 	return list[name];
 }
 
-export function promptFor(slug: string, colours: string): string {
-	const { top, bottom, scene } = pick(config.covers, slug, 'cover');
-	const { neon, detail } = pick(config.colours, colours, 'colour pair');
-	const { before, machine, titles, background } = config.style;
+export function promptFor(slug: string, colours: string, from = config): string {
+	const { top, bottom, scene } = pick(from.covers, slug, 'cover');
+	const { neon, detail } = pick(from.colours, colours, 'colour pair');
+	const { before, machine, titles, background } = from.style;
 	const words: Record<string, string> = { top, bottom, neon, detail };
 	return [before, scene, machine, titles, background]
 		.join(' ')
@@ -54,4 +56,38 @@ export function promptFor(slug: string, colours: string): string {
 				throw new Error(`covers.yaml: {${name}} isn't one of ${Object.keys(words)}`);
 			return words[name];
 		});
+}
+
+// What's wrong with a scene, or undefined if nothing.
+export function sceneProblem({ top, bottom, scene }: Scene): string | undefined {
+	if (!top.trim() || !bottom.trim()) return 'Both title lines need some text';
+	// The prompt puts the titles in quotes, and fills in {words}.
+	if (/["{}\n]/.test(top + bottom)) return `A title can't have ", { or } in it`;
+	if (!scene.includes('{detail}')) return 'The scene needs one {detail} object';
+	const unknown = scene.match(/\{(?!(?:detail|neon)\})[^}]*\}?/);
+	if (unknown) return `${unknown[0]} isn't a colour: use {detail} or {neon}`;
+}
+
+// covers.yaml with one scene changed or added. Only that scene's lines are replaced: writing
+// the whole file back from its data would wrap every other line again.
+export function withScene(yaml: string, slug: string, { top, bottom, scene }: Scene): string {
+	const block = [
+		`  ${slug}:`,
+		`    top: ${JSON.stringify(top.trim())}`,
+		`    bottom: ${JSON.stringify(bottom.trim())}`,
+		'    scene: >-',
+		`      ${scene.replace(/\s+/g, ' ').trim()}`,
+		''
+	].join('\n');
+	// The post's line, and the lines indented under it.
+	const old = new RegExp(`^  ${slug}:\\n(?:    .*\\n)*`, 'm');
+	// covers: is the file's last part, so a new scene goes at the end.
+	const out = old.test(yaml) ? yaml.replace(old, () => block) : `${yaml.trimEnd()}\n${block}`;
+	// Read back, to be sure that only this scene is different.
+	const [before, after]: Config[] = [parse(yaml), parse(out)];
+	const others = ({ covers, ...rest }: Config) =>
+		JSON.stringify([rest, { ...covers, [slug]: undefined }]);
+	if (others(before) !== others(after) || after.covers[slug]?.top !== top.trim())
+		throw new Error(`covers.yaml wouldn't be right with that scene, so it wasn't saved`);
+	return out;
 }

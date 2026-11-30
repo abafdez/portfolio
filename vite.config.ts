@@ -6,6 +6,7 @@ import { enhancedImages } from '@sveltejs/enhanced-img';
 import OpenProps from 'open-props'; //Styling
 import postcssJitProps from 'postcss-jit-props'; //treeshaking for styles
 import { cms } from './src/lib/cms/plugin.ts'; // Sveltia CMS at /admin, dev only
+import { covergen } from './src/lib/covergen/plugin.ts'; // the cover picker at /covergen, dev only
 import { drafts } from './src/lib/drafts.ts'; // leaves draft posts out of a build
 import { lucideNames } from './src/lib/cms/lucide-names.ts'; // the CMS icon picker's list
 import { yamlData } from './src/lib/yaml-data.ts'; // import x from '/content/x.yaml?data'
@@ -46,6 +47,7 @@ function mdsvexFirst(plugins: Plugin[]) {
 export default defineConfig({
 	plugins: [
 		cms(),
+		covergen(),
 		drafts(),
 		lucideNames(),
 		yamlData(),

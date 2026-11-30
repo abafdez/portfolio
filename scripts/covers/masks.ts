@@ -16,14 +16,16 @@ const maskSize = { width: 800, height: 450 };
 
 type Rgb = [number, number, number];
 
-const toLinear = (value: number) => {
+// The 256 values worked out once: there are millions of pixels.
+const linear = Array.from({ length: 256 }, (_, value) => {
 	const c = value / 255;
 	return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-};
+});
 
 // sRGB (0 to 255) to chroma and hue in OKLCH (https://bottosson.github.io/posts/oklab/).
-export function chromaAndHue(rgb: Rgb): { chroma: number; hue: number } {
-	const [r, g, b] = rgb.map(toLinear);
+type ChromaHue = { chroma: number; hue: number };
+export function chromaAndHue(rgb: Rgb): ChromaHue {
+	const [r, g, b] = rgb.map((value) => linear[value]);
 	const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459645 * b);
 	const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
 	const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
@@ -43,8 +45,13 @@ export function smoothstep(from: number, to: number, x: number): number {
 
 // How much a pixel belongs to a colour, from 0 to 1: its hue has to be in the range and
 // its chroma high enough. Grey, black and the ivory title have almost no chroma.
-export function belongs(rgb: Rgb, { hue: [from, to], soft, chroma: [weak, strong] }: Range) {
-	const { chroma, hue } = chromaAndHue(rgb);
+export const belongs = (rgb: Rgb, range: Range) => inRange(chromaAndHue(rgb), range);
+
+function inRange(
+	{ chroma, hue }: ChromaHue,
+	{ hue: [from, to], soft, chroma: [weak, strong] }: Range
+) {
+	if (chroma <= weak) return 0;
 	// Measured from the middle of the range, the short way round: 350° and 10° are close.
 	const middle = (from + to) / 2;
 	const away = Math.abs(((hue - middle + 540) % 360) - 180);
@@ -55,8 +62,11 @@ export function belongs(rgb: Rgb, { hue: [from, to], soft, chroma: [weak, strong
 // Krea's colour also leaves faint traces, like the last of a reflection. They're too weak
 // for the mask: recolouring always gives a pixel the new colour's full saturation, so a
 // dim floor would glow. They turn grey instead, or magenta would stay in every theme.
-const trace = (pixel: Rgb, range: Range) =>
-	belongs(pixel, { ...range, soft: range.soft + 10, chroma: [0.005, 0.02] });
+const traceOf = (range: Range): Range => ({
+	...range,
+	soft: range.soft + 10,
+	chroma: [0.005, 0.02]
+});
 
 // Gives a pixel a colour's hue and saturation but keeps its own lightness: the W3C's
 // formulas for mix-blend-mode: color, so this file and the browser agree.
@@ -77,7 +87,9 @@ export function tint(pixel: Rgb, colour: Rgb): Rgb {
 export async function makeCover(
 	draft: string | Buffer,
 	{ masks }: Colours,
-	theme: { neon: Rgb; detail: Rgb }
+	theme: { neon: Rgb; detail: Rgb },
+	// AVIF takes seconds to encode, so the picker page shows WebP: same pixels, bigger file.
+	format: 'avif' | 'webp' = 'avif'
 ) {
 	const { width, height } = size;
 	// 'cover' keeps the width and trims the 12 extra rows, 6 at each edge: nothing is resized.
@@ -91,12 +103,18 @@ export async function makeCover(
 	const detail = Buffer.alloc(count);
 	const painted = Buffer.alloc(count * 3);
 
+	const traces = { neon: traceOf(masks.neon), detail: traceOf(masks.detail) };
+
 	for (let i = 0; i < count; i++) {
 		const pixel: Rgb = [pixels[i * 3], pixels[i * 3 + 1], pixels[i * 3 + 2]];
-		const n = belongs(pixel, masks.neon);
-		const d = belongs(pixel, masks.detail) * (1 - n);
+		const colour = chromaAndHue(pixel);
+		const n = inRange(colour, masks.neon);
+		const d = inRange(colour, masks.detail) * (1 - n);
 		// Grey: what's left of the traces once the masks have taken their part.
-		const g = Math.max(0, Math.max(trace(pixel, masks.neon), trace(pixel, masks.detail)) - n - d);
+		const g = Math.max(
+			0,
+			Math.max(inRange(colour, traces.neon), inRange(colour, traces.detail)) - n - d
+		);
 		const grey = lum(pixel);
 		const [neonPixel, detailPixel] = [tint(pixel, theme.neon), tint(pixel, theme.detail)];
 		for (let c = 0; c < 3; c++) {
@@ -121,10 +139,11 @@ export async function makeCover(
 			.webp({ quality: 1, alphaQuality: 60 })
 			.toBuffer();
 	};
+	const image = sharp(painted, { raw: { width, height, channels: 3 } });
 	return {
-		cover: await sharp(painted, { raw: { width, height, channels: 3 } })
-			.avif({ quality: 80 })
-			.toBuffer(),
+		cover: await (
+			format === 'avif' ? image.avif({ quality: 80 }) : image.webp({ quality: 90, effort: 0 })
+		).toBuffer(),
 		neon: await mask(neon),
 		detail: await mask(detail),
 		// How much of the image each mask covers: a detail near 0 % means it wasn't found.

@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { existsSync } from 'node:fs';
 import sharp from 'sharp';
-import { config, pick, promptFor } from './config.ts';
+import { readFileSync } from 'node:fs';
+import { config, configFile, pick, promptFor, sceneProblem, withScene } from './config.ts';
+import { namesIn, withPost } from './library.ts';
 import { belongs, chromaAndHue, makeCover, size, tint } from './masks.ts';
 
 const colours = config.colours[config.settings.colours];
@@ -87,4 +89,42 @@ describe('masks', () => {
 		expect(one.share.detail).toBe(0);
 		expect(await sharp(one.cover).metadata()).toMatchObject(size);
 	}, 30_000);
+});
+
+describe('changing a scene', () => {
+	const yaml = readFileSync(configFile, 'utf8');
+	const slug = '2026-11-26-a-glob-is-a-list-you-ship';
+	const scene = { top: 'TWO: PARTS', bottom: "IT'S $& FINE", scene: 'One {detail} cube.' };
+
+	test('changes only its own lines, whatever the text has in it', () => {
+		const out = withScene(yaml, slug, scene);
+		const [start, end] = [
+			yaml.indexOf(`  ${slug}:`),
+			yaml.indexOf('\n  2026', yaml.indexOf(`  ${slug}:`))
+		];
+		expect(out.startsWith(yaml.slice(0, start))).toBe(true);
+		expect(out.endsWith(yaml.slice(end))).toBe(true);
+		expect(out).toContain(`top: "TWO: PARTS"\n    bottom: "IT'S $& FINE"`);
+	});
+
+	test('adds a new one at the end', () => {
+		expect(withScene(yaml, '2026-12-01-new', scene).startsWith(yaml.trimEnd())).toBe(true);
+	});
+
+	test('says what is wrong with one', () => {
+		expect(sceneProblem(scene)).toBeUndefined();
+		expect(sceneProblem({ ...scene, top: ' ' })).toContain('title');
+		expect(sceneProblem({ ...scene, top: 'A "B"' })).toContain('"');
+		expect(sceneProblem({ ...scene, scene: 'A cube.' })).toContain('{detail}');
+		expect(sceneProblem({ ...scene, scene: 'A {detail} {colour} cube.' })).toContain('{colour}');
+	});
+});
+
+test('a list of posts: adding and removing keeps the rest', () => {
+	const list = '# wide titles\none 5001\ntwo\n';
+	expect(namesIn(list)).toEqual(['one', 'two']);
+	expect(withPost(list, 'three', true)).toBe(`${list}three\n`);
+	expect(withPost(list, 'one', true)).toBe(list);
+	expect(withPost(list, 'one', false)).toBe('# wide titles\ntwo\n');
+	expect(withPost('one\n', 'one', false)).toBe('');
 });
