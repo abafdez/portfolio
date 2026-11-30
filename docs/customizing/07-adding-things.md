@@ -75,6 +75,14 @@ Like `::video` and `::yt`, a leaf directive with fixed, checked arguments (for a
 4. The CMS gets an editor component for it automatically (`src/lib/cms/components.ts` reads the same fields).
 5. Document it in `content/blog/posts/README.md`.
 
+## A directive that takes images
+
+`:::image-slider` and `:::image-picker` (`src/lib/markdown/directives/`) show how a block can draw its images itself:
+
+1. In `directives-plugin.ts`, `takeImages()` reads the images inside the block, takes them out of the markdown and passes them on as JSON (`images`), because a directive's props are strings. It also lists their files with `ctx.add('files', …)`.
+2. `bodies.ts` reads that list from `plugin_data['site-directives'].files`, and the page loads the files (`media.ts`) before it shows. The component gets each one from `markdownMedia()`. The CMS preview gives it Sveltia's files instead, so it needs no changes.
+3. The slider's styles are in `global.css` (`.image-slider`). Reduced motion gives every element a 0.01ms transition, so anything that follows the pointer needs `transition-property: none`, or it can trail a step behind.
+
 ## An Awesome list
 
 1. `content/awesome/<slug>.yaml`: `title` and `description` as `{ en, es }`, an `icon:` (a Lucide name, lucide.dev/icons) or a `logo:` (a Simple Icons slug, simpleicons.org) for its card, `updated`, and `categories` with `name` (`{ en, es }`) and `links` (`title`, `url` that must be `https://`, `description` as `{ en, es }`, `tags`).

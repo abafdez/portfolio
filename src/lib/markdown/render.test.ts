@@ -206,6 +206,54 @@ describe('directives', () => {
 	});
 });
 
+describe('image comparisons', () => {
+	const image = (n: number) => `![Cover "${n}"](./${n}.png "Round ${n}")`;
+	const slider = (...lines: string[]) =>
+		html([':::image-slider[Two **rounds**]', ...lines, ':::'].join('\n'));
+	const picker = (args: string, count = 3) =>
+		html(
+			`:::image-picker[Pick two]${args}\n${Array.from({ length: count }, (_, i) => image(i + 1)).join('\n\n')}\n:::`
+		);
+
+	test.each([
+		['on lines of their own', [image(1), image(2)]],
+		['with a blank line between', [image(1), '', image(2)]]
+	])(':::image-slider: A and B under one range input, images %s', async (_, lines) => {
+		const out = await slider(...lines);
+		expect(out.match(/<img /g)).toHaveLength(2);
+		expect(out).toMatch(/image-slider-a"><img[^>]*src="\/files\/1\.png"/);
+		expect(out).toMatch(/image-slider-b"><img[^>]*src="\/files\/2\.png"/);
+		expect(out).toContain('alt="Cover &quot;1&quot;"');
+		expect(out).toContain('aria-valuetext="50% A, 50% B"');
+		expect(out).toContain('<strong>B</strong> Round 2');
+		expect(out).toMatch(/<figcaption>Two <strong>.*rounds.*<\/strong><\/figcaption>/);
+	});
+
+	test(':::image-picker starts on the first two, or on a and b', async () => {
+		expect(await picker('')).toMatch(/image-slider-a"><img[^>]*src="\/files\/1\.png"/);
+		const out = await picker('(a=3, b=1)');
+		expect(out).toMatch(/image-slider-a"><img[^>]*src="\/files\/3\.png"/);
+		expect(out).toMatch(/image-slider-b"><img[^>]*src="\/files\/1\.png"/);
+		expect(out.match(/type="radio"/g)).toHaveLength(5);
+		expect(out.match(/image-picker-badge/g)).toHaveLength(2);
+	});
+
+	test("the controls are in the page's language", async () => {
+		expect(await html(`:::image-slider\n${image(1)}\n${image(2)}\n:::`, { page: 'es' })).toContain(
+			'aria-label="Cuánto se ve de la imagen A"'
+		);
+	});
+
+	test('mistakes fail the build', async () => {
+		await expect(slider(image(1))).rejects.toThrow(/:\d+: :::image-slider needs exactly two/);
+		await expect(slider(image(1), image(2), '', 'Text.')).rejects.toThrow('holds images only');
+		await expect(slider(image(1), '![No label](./2.png)')).rejects.toThrow('needs a label');
+		await expect(picker('', 2)).rejects.toThrow('needs three images or more');
+		await expect(picker('(a=1, b=4)')).rejects.toThrow('from 1 to 3');
+		await expect(picker('(a=2, b=2)')).rejects.toThrow('two different images');
+	});
+});
+
 describe('live demos', () => {
 	test('a ```svelte run block draws its component above its code, named as a demo', async () => {
 		const out = await html(

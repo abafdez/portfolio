@@ -677,6 +677,259 @@
 			}
 		}
 
+		/* Two images under one slider (directives/Slider.svelte): A is on top, cut at --at.
+		   The range input covers the stage and is see-through. Its thumb is as tall as the
+		   stage and --thumb wide (a finger can drag it anywhere on the line), and the input
+		   is half a thumb wider on each side, so the thumb's middle is exactly at --at. */
+		& .image-slider {
+			--thumb: 2.75rem;
+		}
+
+		& .image-slider-stage {
+			position: relative;
+			display: grid;
+			overflow: clip;
+			border: var(--border-size-1) solid var(--surface-3);
+			border-radius: var(--radius-3);
+
+			&:has(input:focus-visible) {
+				outline: var(--border-size-2) solid var(--brand);
+				outline-offset: 2px;
+			}
+
+			& > div {
+				grid-area: 1 / 1;
+			}
+
+			& img {
+				display: block;
+				inline-size: 100%;
+				block-size: 100%;
+				border-radius: 0;
+				object-fit: cover;
+			}
+
+			& .image-slider-a {
+				z-index: 1;
+				clip-path: inset(0 calc(100% - var(--at)) 0 0);
+				/* No transition, not even reduced motion's 0.01ms one (top of this file), which
+				   left the cut and the line a step behind the pointer. */
+				transition-property: none;
+			}
+
+			& input {
+				position: absolute;
+				z-index: 3;
+				inset-block: 0;
+				inset-inline-start: calc(var(--thumb) / -2);
+				inline-size: calc(100% + var(--thumb));
+				block-size: 100%;
+				margin: 0;
+				background: none;
+				appearance: none;
+				outline: none;
+				cursor: ew-resize;
+				/* Up and down still scrolls the page. */
+				touch-action: pan-y;
+			}
+
+			/* One rule per browser: a selector list with one it doesn't know is dropped. */
+			& input::-webkit-slider-runnable-track {
+				block-size: 100%;
+			}
+
+			& input::-webkit-slider-thumb {
+				inline-size: var(--thumb);
+				block-size: 100%;
+				appearance: none;
+				opacity: 0;
+			}
+
+			& input::-moz-range-track {
+				block-size: 100%;
+				background: none;
+			}
+
+			& input::-moz-range-thumb {
+				inline-size: var(--thumb);
+				block-size: 100%;
+				border: 0;
+				opacity: 0;
+			}
+		}
+
+		& .image-slider-line {
+			position: absolute;
+			z-index: 2;
+			inset-block: 0;
+			inset-inline-start: var(--at);
+			inline-size: var(--border-size-2);
+			translate: -50%;
+			transition-property: none;
+			background-color: var(--brand);
+
+			&::after {
+				content: '↔';
+				position: absolute;
+				inset-block-start: 50%;
+				inset-inline-start: 50%;
+				display: grid;
+				place-items: center;
+				inline-size: var(--thumb);
+				aspect-ratio: 1;
+				translate: -50% -50%;
+				border: var(--border-size-2) solid var(--brand);
+				border-radius: var(--radius-round);
+				background-color: var(--surface-1);
+				color: var(--text-1);
+			}
+		}
+
+		& .image-slider-labels {
+			display: flex;
+			justify-content: space-between;
+			gap: var(--size-3);
+			margin-block-start: var(--size-2);
+			font-size: var(--font-size-0);
+
+			& span:last-child {
+				text-align: end;
+			}
+
+			& strong {
+				color: var(--brand);
+			}
+		}
+
+		/* :::image-picker: the slot (A or B) and swap, then the images to choose from. */
+		& .image-picker fieldset {
+			min-inline-size: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+
+		& .image-picker legend {
+			padding: 0;
+			font-family: var(--font-label);
+			font-size: var(--font-size-0);
+		}
+
+		& .image-picker-slots {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: end;
+			justify-content: space-between;
+			gap: var(--size-3);
+			margin-block: var(--size-3);
+
+			& legend {
+				float: inline-start;
+				padding-inline-end: var(--size-3);
+			}
+
+			& label {
+				margin-inline-end: var(--size-3);
+			}
+
+			& input {
+				accent-color: var(--brand);
+			}
+
+			& button {
+				padding: var(--size-1) var(--size-3);
+				border: var(--border-size-1) solid var(--text-2);
+				border-radius: var(--radius-2);
+				background-color: var(--surface-2);
+				color: var(--text-1);
+				font: inherit;
+				font-size: var(--font-size-0);
+				cursor: pointer;
+			}
+		}
+
+		& .image-picker-pool {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+			gap: var(--size-2);
+
+			& legend {
+				margin-block-end: var(--size-2);
+			}
+
+			& label {
+				position: relative;
+				padding: var(--size-1);
+				border: var(--border-size-2) solid var(--surface-3);
+				border-radius: var(--radius-2);
+				background-color: var(--surface-2);
+				font-size: var(--font-size-0);
+				line-height: var(--font-lineheight-2);
+				cursor: pointer;
+
+				&:has(.image-picker-badge) {
+					border-color: var(--brand);
+				}
+
+				&:has(:focus-visible) {
+					outline: var(--border-size-2) solid var(--brand);
+					outline-offset: 2px;
+				}
+			}
+
+			& input {
+				position: absolute;
+				inset: 0;
+				inline-size: 100%;
+				block-size: 100%;
+				margin: 0;
+				opacity: 0;
+				cursor: pointer;
+			}
+
+			& img {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+				aspect-ratio: 16 / 9;
+				border-radius: var(--radius-1);
+				object-fit: cover;
+			}
+		}
+
+		& .image-picker-badge {
+			position: absolute;
+			inset-block-start: var(--size-2);
+			inset-inline-start: var(--size-2);
+			padding-inline: var(--size-2);
+			border-radius: var(--radius-1);
+			background-color: var(--surface-1);
+			color: var(--brand);
+		}
+
+		/* No JavaScript, no slider: both images, and the picker's as a plain gallery. */
+		@media (scripting: none) {
+			& .image-slider-stage {
+				gap: var(--size-2);
+
+				& > div {
+					grid-area: auto;
+				}
+
+				& .image-slider-a {
+					clip-path: none;
+				}
+
+				& :is(input, .image-slider-line) {
+					display: none;
+				}
+			}
+
+			& :is(.image-picker-slots, .image-picker-pool legend, .image-picker-pool input) {
+				display: none;
+			}
+		}
+
 		/* :::steps: numbers from a counter in brand circles, joined by a line. */
 		& .steps {
 			counter-reset: step;

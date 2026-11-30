@@ -179,6 +179,8 @@ A colon, a name and brackets draw a component, with no HTML. `:name[…]` sits i
 | `:kbd[Ctrl+Shift+P]`                         | Keycaps, one per key. A `+` at the end is a key: `:kbd[Ctrl++]`.                                                                     |
 | `:::details[The summary]` … `:::`            | A section the reader opens. The summary is required; `(open=true)` starts it open.                                                   |
 | `:::compare` with a heading per side … `:::` | Sides next to each other, stacked on a phone. Start with a heading (`### Before`); headings of that depth start a side. Two or more. |
+| `:::image-slider[Caption]` … `:::`           | Two images under one slider, A then B (see [Comparing images](#comparing-images)).                                                   |
+| `:::image-picker[Caption]` … `:::`           | Three images or more: the reader picks A and B, and compares them with the same slider.                                              |
 | `:::steps` with a heading per step … `:::`   | Numbered steps (mdsvex's plugin).                                                                                                    |
 | `:::tabs` … `:::`                            | Tabs: a heading per tab, or code blocks named after their language (` ```sh [pnpm] `), one tab each (mdsvex's plugin).               |
 | `::toc[On this page]`                        | The post's headings, nested (mdsvex's plugin). `<!-- no-toc -->` in a heading leaves it out.                                         |
@@ -187,6 +189,28 @@ A colon, a name and brackets draw a component, with no HTML. `:name[…]` sits i
 - **A block inside a block** needs more colons on the outer one: `::::tabs` around a `:::details`.
 - **GitHub and Obsidian show directives as plain text** (`:kbd[Esc]` with its colon and brackets), so keep the text inside them readable on its own.
 - **A line that is only `::word` or `:::word`** is a directive. Write `\::word` to keep it as text.
+
+### Comparing images
+
+Write ordinary images inside, one per line. The quoted text is each image's **label** here (not a caption), and the block's caption goes in the brackets (optional):
+
+```md
+:::image-slider[The same seed, with a new prompt.]
+![A small, dark arcade cabinet](./first.avif 'First prompt')
+![A large, bright arcade cabinet](./second.avif 'Second prompt')
+:::
+
+:::image-picker[All with the same seed.](a=1, b=3)
+![A beige cabinet](./no-lora.avif 'No LoRA')
+![A blue cabinet](./diorama-06.avif 'Diorama 0.6')
+![A navy cabinet](./diorama-10.avif 'Diorama 1.0')
+:::
+```
+
+- **`a` and `b`** are the first pair the picker shows, by position (1 is the first image). Without them, it starts with the first two.
+- **Use images of the same shape** (all 16:9, for example): they're stacked, and one with a different shape is cropped.
+- **The build fails**, naming the file and line, if an image has no label, there's anything other than images inside, the slider doesn't have exactly two, the picker has fewer than three, or `a` and `b` aren't two different images. An image without alt text fails it too.
+- **Without JavaScript** the images show one after the other (the slider) or as a gallery (the picker). GitHub and Obsidian show them as plain images.
 
 ## Live demos
 
