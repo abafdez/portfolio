@@ -145,38 +145,44 @@ This is what Krea made, before any of that:
 With a mask of the light, I can also animate it, without a GIF or any more frames. My first idea was to fade the colour layer in and out. But **that wouldn't dim the light. It would show the green underneath.** I needed another layer that adds light, using the same mask. The glow stays faint and slow until you point at the cover, and then it lights up:
 
 ```css
-@property --glow-high {
-	syntax: '<number>';
-	inherits: true;
-	initial-value: 0.2;
-}
-
+/* Always on: a faint, slow loop. */
 .cover-glow {
 	background-color: var(--cover-neon);
 	mask-image: var(--neon-mask);
 	mix-blend-mode: screen;
-	opacity: var(--glow-low);
-	transition:
-		--glow-low 400ms ease-out,
-		--glow-high 400ms ease-out;
+	opacity: 0;
 	animation: cover-glow 6s ease-in-out infinite;
-}
-
-.themed-cover:hover > .cover-glow {
-	--glow-low: 0.55;
-	--glow-high: 0.8;
 }
 
 @keyframes cover-glow {
 	50% {
-		opacity: var(--glow-high);
+		opacity: 0.2;
 	}
+}
+
+/* Only when you point at it: the same light, at full strength. */
+.themed-cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-color: var(--cover-neon);
+	mask: var(--neon-mask) center / cover no-repeat;
+	mix-blend-mode: screen;
+	opacity: 0;
+	transition: opacity 900ms ease-out;
+}
+
+.themed-cover:hover::after {
+	opacity: 1;
+	transition-duration: 500ms;
 }
 ```
 
-(`--glow-low` is registered in the same way, starting at 0.)
+**The glow uses two layers, because it does two jobs.** I tried it with one. While an animation runs, it controls `opacity`, so a hover rule can't change it. Instead, I changed the two brightness levels the animation moved between, and used [`@property`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property) so they changed gradually. My test showed that both numbers changed smoothly, so I thought it worked.
 
-On hover, I don't change `opacity`, because **the animation is already controlling it**, and an animation beats a normal rule. Instead, I change the two numbers it moves between. Browsers can't normally make a custom property change gradually, because they don't know it's a number. [`@property`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property) tells them, so the light can fade in and out. Cards do the same when you reach them with the keyboard.
+But the **light** didn't change smoothly. If you pointed at the cover when the loop was at its dimmest, the brightness jumped from 0 to 0.55 almost at once. It then took almost three seconds to reach 0.8, its brightest. What you saw depended on where the loop was. I'd tested the settings, not what was on the screen. I only found the problem when I measured the opacity **on every frame**, starting from different points in the loop.
+
+Now the loop never changes. The second layer fades in over half a second, stays at full brightness while you point at the cover, and fades out more slowly, like a tube cooling down. Cards do the same when you reach them with the keyboard.
 
 My first version pulsed twice and stopped after 4.8 seconds, because of [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). Something that moves or blinks on its own for more than five seconds, next to other content, needs a way to pause, stop or hide it. I liked the glow so much that I wanted it to keep going. WCAG describes blinking as changing back and forth in a way that's **meant to draw attention**. A faint six-second fade is meant to do the opposite, so I think it's fine, but **that's my own reading, not a guarantee**. If it were any stronger or faster, I'd add a pause button. With [reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) on, the loop doesn't run. The cover still lights up when you point at it, but doesn't fade.
 

@@ -28,6 +28,7 @@ tags: [css, images, color, tooling]
 - **A better number, a worse picture.** Widening the mask cut the leftover purple from about 5% to 0.15%, but made the whole floor glow. Now the mask follows how strong the light is, and faint traces turn grey separately. The leftover purple is about 0.15% with both, and the floor is dark.
 - The cover's margin and border were on the image, so the layers wouldn't line up. They're on the wrapper now.
 - The masks are black on a transparent background, so you couldn't see them on a dark page without JavaScript. Now they have a white background there.
+- **Pointing at a cover made the light jump, and not to its brightest.** The loop controlled the opacity, so the result depended on where it was: from 0 it jumped to 0.55, then took almost three seconds to reach 0.8. My test had only checked that the settings changed smoothly. Measuring the opacity on every frame showed the jump. The hover light is now its own layer, and fades to full brightness in half a second.
 
 ## Links
 

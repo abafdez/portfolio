@@ -253,7 +253,7 @@ Alfonso preferred the thicker 3D titles of round 8's Light Theme to round 9's fl
 
 Covers in use: theme article 5002, Clearer Titles 5001. Memory peaked at 50 GB.
 
-**Glow (Alfonso):** a faint 6 s loop (opacity 0 to 0.2), brighter on hover or card focus (0.55 to 0.8). It moves between two registered numbers, because the animation controls the opacity. With reduced motion there's no loop, but hover still lights it. Every theme now downloads the neon mask. **WCAG 2.2.2:** whether it covers a fade this faint is a judgement call. A pause button is the safe option.
+**Glow (Alfonso):** a faint 6 s loop (opacity 0 to 0.2), and full brightness on hover or card focus. The hover light is a separate layer that fades in over 500 ms and out over 900 ms. The first version used one layer, and jumped to 0.55 to 0.8 depending on where the loop was. With reduced motion there's no loop, but hover still lights it. Every theme now downloads the neon mask. **WCAG 2.2.2:** whether it covers a fade this faint is a judgement call. A pause button is the safe option.
 
 ### Round 11, drafts for every post (2026-11-30)
 

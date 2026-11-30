@@ -64,20 +64,6 @@
 	}
 }
 
-/* How bright a cover's glow is, at its faintest and its brightest (.themed-cover).
-   Registered, so they can be transitioned. */
-@property --glow-low {
-	syntax: '<number>';
-	inherits: true;
-	initial-value: 0;
-}
-
-@property --glow-high {
-	syntax: '<number>';
-	inherits: true;
-	initial-value: 0.2;
-}
-
 @layer base {
 	/* The page scrollbar: thin, accent thumb on the page background. Standard
 	   properties (Firefox, Chrome 121+); other browsers keep their default. */
@@ -385,6 +371,7 @@
 			background-color: var(--cover-neon);
 			mask-image: var(--neon-mask);
 			mix-blend-mode: screen;
+			opacity: 0;
 		}
 
 		&[data-demo='neon'] > .cover-neon,
@@ -413,40 +400,48 @@
 		}
 	}
 
-	/* The neon breathes, faintly and slowly, and lights up when you point at it, or reach
-	   its card with the keyboard. The animation moves between
-	   --glow-low and --glow-high, and pointing raises both. They're registered numbers, so
-	   the change fades in and out instead of jumping. With reduced motion nothing moves:
-	   pointing at a cover still lights it, at once. */
+	/* Two lights, each with its own layer. The neon always breathes, faintly and slowly
+	   (.cover-glow). Pointing at the cover, or reaching its card with the keyboard, fades
+	   in a second light (::after) to its brightest and keeps it there. One layer for both
+	   didn't work: the loop kept changing the opacity, so how bright it got, and how
+	   suddenly, depended on where the loop was. With reduced motion there's no loop, and
+	   the second light comes on at once. */
 	@media screen and (forced-colors: none) {
-		.themed-cover > .cover-glow {
-			display: block;
-			opacity: var(--glow-low);
-			transition:
-				--glow-low 400ms ease-out,
-				--glow-high 400ms ease-out;
+		.themed-cover:has(> .cover-glow)::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			background-color: var(--cover-neon);
+			mask: var(--neon-mask) center / cover no-repeat;
+			mix-blend-mode: screen;
+			opacity: 0;
+			/* Slower to fade out than in (below), like a tube cooling down. */
+			transition: opacity 900ms ease-out;
+			pointer-events: none;
 		}
 
-		.themed-cover:hover > .cover-glow,
-		[data-morph-card]:is(:hover, :has(a:focus-visible)) .cover-glow {
-			--glow-low: 0.55;
-			--glow-high: 0.8;
+		.themed-cover:hover::after,
+		[data-morph-card]:is(:hover, :has(a:focus-visible)) .themed-cover::after {
+			opacity: 1;
+			transition-duration: 500ms;
 		}
 
-		.themed-cover:is([data-demo='cover'], [data-demo='neon'], [data-demo='detail']) > .cover-glow {
+		.themed-cover:is([data-demo='cover'], [data-demo='neon'], [data-demo='detail'])::after {
 			display: none;
 		}
 	}
 
 	@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
-		.themed-cover > .cover-glow {
+		.themed-cover:not([data-demo='cover'], [data-demo='neon'], [data-demo='detail']) > .cover-glow {
+			display: block;
 			animation: cover-glow 6s ease-in-out infinite;
 		}
 	}
 
 	@keyframes cover-glow {
 		50% {
-			opacity: var(--glow-high);
+			opacity: 0.2;
 		}
 	}
 

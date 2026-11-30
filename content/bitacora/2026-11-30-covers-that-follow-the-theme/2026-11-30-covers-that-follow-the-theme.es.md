@@ -26,6 +26,7 @@ reviewed: false
 - **Un número mejor y una imagen peor.** Al ampliar la máscara, los restos morados pasaron de cerca del 5 % al 0,15 %, pero todo el suelo brillaba. Ahora la máscara sigue la intensidad de la luz, y los restos más débiles se vuelven grises por separado. Queda alrededor de un 0,15 % de morado en ambos casos, y el suelo es oscuro.
 - El margen y el borde de la portada estaban en la imagen, así que las capas no coincidían con ella. Ahora están en el contenedor.
 - Las máscaras son negras sobre un fondo transparente, así que sin JavaScript no se veían en una página oscura. Ahora tienen ahí un fondo blanco.
+- **Al pasar el puntero, la luz daba un salto y no llegaba a su máximo.** El bucle controlaba la opacidad, así que el resultado dependía de su momento: desde 0 saltaba a 0,55 y tardaba casi tres segundos en llegar a 0,8. Mi prueba solo había comprobado que los ajustes cambiaban con suavidad. El salto se vio al medir la opacidad en cada fotograma. Ahora la luz del puntero es otra capa, que llega a plena intensidad en medio segundo.
 
 ## Enlaces
 
