@@ -253,11 +253,23 @@ Alfonso preferred the thicker 3D titles of round 8's Light Theme to round 9's fl
 
 Covers in use: theme article 5002, Clearer Titles 5001. Memory peaked at 50 GB.
 
-**Glow (Alfonso):** a faint 6 s loop (opacity 0 to 0.2), and full brightness on hover or card focus. The hover light is a separate layer that fades in over 500 ms and out over 900 ms. The first version used one layer, and jumped to 0.55 to 0.8 depending on where the loop was. With reduced motion there's no loop, but hover still lights it. Every theme now downloads the neon mask. **WCAG 2.2.2:** whether it covers a fade this faint is a judgement call. A pause button is the safe option.
+**Glow (Alfonso):** a faint 6 s loop (opacity 0 to 0.2), and a brighter light on hover or card focus (0.6; it was 1, and Alfonso found it too bright). The hover light is a separate layer that fades in over 500 ms and out over 900 ms. The first version used one layer, and jumped to 0.55 to 0.8 depending on where the loop was. With reduced motion there's no loop, but hover still lights it. Every theme now downloads the neon mask. **WCAG 2.2.2:** whether it covers a fade this faint is a judgement call. A pause button is the safe option.
 
 ### Round 11, drafts for every post (2026-11-30)
 
 All 84 posts now have a scene in `covers.yaml`. A background run made 174 drafts in 58 minutes: seeds 5002 and 5001 for every post, and 5005 for six. Nothing failed, and memory peaked at 49.9 GB. **No current cover was replaced.** Claude looked at seeds 5002 and 5001 on small sheets, not at full size: 60 posts have a suggested draft (`.covers/picks.txt`) and 24 need another try (`.covers/retry.txt`). 5001 was straight more often than 5002. The usual problems were tilted titles and long lines cut off on the card. Four drafts have spelling mistakes: "SYTNAX" (both Shiki drafts), "YAMAL" (site settings, 5002) and "ACCORDIION" (accordion, 5001).
+
+### Round 12, base machines and alt text (2026-11-30)
+
+**Base machines (Alfonso: more generic prompts, to add a title and some changes).** Seed 7001, one image of each of the five bases. Two had an object and a change: a padlock with a key on the display, and a folder with a magnifying glass. Both came out right. Four bases worked. Two of the five images had a title that was tilted or too wide. The first `hub` had its stations **around** a tower, and lost its neon and cables. With its five stations in a row, both new images had them, and the chain link and the squares on its displays were right. The plain one's rack covered part of the top title. Memory peaked at 51.0 GB.
+
+**Alt text from Krea's text encoder** (`qwen3vl_4b.safetensors`, ComfyUI's `TextGenerateV2`, no sampling), on six covers in use:
+
+- **Only the image:** vague ("multiple interconnected modules").
+- **The image and the scene, both languages at once (kept):** names the parts. It sometimes repeats the scene instead of checking the picture ("dark layouts" on blank screens), and makes small mistakes in Spanish ("un palanca").
+- **The Spanish in a second request, with a word list:** worse ("funil", "cartas" for file cards). An example in the English prompt ("A sorting machine with…") was copied into all six answers.
+
+It added about 10 GB of committed memory (peak 39.6 GB, starting from 29), and gave it back when freed. The first answer took about 43 s, and the next ones about 4 s.
 
 ## Covers that follow the site's theme (built on 2026-11-30)
 

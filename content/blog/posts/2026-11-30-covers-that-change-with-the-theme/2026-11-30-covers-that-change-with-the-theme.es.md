@@ -158,7 +158,7 @@ Con una máscara de la luz también puedo animarla, sin un GIF ni más fotograma
 	}
 }
 
-/* Solo al pasar el puntero: la misma luz, a plena intensidad. */
+/* Solo al pasar el puntero: la misma luz, pero más intensa. */
 .themed-cover::after {
 	content: '';
 	position: absolute;
@@ -171,7 +171,7 @@ Con una máscara de la luz también puedo animarla, sin un GIF ni más fotograma
 }
 
 .themed-cover:hover::after {
-	opacity: 1;
+	opacity: 0.6;
 	transition-duration: 500ms;
 }
 ```
@@ -180,7 +180,7 @@ Con una máscara de la luz también puedo animarla, sin un GIF ni más fotograma
 
 Pero la **luz** no cambiaba con suavidad. Si pasabas el puntero cuando el bucle estaba en su punto más tenue, el brillo saltaba de 0 a 0,55 casi al instante. Después tardaba casi tres segundos en llegar a 0,8, su máximo. Lo que veías dependía del momento del bucle. Había probado los ajustes, no lo que se veía en pantalla. Solo encontré el problema al medir la opacidad **en cada fotograma**, desde distintos puntos del bucle.
 
-Ahora el bucle no cambia nunca. La segunda capa aparece en medio segundo, se queda a plena intensidad mientras el puntero está sobre la portada y se apaga más despacio, como un tubo que se enfría. Las tarjetas hacen lo mismo cuando llegas a ellas con el teclado.
+Ahora el bucle no cambia nunca. La segunda capa aparece en medio segundo, se queda en 0,6 mientras el puntero está sobre la portada (con 1 deslumbraba) y se apaga más despacio, como un tubo que se enfría. Las tarjetas hacen lo mismo cuando llegas a ellas con el teclado.
 
 En mi primera versión, el brillo se intensificaba dos veces y se detenía a los 4,8 segundos, por el criterio [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). Si algo se mueve o parpadea solo durante más de cinco segundos, junto a otro contenido, tiene que haber una forma de pausarlo, detenerlo u ocultarlo. Me gustó tanto el brillo que quise que no parase. Las WCAG describen el parpadeo como un cambio de ida y vuelta **pensado para llamar la atención**. Un cambio tenue de seis segundos busca lo contrario, así que creo que está bien, pero **es mi interpretación, no una garantía**. Si fuera más intenso o más rápido, añadiría un botón de pausa. Con el [movimiento reducido](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) activado, el bucle no se reproduce. La portada se sigue iluminando al pasar el puntero, pero sin transición.
 
