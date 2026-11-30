@@ -126,7 +126,11 @@ export class Swarm {
 			() => void (done = true)
 		);
 		while (!done) {
-			const now = await readMemory();
+			const now = await readMemory().catch(async (error) => {
+				// Nothing would be checking it any more.
+				await cancel();
+				throw error;
+			});
 			if (now) peak = Math.max(peak, now.used);
 			if (now && now.used > now.limit) {
 				await cancel();

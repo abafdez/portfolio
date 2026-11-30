@@ -308,7 +308,14 @@ It added about 10 GB of committed memory (peak 39.6 GB, starting from 29), and g
 
 ## Memory: what we know and what to study
 
-Measured on 2026-11-30 with `mem.csv`, one line a second:
+**Update (2026-11-30, evening): the fixed 52 GB limit is gone.** It was about 4 GB below Windows' maximum. The script now reads that maximum and stays 4 GB below it, so it follows the pagefile (about 52 GB with a 24 GB pagefile, and about 68 GB with 40 GB). Where the notes below say 52 GB, they mean the old limit.
+
+- **Why:** in a batch that started at 28.5 GB, the first image after loading Krea peaked at 51.2 to 51.6 GB. The next was cancelled at 52.4 to 52.7, and tried again after reloading Krea. That happened with almost every image: about 121 s each instead of 20. The 22 GB estimate was too low: Krea needs about **24.3 GB** from the second image on, so the check now allows 25.
+- **Trying again:** once per job. Then it stops, and keeps the finished drafts.
+- **The pagefile:** it held 3.7 GB at most since Windows started that morning, with all of that day's runs. Most committed memory is promised, not used. Alfonso is setting it to a fixed 40 GB on E: (a SATA SSD). **Still to check:** how much of it a real batch uses.
+- **Tested without Krea,** with stand-ins for SwarmUI and the memory readings: not enough room at the start, going over twice, a 40 GB pagefile, and a reading that fails before or during an image.
+
+Measured earlier on 2026-11-30 with `mem.csv`, one line a second:
 
 - **Memory doesn't build up with each image.** Loading Krea adds about 20 to 22 GB of committed memory, then it levels off. Round 6's first 15 images (no LoRA) peaked at 46.2 to 47.4 GB. In round 7, the 24 final images stayed at around 50 GB, with no climb from start to end.
 - **The starting point changes.** It was 25.8, 29.5, 29.7 and 32.5 GB in four runs, each just after clearing SwarmUI's memory. The last one reached 54.1 GB and stopped. Closing some Brave pages took Brave from 6.1 to 2.0 GB and the starting point to 26.7 GB. SwarmUI's Python process keeps about 4.8 GB after clearing (3 GB when first checked). We haven't explained the whole increase or ruled out a small leak between runs.

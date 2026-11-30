@@ -117,7 +117,7 @@ pnpm covers draft --waiting --seeds 2 --from next --free
 - **A wrong name or a scene with a problem** stops it before it makes any images.
 - **Every post gets one draft first,** then a second, and so on.
 - **You can stop it with `Ctrl+C`.** It cancels the image in SwarmUI, updates the sheets and keeps the finished drafts. Press it again to end it at once. To carry on, run the same command again: finished drafts are skipped (but not with `--from next`, which always makes new ones).
-- **If memory goes over the limit,** it cancels the image, frees the memory and tries again, up to three times in all. If that doesn't work, or there isn't enough room to try again, it stops and keeps the finished drafts.
+- **If memory goes over the limit,** it cancels the image, frees the memory and tries again, **once per job**. If it happens again, or there isn't enough room to try again, it stops and keeps the finished drafts. Trying again for every image would mean loading Krea every time: about 2 minutes an image instead of 20 seconds.
 - **Use new seeds** when a post already has drafts, or they'll be skipped. `--from next` does it for you, for each post.
 
 Other options: `--steps 8`, and `--free` to unload the model at the end. Without `--free` it stays loaded. `pnpm covers free` unloads it and gives Windows its memory back. Don't run it while SwarmUI is making an image.
@@ -164,7 +164,24 @@ It's always the same five parts, in this order: `before`, the post's scene (its 
 
 Krea only makes images, but the text encoder that reads its prompts, Qwen3-VL 4B, is a language model that can also see. `pnpm covers alt` sends it the draft and its scene through SwarmUI's ComfyUI (the `TextGenerateV2` node), and asks for one sentence in each language. [alt.ts](alt.ts) adds the titles itself, so they always match the scene. **They might not match a misspelt draft.** There's nothing to download, and nothing leaves your PC. The same draft and scene should get the same answer.
 
-The encoder adds about 11 GB of committed memory and takes about 45 seconds to load. After that, each answer takes about 4 seconds. The 52 GB limit applies here too. It stays loaded until you run `pnpm covers free`, choose **Free the memory** or make drafts without `--keep`.
+The encoder adds about 11 GB of committed memory and takes about 45 seconds to load. After that, each answer takes about 4 seconds. The memory limit applies here too. It stays loaded until you run `pnpm covers free`, choose **Free the memory** or make drafts without `--keep`.
+
+### The memory limit
+
+**The limit is 4 GB below the most memory Windows can promise to apps: your RAM plus the pagefile.** Close to that point, any app can fail. The script reads it every time, so the limit changes when the pagefile does:
+
+| Pagefile | Windows can promise | The script's limit |
+| -------- | ------------------- | ------------------ |
+| 24 GB    | about 56 GB         | about 52 GB        |
+| 40 GB    | about 72 GB         | about 68 GB        |
+
+Krea adds about 23 GB for the first image after it loads, and about **24.3 GB** from the second one on. It's released when Krea unloads, and it doesn't grow with every image. The first check allows 25 GB, so a job that can't fit won't start. These numbers are under `memory:` in [covers.yaml](covers.yaml). **If you need more room, close some apps or make the pagefile bigger, but keep the margin.** The pagefile isn't RAM: if the PC gets slow, close some apps. To see how much of it is in use, run this in PowerShell:
+
+```powershell
+Get-CimInstance Win32_PageFileUsage | Select-Object Name, AllocatedBaseSize, CurrentUsage, PeakUsage
+```
+
+The sizes are in MB, and `PeakUsage` is the most it has held since Windows started.
 
 ### The seed
 
@@ -192,14 +209,15 @@ Krea's magenta and lime only say **where** the light is. For each pixel, `masks.
 
 ## If something goes wrong
 
-| Message                         | What to do                                                                                                                                                                                                                                                               |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SwarmUI didn't answer`         | Open SwarmUI and wait until it's ready. If it uses another address, set it first: `SWARM_URL=http://localhost:7802 pnpm covers draft …`                                                                                                                                  |
-| `SwarmUI doesn't have …`        | The model was moved or renamed. Fix `model:` in `covers.yaml`.                                                                                                                                                                                                           |
-| `Drafts are already being made` | Another terminal or the picker page is making them. Wait, or stop that one first.                                                                                                                                                                                        |
-| `Not enough room under 52 GB`   | Close some apps (Brave tabs add up quickly) and try again. Krea adds about 22 GB of committed memory, and it's released when it unloads. It doesn't grow with every image.                                                                                               |
-| `Cancelled: memory reached …`   | The same, but during an image, and it was still too much after three tries. The finished drafts are safe, and running the command again makes the missing ones. `--keep` skips the check before the first image, but not this one. Don't raise the limit to get past it. |
-| A misspelt or tilted title      | Try more seeds with `--from`. A shorter title is easier for Krea to spell.                                                                                                                                                                                               |
+| Message                         | What to do                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SwarmUI didn't answer`         | Open SwarmUI and wait until it's ready. If it uses another address, set it first: `SWARM_URL=http://localhost:7802 pnpm covers draft …`                                                                                                                                                                                      |
+| `SwarmUI doesn't have …`        | The model was moved or renamed. Fix `model:` in `covers.yaml`.                                                                                                                                                                                                                                                               |
+| `Drafts are already being made` | Another terminal or the picker page is making them. Wait, or stop that one first.                                                                                                                                                                                                                                            |
+| `Not enough room`               | Close some apps (Brave tabs add up quickly), or restart SwarmUI, until Windows is below the number it gives. See [The memory limit](#the-memory-limit).                                                                                                                                                                      |
+| `Cancelled: memory reached …`   | It went over the limit while making an image, twice in the same job. The finished drafts are safe, and running the command again makes the missing ones (but not with `--from next`, which makes new ones). `--keep` skips the check before the first image, but not this one. Don't make the margin smaller to get past it. |
+| `Couldn't read Windows' memory` | Nothing would be checking the memory, so it stops, and cancels the image if there's one. Try again.                                                                                                                                                                                                                          |
+| A misspelt or tilted title      | Try more seeds with `--from`. A shorter title is easier for Krea to spell.                                                                                                                                                                                                                                                   |
 
 On Windows without WSL, or on Linux or macOS, the commands use the normal `curl` and **don't check memory**. The Windows memory check only works from WSL.
 
