@@ -10,7 +10,7 @@ tags: [images, typography, color, accessibility]
 - **I dropped the toy style.** It was too cartoonish and said too little. I'd described my older covers wrongly: most of the 12 I looked at again were infographics, not one isometric object.
 - **I tried five styles with the same diagram and title**, and several new LoRAs. I kept the isometric hardware, with the calmer background of "half drawn, half built", which I'm saving for special posts.
 - **I tested six colour pairs in colour and in grey**, and chose solid ivory titles with one bright detail for the main idea.
-- **The titles now face the front.** They did in all 20 covers made with the new wording.
+- **The titles now face the front, and they're still 3D.** The first wording kept all 20 straight but made them flat. The final one has tall letters whose shallow depth goes straight back, with a gap above the machine. It worked in 10 of 12 drafts.
 - A draft post tells the story, in English and Spanish. The first cover post has a new ending.
 
 ## What I learned

@@ -1,7 +1,7 @@
 ---
 title: Portadas que cambian con tu tema
 description: Mi web tiene siete temas de color, pero una portada es una sola imagen. Un modelo de IA pinta la luz con dos colores que nunca muestro, un script los convierte en máscaras y CSS les da el color del tema.
-cover: Una máquina escalonada con un pequeño proyector y placas de cristal cuadradas, una con una cuadrícula luminosa y otra con un disco brillante, entre los títulos «One cover» y «Every theme»
+cover: Una máquina con un pequeño proyector y placas de cristal cuadradas, una con una cuadrícula luminosa y otra con un disco brillante, entre los títulos «One cover» y «Every theme»
 reviewed: false
 ---
 
@@ -9,7 +9,7 @@ Mi web tiene siete temas de color. El texto, los bordes y hasta el código cambi
 
 Podría hacer una copia para cada tema, pero serían siete imágenes por portada, en todos los tamaños. En vez de eso, hago **una imagen y dos máscaras pequeñas**, y CSS se encarga del resto. Pruébalo:
 
-:::theme-demo[Elige un tema, o mira la imagen y las dos máscaras. Esto solo cambia la demo, no el resto de la página. El brillo no se reproduce si tu sistema está configurado para reducir el movimiento.]
+:::theme-demo[Elige un tema, o mira la imagen y las dos máscaras. Esto solo cambia la demo, no el resto de la página. Pasa el puntero por la portada para iluminarla.]
 ![La máquina con luz verde en los bordes y en una cuadrícula de cristal, y un disco verde azulado](./demo.avif 'Portada')
 ![Una máscara con la luz de la máquina: los bordes, la cuadrícula de cristal y reflejos tenues en el suelo](./demo-neon.webp 'Máscara del neón')
 ![Una máscara con un disco redondo y casi nada más](./demo-detail.webp 'Máscara del detalle')
@@ -72,7 +72,7 @@ export function belongs(rgb: Rgb, { hue: [from, to], soft, chroma: [weak, strong
 - **El tono es un círculo:** entre 350° y 10° solo hay 20°. La línea con `% 360` mide la distancia por el camino más corto.
 - **El resultado no es solo sí o no:** es un número de 0 a 1. `smoothstep` hace que cambie poco a poco, y así las máscaras tienen bordes suaves. Sin eso, la luz parecería recortada con tijeras.
 
-El resultado se guarda en el canal alfa de un WebP pequeño, que es lo que usa por defecto una [máscara de CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image). Las máscaras miden 800 × 450, la mitad de ancho y de alto que la portada. Cada pareja pesa solo **entre 16 y 21 KB**. En mi primera prueba, con portadas anteriores de luz verde azulada y cristal verdoso, eran entre 34 y 36 KB.
+El resultado se guarda en el canal alfa de un WebP pequeño, que es lo que usa por defecto una [máscara de CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image). Las máscaras miden 800 × 450, la mitad de ancho y de alto que la portada. Cada pareja pesa solo **entre 12 y 21 KB**. En mi primera prueba, con portadas anteriores de luz verde azulada y cristal verdoso, eran entre 34 y 36 KB.
 
 ## Cambiar el color con CSS
 
@@ -112,7 +112,7 @@ Por eso, ahora el script **pinta la portada con los colores del tema predetermin
 
 - Si falta una máscara o no se carga, la portada sigue estando terminada.
 - Las vistas previas de los enlaces y el CMS reciben una imagen normal.
-- El tema predeterminado no necesita las capas de color, así que se quedan con `display: none`. **En mis pruebas, el navegador no descargó sus máscaras hasta que las necesitó.** (El tema predeterminado sí necesita la máscara del neón para el brillo).
+- El tema predeterminado no necesita las capas de color, así que se quedan con `display: none`. **En mis pruebas, nunca descargó la máscara del detalle.** La del neón sí la necesita, para el brillo del que hablo más abajo.
 - Al imprimir, o cuando el navegador usa sus propios colores de alto contraste (`forced-colors`), oculto las capas.
 
 No es perfecto. Donde una máscara es parcialmente transparente, bajo el color nuevo puede asomar un poco del verde predeterminado. Si te fijas bien, se nota en los reflejos más tenues del suelo en Rosé Pine y Gruvbox. Creo que compensa: así hay una alternativa segura y menos que descargar.
@@ -136,39 +136,57 @@ Me alegro de haber tenido un número, porque me ayudó a encontrar el problema. 
 
 Esto es lo que hizo Krea, antes de todo eso:
 
-![La máquina con luz magenta y un anillo lima alrededor de la lente](./draft.avif 'El borrador de la portada del otro artículo. El script sustituye el magenta y el lima.')
+![La máquina con luz magenta y un anillo lima alrededor de la lente](./draft.avif 'Un borrador anterior de la portada del otro artículo. El script sustituye el magenta y el lima.')
 
-## Un brillo que se detiene
+## Un brillo que respira
 
-Con una máscara de la luz también puedo animarla, sin un GIF ni más fotogramas. Mi primera idea fue hacer que la capa de color apareciera y desapareciera. Pero **eso no atenuaría la luz: mostraría el verde que hay debajo**. Necesitaba otra capa que añadiera luz, con la misma máscara:
+Con una máscara de la luz también puedo animarla, sin un GIF ni más fotogramas. Mi primera idea fue hacer que la capa de color apareciera y desapareciera. Pero **eso no atenuaría la luz: mostraría el verde que hay debajo**. Necesitaba otra capa que añadiera luz, con la misma máscara. El brillo es tenue y lento hasta que pasas el puntero por la portada, y entonces se ilumina:
 
 ```css
+@property --glow-high {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.2;
+}
+
 .cover-glow {
 	background-color: var(--cover-neon);
 	mask-image: var(--neon-mask);
 	mix-blend-mode: screen;
-	opacity: 0;
-	animation: cover-glow 2.4s ease-in-out 2;
+	opacity: var(--glow-low);
+	transition:
+		--glow-low 400ms ease-out,
+		--glow-high 400ms ease-out;
+	animation: cover-glow 6s ease-in-out infinite;
+}
+
+.themed-cover:hover > .cover-glow {
+	--glow-low: 0.55;
+	--glow-high: 0.8;
 }
 
 @keyframes cover-glow {
 	50% {
-		opacity: 0.45;
+		opacity: var(--glow-high);
 	}
 }
 ```
 
-El brillo se intensifica **dos veces y se detiene**. Dura 4,8 segundos a propósito. Si algo se mueve o parpadea solo durante más de cinco segundos junto a otro contenido, tiene que haber una forma de pausarlo, detenerlo u ocultarlo ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)). Algo que no deja de moverse puede hacer difícil leer lo que tiene al lado.
+(`--glow-low` se registra igual y empieza en 0).
 
-En la parte superior de un artículo, el brillo se reproduce al abrir la página. En una tarjeta, solo cuando pasas el puntero por encima o llegas a ella con el teclado, así que una página llena de tarjetas se queda quieta. Si está activado el [movimiento reducido](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion), no se reproduce.
+Al pasar el puntero no cambio `opacity`, porque **ya la controla la animación**, y una animación gana a una regla normal. Lo que cambio son los dos números entre los que se mueve. Normalmente, el navegador no puede cambiar poco a poco una propiedad personalizada, porque no sabe que es un número. [`@property`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property) se lo dice, y así la luz sube y baja con suavidad. Las tarjetas hacen lo mismo cuando llegas a ellas con el teclado.
+
+En mi primera versión, el brillo se intensificaba dos veces y se detenía a los 4,8 segundos, por el criterio [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). Si algo se mueve o parpadea solo durante más de cinco segundos, junto a otro contenido, tiene que haber una forma de pausarlo, detenerlo u ocultarlo. Me gustó tanto el brillo que quise que no parase. Las WCAG describen el parpadeo como un cambio de ida y vuelta **pensado para llamar la atención**. Un cambio tenue de seis segundos busca lo contrario, así que creo que está bien, pero **es mi interpretación, no una garantía**. Si fuera más intenso o más rápido, añadiría un botón de pausa. Con el [movimiento reducido](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) activado, el bucle no se reproduce. La portada se sigue iluminando al pasar el puntero, pero sin transición.
+
+También tiene un coste: ahora todos los temas descargan la máscara del neón, porque el brillo la necesita.
 
 ## Después de Krea, nada es aleatorio
 
 El modelo de IA solo hace los borradores, y elegir uno es cosa mía. Todo lo demás es código normal:
 
 ```sh
-pnpm covers draft change-with-the-theme   # cuatro borradores y una hoja para compararlos
-pnpm covers use change-with-the-theme 1003
+pnpm covers draft change-with-the-theme --from 5001 # cuatro borradores y una hoja para compararlos
+pnpm covers use change-with-the-theme 5002
 ```
 
 El segundo comando hace la portada y las dos máscaras. Lo ejecuté dos veces con el mismo borrador y **los tres archivos eran idénticos**. Además, nada vuelve a dibujar la imagen. Había probado a ampliarla y refinarla con IA, pero eso cambiaba las letras y algunos objetos. Ahora los borradores ya tienen el tamaño final, y el script solo recorta unas filas y cambia el color de la luz. [En el artículo anterior](./2026-11-30-fewer-things-clearer-titles) explico cómo elegí el estilo.

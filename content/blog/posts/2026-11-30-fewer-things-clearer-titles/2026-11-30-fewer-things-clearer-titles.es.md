@@ -51,12 +51,12 @@ Cuando todo brilla, nada destaca. Cambié el neón de los títulos por un materi
 
 Unas pocas palabras decidían si el título se podía leer o no:
 
-| En el prompt                                                              | Qué pasó                                                               |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| «Letras grandes de pie en el suelo»                                       | Se inclinaban con la máquina, que tapaba parte del título              |
-| «Letras grandes y sólidas en 3D que forman parte de la escena»            | Se convertían en un muro enorme de letras detrás de la máquina         |
-| «Arriba…», «abajo…» y «delante de todo lo demás»                          | Se leían, pero algunas seguían inclinadas                              |
-| «Fuera de la perspectiva isométrica… como el título de un cartel de cine» | **Rectas y de frente en las 20 portadas que he hecho así hasta ahora** |
+| En el prompt                                                              | Qué pasó                                                       |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| «Letras grandes de pie en el suelo»                                       | Se inclinaban con la máquina, que tapaba parte del título      |
+| «Letras grandes y sólidas en 3D que forman parte de la escena»            | Se convertían en un muro enorme de letras detrás de la máquina |
+| «Arriba…», «abajo…» y «delante de todo lo demás»                          | Se leían, pero algunas seguían inclinadas                      |
+| «Fuera de la perspectiva isométrica… como el título de un cartel de cine» | **Rectas y de frente en las 20 portadas que hice así**         |
 
 :::image-slider[El mismo artículo, la misma semilla y la misma paleta. Solo cambia el texto que describe el título.]
 ![Una mesa de dibujo delante de unas letras enormes de color crema, que tapa en parte](./title-behind.avif 'Letras que forman parte de la escena')
@@ -69,6 +69,20 @@ La última de la tabla funcionó porque dejé de dar al modelo dos instrucciones
 ![Una línea de producción de cristal y metal, con gruesos títulos de color crema que bajan hacia la derecha como la máquina](./title-tilted.avif 'Se inclina con la máquina')
 ![Una línea parecida con luz magenta, entre dos títulos rectos y de frente](./title-front.avif 'Como un cartel de cine')
 :::
+
+### De frente, pero en 3D
+
+Eso arregló el ángulo, pero los títulos se veían **planos**, como texto pegado encima. También había pedido «solo las caras planas de delante», así que las letras habían perdido la profundidad. Al pedir letras «gruesas y macizas» la recuperaron, pero eran tan anchas que no cabían en la tarjeta.
+
+**La profundidad y el ángulo son cosas distintas**, así que el prompt describe cada una por separado. Las letras son altas y estrechas, con bordes suaves, y su poca profundidad «va recta hacia atrás, alejándose de quien mira». El prompt también coloca la línea de arriba cerca del borde superior, con un espacio claro sobre la máquina:
+
+:::image-picker[Tres formas de pedir el título para el mismo artículo. Las semillas también son distintas.](a=1, b=3)
+![Títulos claros y planos de color crema que parecen pegados sobre la mesa](./title-flat.avif 'Solo caras planas')
+![Títulos en 3D muy gruesos y anchos que casi llenan la imagen](./title-chunky.avif 'Gruesas y macizas')
+![Títulos en 3D altos y estrechos, con bordes suaves, encima y debajo de la mesa](./title-final.avif 'Altas y con poca profundidad')
+:::
+
+En la última prueba, **10 de las 12** portadas tenían los títulos así. Las otras dos estaban inclinadas, así que sigo eligiendo entre unos cuantos borradores.
 
 Que algo se superponga un poco no es un problema. Me gusta que una lámpara cruce una letra, siempre que se pueda leer cada palabra.
 
@@ -110,7 +124,7 @@ Lo que funcionó fue **poner el color en la misma frase que presenta el objeto**
 
 - **Un fondo tranquilo:** casi negro, con una cuadrícula tenue y nada más.
 - **Una máquina que explica el artículo,** con cinco o seis partes conectadas.
-- **Un título en dos líneas cortas,** en marfil sólido, rectas y de frente. Tienen que leerse bien en una tarjeta de 192 px, también en gris.
+- **Un título en dos líneas cortas,** con letras sólidas en 3D de color marfil, rectas y de frente. Tienen que leerse bien en una tarjeta de 192 px, también en gris.
 - **Un solo detalle de color vivo** para la idea principal.
 - **Luz de un solo color** que recorre la máquina.
 
@@ -119,8 +133,8 @@ Las hago a su tamaño final, 1600 × 912. Probé a ampliar y refinar portadas ya
 El modelo sigue cometiendo errores, como escribir «THEMEE» en un título, así que hago unos cuantos borradores y elijo uno. Ahora puedo hacerlo con un comando:
 
 ```sh
-pnpm covers draft fewer-things
-pnpm covers use fewer-things 1003
+pnpm covers draft fewer-things --from 5001
+pnpm covers use fewer-things 5001
 ```
 
 Quizá hayas notado que la portada de este artículo tiene los colores del tema de la web. Prueba a cambiar el tema desde la cabecera. [En el siguiente artículo explico cómo funciona](./2026-11-30-covers-that-change-with-the-theme), con una imagen y dos máscaras pequeñas.

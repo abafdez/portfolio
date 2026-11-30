@@ -44,7 +44,7 @@ The covers are made with Krea 2 Turbo in SwarmUI, on your own PC. You describe a
 6. **Write the alt text:** `cover:` in the post's frontmatter, in both languages. The build fails without it.
 7. **Look at it on the site:** run `pnpm dev` and try a few colour themes.
 
-`pnpm covers list` shows the covers in `covers.yaml`. Drafts stay in `.covers/`, which git ignores. **If you change a scene or the style, delete that post's folder in `.covers/` first:** seeds that already have a draft are skipped.
+`pnpm covers list` shows the covers in `covers.yaml`. Drafts stay in `.covers/`, which git ignores. **If you change a scene or the style, use new seeds (`--from 6001`):** seeds that already have a draft are skipped. Don't delete the drafts you've used, because `use` needs them to make the covers again.
 
 ## How it works
 
@@ -98,7 +98,7 @@ Krea's magenta and lime only say **where** the light is. For each pixel, `masks.
 
 `cover.avif` is painted with the same formula as the browser's [`mix-blend-mode: color`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode), so on its own it's a finished cover in the default theme. Link previews and the CMS use it, and so does the site if a mask doesn't load. The same draft and settings always give the same files (with the same version of sharp).
 
-`use` also says how much of the image each mask covers. Something between 4 and 10 % is normal for the neon. The detail is usually under 1 %. **If the detail is 0.0 %, it wasn't found:** check its colour in the draft. If you need to adjust a mask, change `hue` or `chroma` under `colours:` in `covers.yaml` a little at a time, then run `use` again. Check the image as well as the numbers.
+`use` also says how much of the image each mask covers. Something between 3 and 10 % is normal for the neon. The detail is usually under 1 %. **If the detail is 0.0 %, it wasn't found:** check its colour in the draft. If you need to adjust a mask, change `hue` or `chroma` under `colours:` in `covers.yaml` a little at a time, then run `use` again. Check the image as well as the numbers.
 
 **If the default theme's dark `--brand` or `--code-type` changes** in `tokens.css`, change `theme:` in `covers.yaml` as well, then run `use` again for every cover. Keep the drafts you've used, because `use` needs them.
 

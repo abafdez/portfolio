@@ -53,12 +53,12 @@ When everything glows, nothing stands out. I changed the titles from neon to a s
 
 A few words decided whether you could read the title at all:
 
-| In the prompt                                                            | What happened                                                            |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| "Large letters standing on the floor"                                    | They tilted with the machine, which hid part of the title                |
-| "Large solid 3D letters that belong to the scene"                        | They became a huge wall of letters behind the machine                    |
-| "At the top…", "at the bottom…" and "in front of everything else"        | You could read them, but some still tilted                               |
-| "Not part of the isometric perspective… like the title on a film poster" | **Level and facing the front in all 20 covers I've made with it so far** |
+| In the prompt                                                            | What happened                                                   |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| "Large letters standing on the floor"                                    | They tilted with the machine, which hid part of the title       |
+| "Large solid 3D letters that belong to the scene"                        | They became a huge wall of letters behind the machine           |
+| "At the top…", "at the bottom…" and "in front of everything else"        | You could read them, but some still tilted                      |
+| "Not part of the isometric perspective… like the title on a film poster" | **Level and facing the front in all 20 covers I made that way** |
 
 :::image-slider[The same post, seed and palette. Only the wording for the title changed.]
 ![A drawing desk in front of huge cream letters that it partly hides](./title-behind.avif 'Letters that belong to the scene')
@@ -71,6 +71,20 @@ The last one in the table worked because it stopped giving the model two instruc
 ![A production line of glass and metal, with thick cream titles that slope down to the right like the machine](./title-tilted.avif 'It tilts with the machine')
 ![A similar line with magenta light, between two level titles that face the front](./title-front.avif 'Like a film poster')
 :::
+
+### Straight, but still 3D
+
+That fixed the angle, but the titles now looked **flat**, like text pasted on top. I'd also asked for "only the flat front faces", so the letters had lost their depth. Asking for "thick, chunky" letters brought it back, but they were so wide that they didn't fit on the card.
+
+**Depth and angle are separate things**, so the prompt describes each one. The letters are tall and narrow, with soft edges, and their shallow depth "goes straight back, away from the viewer". The prompt also puts the top line near the top of the image, with a clear gap above the machine:
+
+:::image-picker[Three title wordings on the same post. The seeds are different too.](a=1, b=3)
+![Clear, flat cream titles that look pasted over the desk](./title-flat.avif 'Flat front faces')
+![Very thick, wide 3D titles that almost fill the image](./title-chunky.avif 'Thick and chunky')
+![Tall, narrow 3D titles with soft edges, above and below the desk](./title-final.avif 'Tall, with shallow depth')
+:::
+
+In the last test, **10 of 12** covers had titles like that. The other two were tilted, so I still choose from a few drafts.
 
 Small overlaps are fine. I like a lamp that crosses a letter a little, as long as you can still read every word.
 
@@ -112,7 +126,7 @@ What worked was **putting the colour in the same sentence that introduces the ob
 
 - **A calm background:** almost black, with a faint grid and nothing else.
 - **A machine that explains the post,** in five or six connected parts.
-- **Two short title lines,** in solid ivory, level and facing the front. They have to be clear on a 192 px card, even in grey.
+- **Two short title lines,** in solid 3D ivory letters, level and facing the front. They have to be clear on a 192 px card, even in grey.
 - **One bright detail** for the main idea.
 - **Light in one colour** that runs through the machine.
 
@@ -121,8 +135,8 @@ I make them at their final size, 1600 × 912. I did try upscaling and refining f
 The model still makes mistakes, like spelling a title "THEMEE", so I make a few drafts and choose one. I can now do that with a command:
 
 ```sh
-pnpm covers draft fewer-things
-pnpm covers use fewer-things 1003
+pnpm covers draft fewer-things --from 5001
+pnpm covers use fewer-things 5001
 ```
 
 You may have noticed that this post's cover matches the site's colour theme. Try changing the theme from the header. [The next post explains how it works](./2026-11-30-covers-that-change-with-the-theme), using one image and two small masks.

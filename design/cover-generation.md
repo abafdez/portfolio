@@ -242,11 +242,28 @@ Round 7 used no LoRAs, seed 1001 and 1344 × 768. It tested glob, UTF-8, light t
   - The ivory titles kept almost the same colour with all four pairs (chroma 0.014 to 0.020).
 - **Covers for the two new posts:** four drafts each with brighter neon. Claude picked seed 1003 for both, because the machines are compact and fit the card. **Alfonso can change them** with `pnpm covers use`.
 
+### Round 10, the final titles (2026-11-30)
+
+Alfonso preferred the thicker 3D titles of round 8's Light Theme to round 9's flat ones. **This is the final title style.** Four wordings, 46 drafts:
+
+- "Large, heavy, sculpted… chunky… very wide strokes" (6): straight and 3D, but too wide for the card and greyish.
+- "Tall, narrow, bold condensed… shallow, even depth" (9): the right letters, but all three with seed 3001 tilted, and several were too wide.
+- "The whole left quarter and the whole right quarter of the image are empty" (19): fits the card much more often, but the machine often covered the top title. Some had a missing title, odd spacing or a tilt.
+- **Final (12): the top line close to the top edge, with a clear gap above the machine. 10 of 12 straight.** The tilted ones are Clearer Titles with seeds 5003 and 5004.
+
+Covers in use: theme article 5002, Clearer Titles 5001. Memory peaked at 50 GB.
+
+**Glow (Alfonso):** a faint 6 s loop (opacity 0 to 0.2), brighter on hover or card focus (0.55 to 0.8). It moves between two registered numbers, because the animation controls the opacity. With reduced motion there's no loop, but hover still lights it. Every theme now downloads the neon mask. **WCAG 2.2.2:** whether it covers a fade this faint is a judgement call. A pause button is the safe option.
+
+### Round 11, drafts for every post (2026-11-30)
+
+All 84 posts now have a scene in `covers.yaml`. A background run made 174 drafts in 58 minutes: seeds 5002 and 5001 for every post, and 5005 for six. Nothing failed, and memory peaked at 49.9 GB. **No current cover was replaced.** Claude looked at seeds 5002 and 5001 on small sheets, not at full size: 60 posts have a suggested draft (`.covers/picks.txt`) and 24 need another try (`.covers/retry.txt`). 5001 was straight more often than 5002. The usual problems were tilted titles and long lines cut off on the card. Four drafts have spelling mistakes: "SYTNAX" (both Shiki drafts), "YAMAL" (site settings, 5002) and "ACCORDIION" (accordion, 5001).
+
 ## Covers that follow the site's theme (built on 2026-11-30)
 
 **What was built** (the trial below came first; the Devlog is `2026-11-30-covers-that-follow-the-theme`):
 
-- **`cover.avif` is the finished cover in Phosphor's colours**, not a grey base, so it's also the fallback, the link preview and the CMS image. Phosphor doesn't need the colour layers or the detail mask. It only loads the neon mask for the glow. The trade-off: where a mask is partly transparent, a little green shows through. It's visible in the faintest reflections in Rosé Pine and Gruvbox.
+- **`cover.avif` is the finished cover in Phosphor's colours**, not a grey base, so it's also the fallback, the link preview and the CMS image. Phosphor doesn't need the colour layers or the detail mask. It loads the neon mask for the glow. The trade-off: where a mask is partly transparent, a little green shows through. It's visible in the faintest reflections in Rosé Pine and Gruvbox.
 - **Masks:** 16 to 21 KB a pair (34 to 36 KB in the trial). Chroma ranges that were too wide cut the leftover purple from 4.5–5.2% to 0.14–0.15%, but made the floor glow. Now `masks.ts` uses the narrower ranges and turns faint traces grey instead, which leaves 0.14–0.16% without the glow.
 - **Checked in Chromium (dev):** theme changes, dark colours in light mode, blocked masks, print, forced colours, reduced motion, the glow stopping, the demo, 320 px and no JavaScript, with no console errors. **Not checked:** Firefox, Safari, the card-to-page animation, Lighthouse, or `/blog` with many themed cards.
 

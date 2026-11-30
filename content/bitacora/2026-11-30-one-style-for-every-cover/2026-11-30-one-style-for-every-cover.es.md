@@ -8,7 +8,7 @@ reviewed: false
 - **Descarté el estilo de los juguetes.** Era demasiado caricaturesco y contaba muy poco. Además, había descrito mal mis portadas antiguas: casi todas las 12 que volví a mirar eran infografías, no un único objeto isométrico.
 - **Probé cinco estilos con el mismo diagrama y título**, y varias LoRA nuevas. Me quedé con el hardware isométrico y el fondo más tranquilo de «mitad dibujo, mitad máquina», que guardo para artículos especiales.
 - **Probé seis parejas de colores, en color y en gris**, y elegí títulos sólidos de color marfil con un solo detalle de color vivo para la idea principal.
-- **Los títulos ahora están de frente.** Lo estaban en las 20 portadas hechas con el texto nuevo.
+- **Los títulos ahora están de frente y siguen en 3D.** Con el primer texto, los 20 salieron rectos pero planos. El definitivo pide letras altas con poca profundidad, recta hacia atrás, y un espacio sobre la máquina. Funcionó en 10 de 12 borradores.
 - Un borrador lo cuenta, en inglés y en español. El primer artículo sobre las portadas tiene un final nuevo.
 
 ## Qué aprendí

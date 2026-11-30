@@ -9,7 +9,7 @@ reviewed: false
 - **Los borradores miden 1600 × 912 y se recortan a 1600 × 900**, lo más ancho que muestra la web, así que nunca se amplían.
 - **Probamos cuatro parejas de colores para las máscaras** (12 borradores). Ganaron el magenta y el lima: dos grupos de tonos separados, y no teñían los títulos de color marfil.
 - **Portadas con el color del tema:** `cover.avif` está pintada con los colores del tema predeterminado. `ThemedCover.svelte` le pone encima `--brand` y `--code-type` con dos máscaras y `mix-blend-mode: color`. Con `data-theme="dark"` usa los colores oscuros del tema, también en modo claro. Las portadas antiguas no tienen máscaras y no cambian.
-- **Un brillo que se intensifica dos veces y se detiene** (4,8 s): al abrir un artículo, al pasar el puntero por su tarjeta o al llegar a ella con el teclado.
+- **Un brillo tenue y lento** (un bucle de 6 s), que se ilumina al pasar el puntero por una portada o al llegar a su tarjeta con el teclado. La primera versión se detenía a los 4,8 s (WCAG 2.2.2). Creo que un cambio tan tenue y lento no cuenta como parpadeo, pero es mi interpretación. Con el movimiento reducido, el bucle no se reproduce.
 - **`:::theme-demo`** muestra una portada en todos los temas, y la imagen y las máscaras que la forman.
 - Los dos artículos nuevos tienen portadas hechas así. Un borrador explica cómo funciona, en inglés y en español.
 

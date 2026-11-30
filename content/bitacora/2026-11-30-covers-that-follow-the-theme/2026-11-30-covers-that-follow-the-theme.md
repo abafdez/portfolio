@@ -11,7 +11,7 @@ tags: [css, images, color, tooling]
 - **Covers are drafted at 1600 × 912 and trimmed to 1600 × 900**, the widest the site shows, so they're never upscaled.
 - **We tested four pairs of colours for the masks** (12 drafts). Magenta and lime won: two separate groups of hues, and they didn't tint the ivory titles.
 - **Themed covers:** `cover.avif` is painted in the default theme's colours. `ThemedCover.svelte` puts `--brand` and `--code-type` over it through two masks with `mix-blend-mode: color`. `data-theme="dark"` gives it the theme's dark colours in light mode too. Older covers don't have masks and don't change.
-- **A glow that pulses twice and stops** (4.8 s): when a post opens, or when its card is hovered or reached with the keyboard.
+- **A faint, slow glow** (a 6 s loop), which lights up when you point at a cover or reach its card with the keyboard. The first version stopped after 4.8 s (WCAG 2.2.2). I think a fade this faint and slow doesn't count as blinking, but that's my own reading. The loop doesn't run with reduced motion.
 - **`:::theme-demo`** shows a cover in every theme, and the image and masks it's made of.
 - Both new posts have covers made this way. A draft post explains how it works, in English and Spanish.
 

@@ -80,7 +80,7 @@
 					     sizes: the card's width (at most 34rem) on top,
 					     12rem beside; the browser picks the smallest copy that's sharp. -->
 					<div class="wide">
-						<ThemedCover light={thumbnail.cover.light} glow="hover">
+						<ThemedCover light={thumbnail.cover.light}>
 							<enhanced:img
 								src={thumbnail.cover.picture}
 								alt=""
@@ -91,7 +91,7 @@
 						</ThemedCover>
 					</div>
 					<div class="square">
-						<ThemedCover light={thumbnail.cover.light} glow="hover">
+						<ThemedCover light={thumbnail.cover.light}>
 							<enhanced:img
 								src={thumbnail.cover.square}
 								alt=""

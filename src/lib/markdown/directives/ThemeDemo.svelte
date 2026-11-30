@@ -28,8 +28,6 @@
 	};
 	let palette = $state(palettes[0].id);
 	let view = $state<(typeof views)[number]>('result');
-	// Each press makes a new layer ({#key}), which starts its animation again.
-	let plays = $state(0);
 
 	const colours = $derived(palettes.find(({ id }) => id === palette)!.cover);
 </script>
@@ -46,9 +44,7 @@
 		<enhanced:img src={media().picture('', cover.src)} alt={cover.alt} loading="lazy" />
 		<span class="cover-neon"></span>
 		<span class="cover-detail"></span>
-		{#key plays}
-			{#if plays}<span class="cover-glow"></span>{/if}
-		{/key}
+		<span class="cover-glow"></span>
 	</div>
 
 	<div class="theme-demo-controls">
@@ -70,13 +66,6 @@
 				</label>
 			{/each}
 		</fieldset>
-		<button
-			type="button"
-			onclick={() => {
-				view = 'result';
-				plays += 1;
-			}}>{t.themeDemoGlow()}</button
-		>
 	</div>
 
 	<noscript>

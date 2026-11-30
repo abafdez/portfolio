@@ -54,11 +54,19 @@ style:
     At the top, one straight horizontal title line reads "{top}". At the bottom, one straight
     horizontal title line reads "{bottom}". The titles are not part of the isometric perspective:
     they face the viewer exactly front-on, like the title on a film poster, perfectly level, with
-    every letter upright and the same height. Only the flat front faces of the letters are
-    visible. Both lines are centred, slightly narrower than the machine, complete, in front of the
-    scene and easy to read. They use bold condensed sans-serif capitals in solid matte warm ivory
-    white ceramic, evenly lit by a neutral white studio light. They do not glow, and they cast a
-    soft shadow on the scene behind them.
+    every letter upright and the same height, and their bottom edges form one straight horizontal
+    line. They are solid 3D letters: tall, narrow, bold condensed sans-serif capitals with normal,
+    even spacing, softly rounded edges and a shallow, even depth that goes straight back, away
+    from the viewer. The letters are solid matte ceramic in a warm ivory white, like piano keys. A
+    neutral white studio light from the front makes their flat front faces bright and even, and
+    only their rounded edges are gently shaded. They do not glow. The bottom line casts a soft
+    shadow and a faint reflection on the floor. Both lines are centred, slightly
+    narrower than the machine, complete and easy to read. The first line is high up, close to the
+    top edge of the image, and the whole machine is below it, with a clear gap of empty dark space
+    between them; only something as thin as a lamp arm may cross the edge of a letter. The second
+    line is close to the bottom edge, in front of the machine. The machine and both titles stay together in the
+    centre of the image. The whole left quarter and the whole right quarter of the image are
+    empty dark background.
   background: >-
     The floor is smooth, near-black and empty, with only a very faint, fine grey drafting grid that
     fades into darkness. The background is calm, dark, neutral empty space, continuous from edge
@@ -113,3 +121,403 @@ covers:
       jointed arm points at the paper, connected by a cable to a measuring instrument with a wide
       glowing {detail} display that shows "4.5:1" in black. Below the tablet, an open drawer shows
       rows of small control knobs.
+  2026-10-20-sveltekit-3-github-pages-workflow:
+    top: 'SVELTEKIT 3'
+    bottom: 'TO GITHUB PAGES'
+    scene: >-
+      The machine is an automated release line, with its parts read from left to right. First, a tray of plain source cards. Second, a checking gate with a round lens. Third, a press that builds cards into one block. Fourth, a launch ramp with one glowing {detail} block on it. Fifth, a wide display showing a finished web page.
+  2026-10-22-open-props-jit-vite:
+    top: 'OPEN PROPS'
+    bottom: 'ONLY WHAT YOU USE'
+    scene: >-
+      The machine is a picking machine, with its parts read from left to right. First, a huge wall of hundreds of tiny drawers. Second, a robot arm that opens only three drawers. Third, a small scanner reading a card. Fourth, one single glowing {detail} cube held by a clamp. Fifth, a very small, almost empty shipping box.
+  2026-10-27-design-tokens:
+    top: 'DESIGN TOKENS'
+    bottom: 'NAMES, NOT COLOURS'
+    scene: >-
+      The machine is a labelling machine, with its parts read from left to right. First, a rack of plain grey cylinders. Second, a central switchboard with one glowing {detail} plug. Third, thick cables going out to four outputs. Fourth, a small button, a card, a text panel and a round badge, each in its own frame.
+  2026-10-29-cascade-layers:
+    top: 'CASCADE LAYERS'
+    bottom: 'WHO WINS'
+    scene: >-
+      The machine is a layered press, with its parts read from left to right. First, four thick glass plates stacked one above another with clear gaps. Second, the top plate has one glowing {detail} bar that stands out from all the others. Third, a lift moves the plates up and down. Fourth, a balance with two weights. Fifth, a display showing one single bar.
+  2026-10-29-dark-mode:
+    top: 'DARK MODE'
+    bottom: 'WITH LIGHT-DARK'
+    scene: >-
+      The machine is a two-sided display rig, with its parts read from left to right. First, one big flat switch lever with a glowing {detail} handle. Second, a light display with a simple dark layout. Third, a dark display with the same layout in white. Fourth, both joined to one control box with two round dials.
+  2026-10-29-enhanced-img:
+    top: 'ONE IMAGE'
+    bottom: 'MANY SIZES'
+    scene: >-
+      The machine is an image processing line, with its parts read from left to right. First, a large framed photo print of mountains. Second, a lens and a cutting press. Third, three rollers. Fourth, four framed copies of the same photo, from large to tiny. Fifth, the smallest copy has a thick glowing {detail} frame and stands on a scale.
+  2026-10-29-page-controlled-animations:
+    top: 'THE PAGE RUNS'
+    bottom: 'THE ANIMATION'
+    scene: >-
+      The machine is a remote-controlled stage, with its parts read from left to right. First, a conductor's control desk with one glowing {detail} lever. Second, three long cables. Third, a small turntable. Fourth, a small swinging arm. Fifth, a small lift, each with an identical plain white card on it.
+  2026-10-29-responsive-without-breakpoints:
+    top: 'NO BREAKPOINTS'
+    bottom: 'JUST SPACE'
+    scene: >-
+      The machine is an adjustable frame machine, with its parts read from left to right. First, a narrow frame holding one column of white cards. Second, a medium frame with two columns. Third, a wide frame with four columns. Fourth, a sliding metal rail joins all three frames, with one glowing {detail} slider handle on it.
+  2026-10-29-self-hosted-fonts:
+    top: 'SELF-HOSTED'
+    bottom: 'FONTS'
+    scene: >-
+      The machine is a type foundry, with its parts read from left to right. First, a tall cabinet of shallow drawers. Second, one open drawer full of metal type blocks without marks. Third, one single larger glowing {detail} type block in a clamp. Fourth, a small printing press. Fifth, a printed sheet with plain bars.
+  2026-10-29-typed-component-props:
+    top: 'TYPED PROPS'
+    bottom: 'NO WRONG PARTS'
+    scene: >-
+      The machine is a parts checking machine, with its parts read from left to right. First, a hopper of square, round and triangular metal pegs. Second, a plate with one square hole, one round hole and one triangular hole. Third, a robot arm pushing one glowing {detail} peg into its matching hole. Fourth, a bin for rejected pegs. Fifth, a finished module.
+  2026-10-30-theme-toggle-view-transition:
+    top: 'SUN TO MOON'
+    bottom: 'A NEW THEME'
+    scene: >-
+      The machine is a mechanical sky model, with its parts read from left to right. First, a large gear wheel. Second, one round glowing {detail} sun disc on a metal arm. Third, a grey crescent moon on the opposite arm. Fourth, an expanding set of thin metal rings. Fifth, a round button on a control box.
+  2026-10-31-blueprint-background:
+    top: 'BLUEPRINT GRID'
+    bottom: 'IN PURE CSS'
+    scene: >-
+      The machine is a drafting machine, with its parts read from left to right. First, four thin glass sheets with fine grey lines stacked into one grid. Second, a plotter arm drawing on a large dark sheet. Third, small cross marks on the sheet. Fourth, one small round glowing {detail} lamp that shines on the sheet. Fifth, a rack of rolled paper.
+  2026-10-31-dark-first-palette:
+    top: 'DARK FIRST'
+    bottom: 'THEN LIGHT'
+    scene: >-
+      The machine is a colour mixing bench, with its parts read from left to right. First, a row of eight square plates from black to light grey. Second, one glowing {detail} plate in the middle of the rack. Third, a set of three mixing dials. Fourth, a measuring lens on a stand. Fifth, a dark terminal display with plain bars.
+  2026-10-31-markdown-with-mdsvex:
+    top: 'MARKDOWN'
+    bottom: 'INTO PAGES'
+    scene: >-
+      The machine is a page press, with its parts read from left to right. First, a stack of plain paper sheets with simple bars. Second, a feeder with rollers. Third, a central press with one glowing {detail} stamp. Fourth, a conveyor belt. Fifth, three small displays in a row, each showing a finished page layout.
+  2026-10-31-route-transitions-composition:
+    top: 'PAGES IN MOTION'
+    bottom: 'VIEW TRANSITIONS'
+    scene: >-
+      The machine is a sliding screen machine, with its parts read from left to right. First, a left display with a simple page. Second, a right display with a different page. Third, a long rail between them. Fourth, one glowing {detail} slider on the rail, halfway between the displays. Fifth, an electric motor with a pulley.
+  2026-10-31-scroll-driven-header-footer:
+    top: 'SCROLL-DRIVEN'
+    bottom: 'ANIMATIONS'
+    scene: >-
+      The machine is a scroll mechanism, with its parts read from left to right. First, a tall vertical page strip on two rollers. Second, one large round scroll wheel with a glowing {detail} rim. Third, a toothed belt from the wheel to a gauge. Fourth, a small header panel on a lift. Fifth, a small footer panel sliding up.
+  2026-10-31-sticky-intro-scroll-spy:
+    top: 'SCROLL SPY'
+    bottom: 'A STICKY INTRO'
+    scene: >-
+      The machine is an observation rig, with its parts read from left to right. First, a fixed panel held tightly by a metal clamp. Second, a tall strip of page sections moving on rollers. Third, a small camera on a stand pointing at the strip. Fourth, a column of five square markers, with exactly one marker glowing {detail}.
+  2026-11-01-svelte-scoped-styles:
+    top: 'SCOPED STYLES'
+    bottom: 'STAY INSIDE'
+    scene: >-
+      The machine is an isolation lab, with its parts read from left to right. First, three separate clear glass boxes in a row, each with a small machine part inside. Second, only the middle box has one glowing {detail} cube in it. Third, sealed valves between the boxes. Fourth, a tagging arm above them. Fifth, a control panel with knobs.
+  2026-11-01-svelte-styling-resources:
+    top: 'LEARN SVELTE'
+    bottom: 'STYLING'
+    scene: >-
+      The machine is a study desk machine, with its parts read from left to right. First, a shelf of thick plain books. Second, a display with a simple play triangle. Third, an open notebook with bars. Fourth, one glowing {detail} bookmark that sticks out of a book. Fifth, a jointed desk lamp and a small round globe.
+  2026-11-02-a-code-block-frame:
+    top: 'A BETTER'
+    bottom: 'CODE BLOCK'
+    scene: >-
+      The machine is a frame assembly machine, with its parts read from left to right. First, a long paper tape with plain bars. Second, a folding arm that wraps the tape into rows. Third, a numbered wheel counter without digits. Fourth, a large display frame that holds neat rows of bars. Fifth, one square glowing {detail} push button on the frame.
+  2026-11-02-a-contrast-checker-for-my-own-tokens:
+    top: 'CONTRAST'
+    bottom: 'CHECKER'
+    scene: >-
+      The machine is an optical test bench, with its parts read from left to right. First, two square plates side by side, one nearly white and one nearly black. Second, a lens on a jointed arm that points at both. Third, a thick cable. Fourth, a large round meter whose needle is glowing {detail}. Fifth, a small display with "4.5:1".
+  2026-11-02-drafts-that-never-ship:
+    top: 'DRAFTS THAT'
+    bottom: 'NEVER SHIP'
+    scene: >-
+      The machine is a sorting gate, with its parts read from left to right. First, a conveyor belt with a row of identical white sheets. Second, one single glowing {detail} sheet on a side shelf behind a closed metal gate. Third, a checking lens. Fourth, a press. Fifth, a sealed shipping crate full of white sheets.
+  2026-11-02-filters-in-a-svelte-class:
+    top: 'SHARE YOUR'
+    bottom: 'FILTERS'
+    scene: >-
+      The machine is a sieve machine, with its parts read from left to right. First, a hopper full of mixed small metal shapes. Second, three stacked mesh trays. Third, a row of three toggle switches, with one switch glowing {detail}. Fourth, a tray with only a few round shapes. Fifth, a chain link on a small stand.
+  2026-11-02-markdown-links-with-an-mdsvex-layout:
+    top: 'LINKS THAT'
+    bottom: "DON'T BREAK"
+    scene: >-
+      The machine is a cable repair machine, with its parts read from left to right. First, a broken grey chain. Second, a robot arm that holds one glowing {detail} chain link in the gap. Third, a small press. Fourth, a complete metal chain on rollers. Fifth, a display that shows a page with one underlined bar.
+  2026-11-02-reading-time-at-build-time:
+    top: 'READING TIME'
+    bottom: 'AT BUILD TIME'
+    scene: >-
+      The machine is a paper counting machine, with its parts read from left to right. First, a stack of printed sheets with bars. Second, fast feed rollers. Third, a mechanical counter with blank wheels. Fourth, a large stopwatch with a glowing {detail} hand. Fifth, a small paper tag on a string.
+  2026-11-02-shiki-with-design-tokens:
+    top: 'SYNTAX COLOURS'
+    bottom: 'FROM TOKENS'
+    scene: >-
+      The machine is a code painting machine, with its parts read from left to right. First, a paper strip with plain grey bars. Second, a row of four small glass ink tanks in different greys, with only one tank glowing {detail}. Third, four fine nozzles on a rail. Fourth, a display with neat rows of bars.
+  2026-11-02-tag-pages-from-frontmatter:
+    top: 'TAG PAGES'
+    bottom: 'FROM FRONTMATTER'
+    scene: >-
+      The machine is a tag sorting machine, with its parts read from left to right. First, a stack of white sheets, each with a small paper tag. Second, a scanner arm. Third, four sorting slots in a rack. Fourth, neat stacks of sheets in the slots. Fifth, one single glowing {detail} paper tag hanging from the rack.
+  2026-11-03-a-form-that-remembers:
+    top: 'A FORM THAT'
+    bottom: 'REMEMBERS'
+    scene: >-
+      The machine is a recording desk, with its parts read from left to right. First, a panel with four blank input slots. Second, a small keyboard. Third, a cable to a thick glass memory block. Fourth, one glowing {detail} floppy disk halfway into a drive. Fifth, a second panel, filled in with bars.
+  2026-11-03-an-accordion-without-javascript:
+    top: 'AN ACCORDION'
+    bottom: 'NO JAVASCRIPT'
+    scene: >-
+      The machine is a folding mechanism, with its parts read from left to right. First, four long horizontal drawers stacked in a tall cabinet. Second, exactly one drawer is open and shows rows of bars. Third, a glowing {detail} handle on the open drawer. Fourth, thin metal rods link all the drawers. Fifth, a bellows at the side.
+  2026-11-03-brand-colors-at-my-themes-lightness:
+    top: 'LOGO COLOURS'
+    bottom: 'ONE LIGHTNESS'
+    scene: >-
+      The machine is a light levelling machine, with its parts read from left to right. First, a row of five plain geometric metal shapes at different heights. Second, a press that levels them. Third, the same five shapes on one flat line, with exactly one shape glowing {detail}. Fourth, a spirit level. Fifth, a light meter.
+  2026-11-03-form-validation-without-a-library:
+    top: 'FORM VALIDATION'
+    bottom: 'NO LIBRARY'
+    scene: >-
+      The machine is an inspection machine, with its parts read from left to right. First, a panel with three long blank input slots. Second, a round scanner above each slot. Third, two small grey lamps and one large glowing {detail} check mark. Fourth, a stamp press. Fifth, a tray of approved white cards.
+  2026-11-03-htop-bars-and-a-border-spotlight:
+    top: 'HTOP BARS'
+    bottom: 'AND A SPOTLIGHT'
+    scene: >-
+      The machine is a system monitor, with its parts read from left to right. First, a wide display with five horizontal bars made of small white blocks, with different lengths. Second, a processor with a glass lid. Third, a cooling fan. Fourth, one round glowing {detail} spotlight on a jointed arm that points at the display.
+  2026-11-03-icons-as-data-and-an-svg-sprite:
+    top: 'ICONS AS DATA'
+    bottom: 'ONE SPRITE'
+    scene: >-
+      The machine is an icon press, with its parts read from left to right. First, a card file box. Second, a scanner. Third, a stamping press. Fourth, one large metal plate with a neat grid of small cut-out shapes: a star, a heart, a house and a gear. Fifth, one glowing {detail} star shape held above its hole.
+  2026-11-03-printing-a-cv-from-a-web-page:
+    top: 'PRINT YOUR CV'
+    bottom: 'FROM THE WEB'
+    scene: >-
+      The machine is a printing line, with its parts read from left to right. First, a display with a simple document layout. Second, a thick cable. Third, a large detailed open printer with visible rollers. Fourth, one long white sheet coming out, printed with neat bars. Fifth, one round glowing {detail} print button on the printer.
+  2026-11-03-radio-buttons-for-a-filter:
+    top: 'RADIO BUTTONS'
+    bottom: 'AS A FILTER'
+    scene: >-
+      The machine is a selector machine, with its parts read from left to right. First, a panel with four large round push buttons, exactly one of them pressed and glowing {detail}. Second, metal rods from each button to a gate. Third, a hopper of mixed metal tiles. Fourth, a tray that holds only matching square tiles.
+  2026-11-03-smooth-scroll-only-where-you-mean-it:
+    top: 'SMOOTH SCROLL'
+    bottom: 'WHEN YOU MEAN IT'
+    scene: >-
+      The machine is a controlled lift, with its parts read from left to right. First, a tall page strip on two rollers. Second, a polished metal slide with a smooth curve. Third, one round glowing {detail} ball on the slide. Fourth, a brake lever. Fifth, a straight metal drop chute beside it.
+  2026-11-03-store-the-changes-not-the-copy:
+    top: 'STORE CHANGES'
+    bottom: 'NOT THE COPY'
+    scene: >-
+      The machine is a record keeping machine, with its parts read from left to right. First, a thick sealed stack of white sheets in a metal clamp. Second, a scanner that compares two sheets. Third, one single thin glowing {detail} strip of paper between them. Fourth, a tiny metal drawer for the strip. Fifth, a very large empty cabinet.
+  2026-11-03-windows-that-collapse-and-still-search:
+    top: 'WINDOWS THAT'
+    bottom: 'FOLD AND FIND'
+    scene: >-
+      The machine is a folding window rig, with its parts read from left to right. First, three window frames with title bars, two folded flat and one open with rows of bars. Second, hinged metal arms. Third, a large magnifying glass on a stand. Fourth, one glowing {detail} bar in the open window.
+  2026-11-04-breadcrumbs-from-route-ids:
+    top: 'BREADCRUMBS'
+    bottom: 'FROM ROUTES'
+    scene: >-
+      The machine is a route tracking machine, with its parts read from left to right. First, a small house shape on a block. Second, an arrow plate. Third, a folder shape on a block. Fourth, another arrow plate. Fifth, a page shape on a block with a glowing {detail} marker pin. Sixth, all on one straight metal rail.
+  2026-11-04-decoration-under-text-needs-contrast:
+    top: 'LIGHT BEHIND'
+    bottom: 'THE TEXT'
+    scene: >-
+      The machine is a light test rig, with its parts read from left to right. First, a large dark plate with a fine grey grid. Second, a sheet with bars in front of it. Third, a dimmer dial with a glowing {detail} pointer. Fourth, a spotlight on a jointed arm. Fifth, a light meter with a blank dial.
+  2026-11-04-seo-on-a-github-pages-project-site:
+    top: 'SEO FOR'
+    bottom: 'GITHUB PAGES'
+    scene: >-
+      The machine is an indexing machine, with its parts read from left to right. First, a small crawler robot with six metal legs. Second, a rack of white page cards. Third, a path of small metal tiles between them. Fourth, one glowing {detail} card raised above the others. Fifth, a large magnifying glass over a display.
+  2026-11-04-unit-tests-with-vitest:
+    top: 'UNIT TESTS'
+    bottom: 'MY FIRST ONES'
+    scene: >-
+      The machine is a component test bench, with its parts read from left to right. First, a tray with three small, different gears. Second, a test jig that holds one gear. Third, three round lamps in a row, two grey and one glowing {detail}. Fourth, a probe on a jointed arm. Fifth, a printer with a paper strip.
+  2026-11-06-a-smoke-test-with-playwright:
+    top: 'A SMOKE TEST'
+    bottom: 'CLICKS IT ALL'
+    scene: >-
+      The machine is a click testing machine, with its parts read from left to right. First, a wide display with a row of five blank buttons. Second, a robot arm with a pointing metal finger. Third, the finger touches one glowing {detail} button. Fourth, a small smoke detector on a stand. Fifth, a checklist sheet with plain ticks.
+  2026-11-06-caching-between-github-actions-runs:
+    top: 'CACHE BETWEEN'
+    bottom: 'CI RUNS'
+    scene: >-
+      The machine is a storage machine, with its parts read from left to right. First, a conveyor belt with small picture plates. Second, a slow press with many gears. Third, a large glass storage vault full of finished plates. Fourth, one glowing {detail} plate that slides out of the vault on a short rail. Fifth, an output tray.
+  2026-11-06-cover-images-and-cards:
+    top: 'ONE COVER'
+    bottom: 'THREE PLACES'
+    scene: >-
+      The machine is an image cutting machine, with its parts read from left to right. First, one large framed photo of mountains. Second, a cutter with a square glowing {detail} frame. Third, a small square print on a stand. Fourth, a wide print on an easel. Fifth, a medium print on a small phone-shaped display.
+  2026-11-06-does-a-deploy-bust-the-cache:
+    top: 'DOES A DEPLOY'
+    bottom: 'BUST THE CACHE?'
+    scene: >-
+      The machine is a file comparison machine, with its parts read from left to right. First, two identical racks of white file cards side by side. Second, a scanner bridge between them that compares each pair. Third, exactly one glowing {detail} card that sticks out of the second rack. Fourth, a storage vault. Fifth, a counter with blank wheels.
+  2026-11-06-images-next-to-the-post:
+    top: 'IMAGES NEXT'
+    bottom: 'TO THE POST'
+    scene: >-
+      The machine is a filing machine, with its parts read from left to right. First, an open metal folder. Second, inside it, one white document sheet with bars. Third, beside the sheet, one framed photo with a glowing {detail} frame. Fourth, a robot arm that puts the photo in the folder. Fifth, a cabinet of closed folders.
+  2026-11-06-linkable-headings-in-markdown:
+    top: 'LINKABLE'
+    bottom: 'HEADINGS'
+    scene: >-
+      The machine is an anchor machine, with its parts read from left to right. First, a tall sheet with three thick bars and many thin bars. Second, three small metal hooks on its left edge. Third, one glowing {detail} chain link on the middle hook. Fourth, a chain that leads to a pulley. Fifth, a round target plate.
+  2026-11-06-pages-that-jump:
+    top: 'PAGES THAT'
+    bottom: 'JUMP'
+    scene: >-
+      The machine is a stability test rig, with its parts read from left to right. First, a page frame with stacked white blocks. Second, one block falling out of line, with a glowing {detail} edge. Third, springs under the frame. Fourth, a seismograph that draws a line on a paper roll. Fifth, a second frame with perfectly aligned blocks.
+  2026-11-06-videos-in-markdown-posts:
+    top: 'VIDEO IN'
+    bottom: 'MARKDOWN POSTS'
+    scene: >-
+      The machine is a film editing machine, with its parts read from left to right. First, a film reel on a metal stand. Second, a strip of film running through rollers. Third, a cutter. Fourth, a display with a large glowing {detail} play triangle. Fifth, a sheet with bars beside it.
+  2026-11-07-callouts-that-read-well-everywhere:
+    top: 'CALLOUTS'
+    bottom: 'THAT READ WELL'
+    scene: >-
+      The machine is a sign making machine, with its parts read from left to right. First, a plain sheet with bars. Second, a press with five small moulds. Third, a row of five rounded panels with a thick edge and a simple shape: a circle, a bulb, a star, a triangle and an octagon. Fourth, the triangle is glowing {detail}. Fifth, a drying rack.
+  2026-11-07-colour-themes-as-token-overrides:
+    top: 'SIX THEMES'
+    bottom: 'ONE FILE EACH'
+    scene: >-
+      The machine is a theme cartridge machine, with its parts read from left to right. First, a rack with six identical flat metal cartridges. Second, one cartridge with a glowing {detail} edge, halfway into a slot. Third, a central console with a glass lid. Fourth, thick cables. Fifth, a display with a simple page layout.
+  2026-11-07-components-in-code-blocks:
+    top: 'COMPONENTS'
+    bottom: 'IN CODE BLOCKS'
+    scene: >-
+      The machine is a moulding machine, with its parts read from left to right. First, a paper strip with plain bars. Second, a frame shaped like two square brackets. Third, a central mould press. Fourth, one glowing {detail} rounded block that comes out of the mould. Fifth, a display with a page that holds an empty rounded frame.
+  2026-11-08-a-second-language-without-a-library:
+    top: 'TWO LANGUAGES'
+    bottom: 'NO LIBRARY'
+    scene: >-
+      The machine is a translation switchboard, with its parts read from left to right. First, one small display with bars on the left. Second, a central switch box with one large glowing {detail} rotary switch. Third, two parallel bundles of cables. Fourth, two matching displays on the right with different patterns of bars. Fifth, two small blank flags on stands.
+  2026-11-08-a-tag-sidebar-that-fades-out:
+    top: 'A TAG SIDEBAR'
+    bottom: 'THAT FADES'
+    scene: >-
+      The machine is a tag display machine, with its parts read from left to right. First, a tall panel with neat rows of small rounded metal tags. Second, the lowest rows fade behind frosted glass. Third, one glowing {detail} tag at the top of the panel. Fourth, a round push button with a plus sign. Fifth, a lift behind the panel.
+  2026-11-08-cards-that-become-the-page:
+    top: 'CARDS BECOME'
+    bottom: 'THE PAGE'
+    scene: >-
+      The machine is a morphing display rig, with its parts read from left to right. First, a small card with a picture block and bars. Second, four curved metal rails from its parts. Third, one glowing {detail} picture block halfway along a rail. Fourth, a large page frame with matching empty places. Fifth, a motor with pulleys.
+  2026-11-08-translations-next-to-the-post:
+    top: 'TRANSLATIONS'
+    bottom: 'SIDE BY SIDE'
+    scene: >-
+      The machine is a twin document machine, with its parts read from left to right. First, an open metal folder. Second, two matching white sheets side by side with different patterns of bars. Third, a scanner that moves across both sheets. Fourth, one glowing {detail} clip that joins the sheets. Fifth, a narrow card slot.
+  2026-11-09-a-cms-that-only-changes-what-you-edit:
+    top: 'ONLY CHANGE'
+    bottom: 'WHAT YOU EDIT'
+    scene: >-
+      The machine is a precision editing machine, with its parts read from left to right. First, a stack of white sheets with neat rows of grey bars. Second, a robot arm with a fine pen. Third, on the top sheet, exactly one glowing {detail} bar under the pen. Fourth, a comparison lens. Fifth, a second, identical stack in a clamp.
+  2026-11-09-base64-encodes-bytes-not-text:
+    top: 'BASE64'
+    bottom: 'ENCODES BYTES'
+    scene: >-
+      The machine is a conversion machine, with its parts read from left to right. First, three large grey cubes on a feed belt. Second, a central converter with gears under a glass lid. Third, a row of twenty-four tiny lamps. Fourth, four smaller cubes in a row on an output belt, exactly one of them glowing {detail}. Fifth, a round blank dial.
+  2026-11-09-plain-text-is-utf-8:
+    top: 'PLAIN TEXT'
+    bottom: 'IS NEVER PLAIN'
+    scene: >-
+      The machine is a decoder, with its parts read from left to right. First, one large keyboard key in solid glowing {detail} plastic, with a black letter "ñ" on top. Second, a glass lens on an arm above the key. Third, an open processor with a glass lid. Fourth, sixteen small white lamps in two groups of eight. Fifth, two metal memory blocks, the first labelled "C3" and the second labelled "B1".
+  2026-11-09-text-never-sits-on-the-grid:
+    top: 'TEXT NEVER SITS'
+    bottom: 'ON THE GRID'
+    scene: >-
+      The machine is a layering machine, with its parts read from left to right. First, a large dark plate with a fine grey grid. Second, four thin metal posts. Third, a solid white sheet with bars, raised above the grid. Fourth, one glowing {detail} corner clip on the sheet. Fifth, a side lamp on a jointed arm. Sixth, a depth gauge.
+  2026-11-09-what-the-mit-licence-asks:
+    top: 'BORROWED CODE'
+    bottom: 'GIVE CREDIT'
+    scene: >-
+      The machine is a lending workshop, with its parts read from left to right. First, an open metal toolbox with a hammer, a wrench and a screwdriver. Second, a robot arm that takes out the wrench. Third, a rolled paper certificate with one round glowing {detail} seal. Fourth, a stamping press. Fifth, a rack of plain labelled parts without text.
+  2026-11-10-a-preview-built-from-my-own-build:
+    top: 'A CMS PREVIEW'
+    bottom: 'FROM MY BUILD'
+    scene: >-
+      The machine is a mirror rig, with its parts read from left to right. First, a keyboard and a small editing display with bars. Second, a central build engine with gears under a glass lid. Third, two identical large displays with exactly the same page layout. Fourth, one glowing {detail} cable plug in the engine. Fifth, a row of knobs.
+  2026-11-11-a-cms-from-npm-and-three-traps:
+    top: 'A CMS FROM NPM'
+    bottom: 'THREE TRAPS'
+    scene: >-
+      The machine is a delivery line with obstacles, with its parts read from left to right. First, an open shipping crate with a display inside. Second, a conveyor belt. Third, three small metal mousetraps in a row on the belt. Fourth, exactly one trap has a glowing {detail} trigger. Fifth, a finished display on a stand.
+  2026-11-11-markdown-drawn-by-my-own-components:
+    top: 'MARKDOWN'
+    bottom: 'MY OWN WAY'
+    scene: >-
+      The machine is a custom assembly machine, with its parts read from left to right. First, a white sheet with plain bars. Second, a token cutter that cuts the bars into small blocks. Third, a sorting tray. Fourth, a robot arm that places one glowing {detail} block. Fifth, a large page frame built from neat metal blocks.
+  2026-11-18-a-cms-on-github-pages:
+    top: 'A CMS ON'
+    bottom: 'A STATIC SITE'
+    scene: >-
+      The machine is a secure access station, with its parts read from left to right. First, a display with a simple editor. Second, a thick cable. Third, a small guarded gate with one large glowing {detail} padlock. Fourth, a vault with a round door. Fifth, a rack of plain white page cards.
+  2026-11-18-a-hire-me-panel-with-five-looks:
+    top: 'ONE PANEL'
+    bottom: 'FIVE LOOKS'
+    scene: >-
+      The machine is a card changing machine, with its parts read from left to right. First, a large carousel wheel with five upright rectangular frames. Second, the frames hold a terminal window, a spotlight, a plain business card, a round lamp and an ID badge with a simple head shape. Third, one glowing {detail} frame at the front. Fourth, a motor. Fifth, a round push button.
+  2026-11-18-least-privilege-for-a-pages-workflow:
+    top: 'LEAST PRIVILEGE'
+    bottom: 'FOR WORKFLOWS'
+    scene: >-
+      The machine is a divided factory, with its parts read from left to right. First, a stack of white source cards. Second, a large building machine behind a shield with an eye symbol, labelled "READ ONLY". Third, a thick metal wall. Fourth, a small locked booth that holds one large glowing {detail} key. Fifth, a finished web page display.
+  2026-11-18-minigames-on-a-404-page:
+    top: 'MINIGAMES'
+    bottom: 'ON A 404 PAGE'
+    scene: >-
+      The machine is an open arcade console, with its parts read from left to right. First, a small display with a long white snake made of connected squares. Second, a large central display with a brick-breaking game: four full rows of white bricks, one long paddle and one large glowing {detail} ball. Third, a small display with many white dots in a wave. Fourth, a control panel with a joystick and buttons.
+  2026-11-18-static-search-with-pagefind:
+    top: 'STATIC SEARCH'
+    bottom: 'NO SERVER'
+    scene: >-
+      The machine is a card index machine, with its parts read from left to right. First, a long open drawer with hundreds of plain white index cards. Second, a robot arm with a large magnifying glass over the drawer. Third, one single glowing {detail} card raised above the others. Fourth, a small keyboard. Fifth, a display with three result bars.
+  2026-11-18-zoom-for-a-wider-reading-column:
+    top: 'ROOM TO READ'
+    bottom: 'ON WIDE SCREENS'
+    scene: >-
+      The machine is an adjustable reading stand, with its parts read from left to right. First, one very wide display with a page column in its centre. Second, two metal arms that push the column wider. Third, one large rotary knob with a glowing {detail} pointer. Fourth, a lens on a rail. Fifth, a ruler along the base.
+  2026-11-19-a-timeline-that-fills-as-you-read:
+    top: 'A TIMELINE'
+    bottom: 'THAT FILLS UP'
+    scene: >-
+      The machine is a liquid gauge machine, with its parts read from left to right. First, one tall vertical glass tube. Second, five round metal nodes along the tube, each joined to a white card. Third, the lower half of the tube is filled with glowing {detail} liquid. Fourth, a pump with valves. Fifth, a scroll wheel on a stand.
+  2026-11-19-an-icon-picker-inside-sveltia-cms:
+    top: 'AN ICON PICKER'
+    bottom: 'IN MY CMS'
+    scene: >-
+      The machine is a claw machine, with its parts read from left to right. First, a glass cabinet with a grid of small metal shapes: hearts, stars, houses, bells and keys. Second, a claw on a rail. Third, the claw holds one glowing {detail} star. Fourth, a joystick panel. Fifth, a small display with an empty square frame.
+  2026-11-19-site-settings-without-a-yaml-parser:
+    top: 'SITE SETTINGS'
+    bottom: 'NO YAML PARSER'
+    scene: >-
+      The machine is a central control desk, with its parts read from left to right. First, a rack of scattered old switches. Second, one neat panel with six sliders, exactly one of them with a glowing {detail} knob. Third, a small press that makes thin metal plates. Fourth, one light cable to a display. Fifth, a large unplugged grey machine behind.
+  2026-11-26-a-cms-preview-that-compiles-svelte:
+    top: 'SVELTE COMPILED'
+    bottom: 'IN THE BROWSER'
+    scene: >-
+      The machine is a factory inside a window, with its parts read from left to right. First, a large open window frame with a title bar. Second, inside it, a paper feeder, small gears and a press. Third, one glowing {detail} gear in the centre of the machine. Fourth, a short conveyor belt. Fifth, finished metal blocks on a tray.
+  2026-11-26-back-to-mdsvex-measured:
+    top: 'BACK TO MDSVEX'
+    bottom: 'MEASURED FIRST'
+    scene: >-
+      The machine is a comparison bench, with its parts read from left to right. First, two identical stacks of white sheets on two flat plates. Second, a large balance scale with both plates exactly level. Third, one glowing {detail} pointer at the centre of the scale. Fourth, a long metal ruler. Fifth, a caliper on a stand.
+  2026-11-26-code-colours-as-classes:
+    top: 'CODE COLOURS'
+    bottom: 'AS CLASSES'
+    scene: >-
+      The machine is a labelling line, with its parts read from left to right. First, a paper strip with rows of plain bars. Second, a robot arm that clips small metal tags onto the bars. Third, one glowing {detail} tag in the arm's grip. Fourth, a pattern plate with five round holes. Fifth, a display with neat rows of bars in different greys.
+  2026-11-27-components-as-directives:
+    top: 'COMPONENTS'
+    bottom: 'AS DIRECTIVES'
+    scene: >-
+      The machine is a construction kit machine, with its parts read from left to right. First, a paper strip with bars. Second, a press. Third, a baseplate with a keyboard key, a folding panel, a row of tabs and three small steps. Fourth, a crane that lowers one glowing {detail} block into the last free space. Fifth, a rack of spare blocks.
+  2026-11-27-live-demos-in-posts:
+    top: 'LIVE DEMOS'
+    bottom: 'IN A SANDBOX'
+    scene: >-
+      The machine is a sealed test chamber, with its parts read from left to right. First, a sheet with bars. Second, a thick cable into a square tray of pale sand. Third, a small display standing in the sand under a clear glass dome, with one large glowing {detail} push button in front of it. Fourth, a heavy locked vault outside the dome. Fifth, a pressure gauge.
+  2026-11-30-blog-covers-from-my-own-gpu:
+    top: 'COVERS FROM'
+    bottom: 'MY OWN GPU'
+    scene: >-
+      The machine is an image making machine, with its parts read from left to right. First, a keyboard. Second, a very large detailed graphics card with two fans and a clear cooling block. Third, one glowing {detail} chip in its centre. Fourth, thick cables. Fifth, a developing tray with three framed prints of simple shapes. Sixth, a round memory gauge with a blank dial.

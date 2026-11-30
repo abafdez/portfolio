@@ -64,6 +64,20 @@
 	}
 }
 
+/* How bright a cover's glow is, at its faintest and its brightest (.themed-cover).
+   Registered, so they can be transitioned. */
+@property --glow-low {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+
+@property --glow-high {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.2;
+}
+
 @layer base {
 	/* The page scrollbar: thin, accent thumb on the page background. Standard
 	   properties (Firefox, Chrome 121+); other browsers keep their default. */
@@ -371,7 +385,6 @@
 			background-color: var(--cover-neon);
 			mask-image: var(--neon-mask);
 			mix-blend-mode: screen;
-			opacity: 0;
 		}
 
 		&[data-demo='neon'] > .cover-neon,
@@ -400,20 +413,40 @@
 		}
 	}
 
-	/* Two slow pulses, 4.8 s in all: something that moves on its own for more than 5 s
-	   needs a way to pause it (WCAG 2.2.2). A card's only plays when it's pointed at. */
-	@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
-		.themed-cover[data-glow='load'] > .cover-glow,
-		.themed-cover[data-demo] > .cover-glow,
-		[data-morph-card]:is(:hover, :has(a:focus-visible)) .cover-glow {
+	/* The neon breathes, faintly and slowly, and lights up when you point at it, or reach
+	   its card with the keyboard. The animation moves between
+	   --glow-low and --glow-high, and pointing raises both. They're registered numbers, so
+	   the change fades in and out instead of jumping. With reduced motion nothing moves:
+	   pointing at a cover still lights it, at once. */
+	@media screen and (forced-colors: none) {
+		.themed-cover > .cover-glow {
 			display: block;
-			animation: cover-glow 2.4s ease-in-out 2;
+			opacity: var(--glow-low);
+			transition:
+				--glow-low 400ms ease-out,
+				--glow-high 400ms ease-out;
+		}
+
+		.themed-cover:hover > .cover-glow,
+		[data-morph-card]:is(:hover, :has(a:focus-visible)) .cover-glow {
+			--glow-low: 0.55;
+			--glow-high: 0.8;
+		}
+
+		.themed-cover:is([data-demo='cover'], [data-demo='neon'], [data-demo='detail']) > .cover-glow {
+			display: none;
+		}
+	}
+
+	@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+		.themed-cover > .cover-glow {
+			animation: cover-glow 6s ease-in-out infinite;
 		}
 	}
 
 	@keyframes cover-glow {
 		50% {
-			opacity: 0.45;
+			opacity: var(--glow-high);
 		}
 	}
 
@@ -1055,16 +1088,6 @@
 
 			& input {
 				accent-color: var(--brand);
-			}
-
-			& button {
-				padding: var(--size-1) var(--size-3);
-				border: var(--border-size-1) solid var(--text-2);
-				border-radius: var(--radius-2);
-				background-color: var(--surface-2);
-				color: var(--text-1);
-				font: inherit;
-				cursor: pointer;
 			}
 
 			@media (scripting: none) {

@@ -11,12 +11,10 @@
 
 	interface Props {
 		light?: Light;
-		// When the neon glows, twice: once the page shows, or when its card is pointed at.
-		glow: 'load' | 'hover';
 		children: Snippet; // the image
 	}
 
-	let { light, glow, children }: Props = $props();
+	let { light, children }: Props = $props();
 </script>
 
 <!-- data-theme="dark": the covers are always dark, so inside one the tokens are the
@@ -25,7 +23,6 @@
 	<span
 		class="themed-cover"
 		data-theme="dark"
-		data-glow={glow}
 		style:--neon-mask="url({light.neon})"
 		style:--detail-mask="url({light.detail})"
 	>

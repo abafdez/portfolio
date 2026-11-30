@@ -69,7 +69,6 @@ export const es = {
 	themeDemoCover: () => 'Portada original',
 	themeDemoNeon: () => 'Máscara del neón',
 	themeDemoDetail: () => 'Máscara del detalle',
-	themeDemoGlow: () => 'Ver el brillo',
 	demoLabel: () => 'Demo en vivo',
 	demoRun: () => 'Ejecutar la demo',
 	demoPreviewScript: () => 'Este script se ejecuta en la página publicada, no en la vista previa.',

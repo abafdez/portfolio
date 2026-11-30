@@ -78,7 +78,6 @@ export const en = {
 	themeDemoCover: () => 'Original cover',
 	themeDemoNeon: () => 'Neon mask',
 	themeDemoDetail: () => 'Detail mask',
-	themeDemoGlow: () => 'Play the glow',
 	// A live demo in a post (markdown/Pre.svelte): the region's name and the button that
 	// loads a demo that only runs in the browser.
 	demoLabel: () => 'Live demo',

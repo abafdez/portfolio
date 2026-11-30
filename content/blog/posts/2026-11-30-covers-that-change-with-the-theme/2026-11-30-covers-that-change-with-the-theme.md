@@ -4,14 +4,14 @@ draft: true
 date: 2026-11-30
 tags: [css, images, color, svelte, design-tokens]
 description: My site has seven colour themes, but a cover is one image. An AI model paints the light in two colours I never show, a script turns them into masks, and CSS recolours it to match the theme.
-cover: A stepped machine with a small projector and square glass plates, one with a glowing grid and one with a bright round disc, between the titles "One cover" and "Every theme"
+cover: A machine with a small projector and square glass plates, one with a glowing grid and one with a bright round disc, between the titles "One cover" and "Every theme"
 ---
 
 My site has seven colour themes. The text, the borders and even the code change colour with them. But a cover is one image, so a green cover stays green next to Dracula's purple.
 
 I could make a copy for every theme, but that's seven images for every cover, at every size. Instead, I make **one image and two small masks**, and let CSS do the rest. Try it:
 
-:::theme-demo[Choose a theme, or look at the image and the two masks it's made of. This only changes the demo, not the rest of the page. The glow doesn't play if your system is set to reduce motion.]
+:::theme-demo[Choose a theme, or look at the image and the two masks it's made of. This only changes the demo, not the rest of the page. Point at the cover to light it up.]
 ![The machine with green light along its edges and in a glass grid, and a teal disc](./demo.avif 'Cover')
 ![A mask of the machine's light: its edges, the glass grid and faint reflections on the floor](./demo-neon.webp 'Neon mask')
 ![A mask with one round disc in it, and almost nothing else](./demo-detail.webp 'Detail mask')
@@ -74,7 +74,7 @@ export function belongs(rgb: Rgb, { hue: [from, to], soft, chroma: [weak, strong
 - **Hue is a circle:** 350° and 10° are only 20° apart. The line with `% 360` measures the distance the short way round.
 - **The result isn't just yes or no:** it's a number from 0 to 1. `smoothstep` makes it change gradually, so the masks have soft edges. Without that, the light would look cut out with scissors.
 
-The result goes in the alpha channel of a small WebP file, which is what a [CSS mask](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image) uses by default. The masks are 800 × 450, half the width and height of the cover. Each pair weighs only **16 to 21 KB**. My first test, on older covers with teal light and green-tinted glass, needed 34 to 36 KB.
+The result goes in the alpha channel of a small WebP file, which is what a [CSS mask](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image) uses by default. The masks are 800 × 450, half the width and height of the cover. Each pair weighs only **12 to 21 KB**. My first test, on older covers with teal light and green-tinted glass, needed 34 to 36 KB.
 
 ## Recolouring with CSS
 
@@ -114,7 +114,7 @@ So now the script **paints the cover in the default theme's colours**. It uses t
 
 - If a mask is missing or doesn't load, you still see a finished cover.
 - Link previews and the CMS get a normal image.
-- The default theme doesn't need the colour layers, so they stay at `display: none`. **In my tests, the browser didn't download their masks until it needed them.** (The default theme still needs the neon mask for the glow.)
+- The default theme doesn't need the colour layers, so they stay at `display: none`. **In my tests, it never downloaded the detail mask.** It still needs the neon one, for the glow below.
 - When printing, or when the browser uses its own high-contrast colours (`forced-colors`), I hide the layers.
 
 It isn't perfect. Where a mask is partly see-through, a little of the default green can show through the new colour. You can see it in the faintest floor reflections in Rosé Pine and Gruvbox, if you look closely. I think it's worth it for a safe fallback and less to download.
@@ -138,39 +138,57 @@ I'm glad I had a number, because it helped me find the problem. But it also told
 
 This is what Krea made, before any of that:
 
-![The machine with magenta light and a lime ring around its lens](./draft.avif "The draft for the other post's cover. The script replaces the magenta and lime.")
+![The machine with magenta light and a lime ring around its lens](./draft.avif "An early draft for the other post's cover. The script replaces the magenta and lime.")
 
-## A glow that stops
+## A glow that breathes
 
-With a mask of the light, I can also animate it, without a GIF or any more frames. My first idea was to fade the colour layer in and out. But **that wouldn't dim the light. It would show the green underneath.** I needed another layer that adds light, using the same mask:
+With a mask of the light, I can also animate it, without a GIF or any more frames. My first idea was to fade the colour layer in and out. But **that wouldn't dim the light. It would show the green underneath.** I needed another layer that adds light, using the same mask. The glow stays faint and slow until you point at the cover, and then it lights up:
 
 ```css
+@property --glow-high {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.2;
+}
+
 .cover-glow {
 	background-color: var(--cover-neon);
 	mask-image: var(--neon-mask);
 	mix-blend-mode: screen;
-	opacity: 0;
-	animation: cover-glow 2.4s ease-in-out 2;
+	opacity: var(--glow-low);
+	transition:
+		--glow-low 400ms ease-out,
+		--glow-high 400ms ease-out;
+	animation: cover-glow 6s ease-in-out infinite;
+}
+
+.themed-cover:hover > .cover-glow {
+	--glow-low: 0.55;
+	--glow-high: 0.8;
 }
 
 @keyframes cover-glow {
 	50% {
-		opacity: 0.45;
+		opacity: var(--glow-high);
 	}
 }
 ```
 
-It pulses **twice, then stops**. That's 4.8 seconds on purpose. If something moves or blinks on its own for more than five seconds next to other content, people need a way to pause, stop or hide it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)). Something that keeps moving can make it hard to read what's next to it.
+(`--glow-low` is registered in the same way, starting at 0.)
 
-At the top of a post, the glow plays when the page opens. On a card, it only plays when you point at it or reach it with the keyboard, so a page full of cards stays still. With [reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) on, it doesn't play at all.
+On hover, I don't change `opacity`, because **the animation is already controlling it**, and an animation beats a normal rule. Instead, I change the two numbers it moves between. Browsers can't normally make a custom property change gradually, because they don't know it's a number. [`@property`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property) tells them, so the light can fade in and out. Cards do the same when you reach them with the keyboard.
+
+My first version pulsed twice and stopped after 4.8 seconds, because of [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). Something that moves or blinks on its own for more than five seconds, next to other content, needs a way to pause, stop or hide it. I liked the glow so much that I wanted it to keep going. WCAG describes blinking as changing back and forth in a way that's **meant to draw attention**. A faint six-second fade is meant to do the opposite, so I think it's fine, but **that's my own reading, not a guarantee**. If it were any stronger or faster, I'd add a pause button. With [reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) on, the loop doesn't run. The cover still lights up when you point at it, but doesn't fade.
+
+There's a cost too: every theme now downloads the neon mask, because the glow needs it.
 
 ## After Krea, nothing is random
 
 The AI model only makes the drafts, and choosing one is up to me. Everything after that is ordinary code:
 
 ```sh
-pnpm covers draft change-with-the-theme   # four drafts and a sheet to compare them
-pnpm covers use change-with-the-theme 1003
+pnpm covers draft change-with-the-theme --from 5001 # four drafts and a sheet to compare them
+pnpm covers use change-with-the-theme 5002
 ```
 
 The second command makes the cover and both masks. I ran it twice on the same draft, and **all three files were identical**. Nothing redraws the picture either. I'd tried upscaling and refining with AI, but it changed the letters and swapped some objects. Now the drafts are already the final size, and the script only trims a few rows and changes the colour of the light. [The previous post](./2026-11-30-fewer-things-clearer-titles) explains how I chose the style.

@@ -82,7 +82,7 @@
 		<!-- Usually the biggest thing on the page (its LCP): fetchpriority high, never
 		     lazy. sizes: the reading column (80ch, about 740px) or the screen's width. -->
 		<div class="picture" data-morph="picture">
-			<ThemedCover {light} glow="load">
+			<ThemedCover {light}>
 				<enhanced:img
 					class="cover"
 					src={coverImage}
