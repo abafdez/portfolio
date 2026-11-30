@@ -1,0 +1,122 @@
+{
+	"2026-11-09-a-cms-that-only-changes-what-you-edit": {
+		"top": "ONLY CHANGE",
+		"bottom": "WHAT YOU EDIT",
+		"scene": "One large open notebook-like stack of thick pale blue sheets stands on a desk stand. Every sheet has the same neat rows of plain cyan bars. One single bar in the middle of the front sheet is bright orange and raised, and one chunky orange pencil points at exactly that bar."
+	},
+	"2026-11-09-base64-encodes-bytes-not-text": {
+		"top": "BASE64",
+		"bottom": "ENCODES BYTES",
+		"scene": "One large chunky conversion machine with a round funnel on its left and a conveyor belt on its right. Three large orange cubes drop into the funnel, and exactly four smaller cyan cubes leave on the conveyor belt in a neat row. A round blank dial sits on the front of the machine."
+	},
+	"2026-11-09-plain-text-is-utf-8": {
+		"top": "PLAIN TEXT",
+		"bottom": "IS NEVER PLAIN",
+		"scene": "One large speech-bubble-shaped block made of frosted glass stands open like a box. Inside it are four towers of rounded cubes side by side: the first is one cube tall, the second two, the third three and the fourth four. The cubes change from cyan on the shortest tower to orange on the tallest."
+	},
+	"2026-11-09-text-never-sits-on-the-grid": {
+		"top": "TEXT NEVER SITS",
+		"bottom": "ON THE GRID",
+		"scene": "One large square drawing board covered in a glowing cyan grid lies at a slight angle. One thick, solid, pale blue sheet of paper floats just above it and covers the middle of the grid, with a soft shadow below. A row of plain orange bars lies on the sheet, and one round cyan lamp shines on the grid beside it."
+	},
+	"2026-11-09-what-the-mit-licence-asks": {
+		"top": "BORROWING CODE",
+		"bottom": "WHAT TO CREDIT",
+		"scene": "One large open navy toolbox holds a chunky cyan hammer, an orange screwdriver and a pale blue wrench. One thick, blank, rolled certificate with an orange wax seal leans against the front of the toolbox."
+	},
+	"2026-11-10-a-preview-built-from-my-own-build": {
+		"top": "A PREVIEW FROM",
+		"bottom": "MY OWN BUILD",
+		"scene": "Two identical chunky computer monitors stand side by side, joined at the base by one thick glowing cyan cable. Both screens show exactly the same simple page layout: one orange block at the top and three plain cyan bars below. Between them stands one small orange gear."
+	},
+	"2026-11-11-a-cms-from-npm-and-three-traps": {
+		"top": "MY CMS FROM NPM",
+		"bottom": "AND THREE TRAPS",
+		"scene": "One open navy shipping crate stands in the middle with a glowing cyan window-shaped panel rising out of it. Exactly three chunky, friendly orange toy mousetraps sit in a row on the floor in front of the crate."
+	},
+	"2026-11-11-markdown-drawn-by-my-own-components": {
+		"top": "MARKDOWN DRAWN",
+		"bottom": "MY OWN WAY",
+		"scene": "One large sheet of thick pale blue paper with plain bars stands upright on the left. A chunky robot arm with an orange joint builds the same page next to it from large rounded cyan and orange toy blocks that snap together."
+	},
+	"2026-11-18-a-cms-on-github-pages": {
+		"top": "A CMS ON",
+		"bottom": "A STATIC SITE",
+		"scene": "One large chunky computer monitor stands on a floating, cloud-shaped platform. Its screen shows a simple editor with plain cyan bars and one orange block. In front of it stands one small round gatehouse with a big orange padlock, joined to the monitor by one glowing cyan cable."
+	},
+	"2026-11-18-a-hire-me-panel-with-five-looks": {
+		"top": "ONE PANEL",
+		"bottom": "FIVE LOOKS",
+		"scene": "Exactly five large, thick, rounded cards stand in a neat fan, like a hand of playing cards. Each card is plain and a different colour: cyan, orange, pale blue, magenta and navy. The middle orange card stands highest and shows one simple round head-and-shoulders icon."
+	},
+	"2026-11-18-a-light-theme-that-looks-like-paper": {
+		"top": "A LIGHT THEME",
+		"bottom": "LIKE PAPER",
+		"scene": "One large, thick pad of warm white paper lies at a slight angle, with one corner of its top sheet curling up. Simple ink-green bars and one ink-green rounded block are printed on it. One chunky brass desk lamp beside it shines warm light on the paper."
+	},
+	"2026-11-18-least-privilege-for-a-pages-workflow": {
+		"top": "LEAST PRIVILEGE",
+		"bottom": "FOR WORKFLOWS",
+		"scene": "A chunky toy factory has two separate rooms side by side, with a thick wall between them. The left room has a cyan conveyor belt carrying plain cubes. The right room is a small vault with one closed orange door and one large orange key standing beside it."
+	},
+	"2026-11-18-minigames-on-a-404-page": {
+		"top": "MINIGAMES",
+		"bottom": "ON A 404 PAGE",
+		"scene": "One large, chunky retro arcade cabinet is the main subject. Its big screen faces the viewer and has a dark navy background. Across the top of the screen are three neat rows of glowing cyan and orange bricks, one round white ball is in the middle, and one wide flat orange paddle is at the bottom. The cabinet has a rounded one-piece body, pale blue at the front and orange on its smooth, plain side; its only buttons are in one row on the control panel below the screen. On the floor at the front left corner of the cabinet, one friendly bright green toy snake made of large rounded cubes sits with its neck standing straight up and its large cube-shaped head held high. Its head faces the viewer, with two big round white eyes with black pupils and a small happy smile. The rest of its body lies along the floor in front of the cabinet, and one small glowing orange cube sits on the floor beside it."
+	},
+	"2026-11-18-static-search-with-pagefind": {
+		"top": "STATIC SEARCH",
+		"bottom": "WITH PAGEFIND",
+		"scene": "One large chunky magnifying glass with an orange handle and a round glass lens stands over an open card-index drawer. The drawer is full of neat, plain cyan cards. Inside the lens, one card glows orange and rises above the others."
+	},
+	"2026-11-18-zoom-for-a-wider-reading-column": {
+		"top": "ZOOM FOR",
+		"bottom": "WIDER READING",
+		"scene": "One very wide chunky computer monitor shows one tall page in the middle of its screen, with plain cyan bars. Two thick orange arrows, one on each side of the page, point outwards towards the edges of the screen. A round orange control knob stands in front of the monitor."
+	},
+	"2026-11-19-an-icon-picker-inside-sveltia-cms": {
+		"top": "AN ICON PICKER",
+		"bottom": "IN MY CMS",
+		"scene": "One large shallow navy tray is divided into a neat grid of twelve square compartments. Each compartment holds one simple chunky cyan toy shape: a star, a heart, a leaf, a bell, a cloud, a moon, a key, a house, a flag, a cup, a sun and a gear. One chunky orange claw lifts the star out, and the star is orange."
+	},
+	"2026-11-19-a-timeline-that-fills-as-you-read": {
+		"top": "A TIMELINE",
+		"bottom": "THAT FILLS UP",
+		"scene": "One tall vertical glass tube stands in the middle and is half full of glowing cyan liquid. Exactly four round dots are attached to it at equal distances: the lower two glow orange and the upper two are plain pale blue. A plain rounded card is joined to each dot."
+	},
+	"2026-11-19-site-settings-without-a-yaml-parser": {
+		"top": "SITE SETTINGS",
+		"bottom": "NO YAML PARSER",
+		"scene": "One large chunky control panel has three big sliders with orange knobs and two round cyan switches. One thin glowing cyan cable leaves the panel and ends at one small, light, plain cyan cube. A big, heavy grey machine stands unplugged behind the panel."
+	},
+	"2026-11-26-a-cms-preview-that-compiles-svelte": {
+		"top": "COMPILED",
+		"bottom": "IN THE BROWSER",
+		"scene": "One large chunky browser window stands upright like an open box. Inside it is a tiny toy factory with orange gears and a small conveyor belt. Plain pale blue paper sheets enter on the left, and glowing cyan rounded blocks leave on the right."
+	},
+	"2026-11-26-a-glob-is-a-list-you-ship": {
+		"top": "A GLOB IS A LIST",
+		"bottom": "YOU SHIP",
+		"scene": "One large open cardboard-style parcel in matte navy sits on the round metal tray of a chunky weighing scale. The scale has one round, blank dial with a single orange needle pointing far to the right. A long, curving stream of many identical glowing cyan file cards flows up out of the parcel and arcs over to the right. Exactly one card, at the top centre of the stream, is larger and bright solid orange; every other card is cyan."
+	},
+	"2026-11-26-back-to-mdsvex-measured": {
+		"top": "BACK TO MDSVEX",
+		"bottom": "MEASURED FIRST",
+		"scene": "Two identical stacks of rounded cyan blocks stand on the two trays of one large chunky balance scale, and the trays are perfectly level. One thick orange ruler stands upright beside the scale."
+	},
+	"2026-11-26-code-colours-as-classes": {
+		"top": "CODE COLOURS",
+		"bottom": "AS CLASSES",
+		"scene": "One large chunky computer monitor shows five rows of plain rounded bars in cyan, orange, magenta and pale blue. In front of it stands one open paint box with exactly four round paint pots in the same four colours and one chunky paintbrush."
+	},
+	"2026-11-27-components-as-directives": {
+		"top": "COMPONENTS",
+		"bottom": "AS DIRECTIVES",
+		"scene": "One large baseplate holds chunky toy blocks shaped like parts of a web page: a keyboard key, a folding panel, a row of tabs and a staircase of three steps. A crane with an orange arm lowers one more glowing cyan block into the last free space."
+	},
+	"2026-11-27-live-demos-in-posts": {
+		"top": "LIVE DEMOS",
+		"bottom": "IN A SANDBOX",
+		"scene": "One large chunky square wooden sandbox is filled with smooth pale sand. In the sand stands one small chunky computer monitor with a glowing cyan screen and one big orange push button in front of it. A clear glass dome covers the whole sandbox."
+	}
+}

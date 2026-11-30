@@ -56,3 +56,7 @@ All four only make sense once `feat/mdsvex` is merged. Each has an `.es.md` with
 
 - `2026-11-27-components-as-directives`: what directives are, and every one the site has (`:kbd`, `:::details`, `:::compare`, mdsvex's steps, tabs and toc), each used in the post itself; the `keys` trick; what GitHub and Obsidian show. No links to drafts. Needs `feat/mdsvex` and `feat/directives` merged.
 - `2026-11-27-live-demos-in-posts`: ` ```svelte run ` blocks, `run=client`, `:::demo`, and the CMS preview's sandboxed frame (opaque origin, CORS from `null`, the hostile-demo test, the `parent` surprise). No links to drafts. Same branches.
+
+## Covers, 2026-11-30 (branch `feat/cover-generation`)
+
+- `2026-11-30-blog-covers-from-my-own-gpu`: choosing Krea 2 by its licence, CFG 0 and CFG 1, the pagefile, what the prompt words and each LoRA did, titles, size, `:::image-slider` and `:::image-picker`, and the first 24 covers. It has 33 images made with Krea 2 (no embedded prompts) and no cover, plus an `.es.md` with `reviewed: false`. It links to the published directives post, not to any draft. Octane Render's author is credited, as its licence asks. **Before publishing:** read Krea's acceptable use policy, and check that the memory numbers and the PC details are fine to share. Needs the branch merged.

@@ -194,9 +194,13 @@ Each later route phase (5–8) also builds that route's own composition and tric
 - **Decided:** components in posts are directives (`:name[…]`, `::name`, `:::name`); braces in posts fail the build for now (review later: the CMS preview runs what it compiles).
 - **Done on `feat/directives` (2026-11-27, stacked on `feat/mdsvex`):** directives (`:kbd`, `:::details`, `:::compare`, `:::demo`; mdsvex's tabs, steps, toc), `::video`/`::yt` replacing the fences, live demos with a sandboxed CMS preview, plain `{expressions}` (shown as code in the preview), updated dates from git (page-data explored and dropped). Upstream reports filed by Alfonso. **No RSS feed** (Alfonso, 2026-11-27: nobody uses it).
 
-## Phase 13 — Covers from our own GPU (planned 2026-11-26)
+## Phase 13 — Covers from our own GPU (started 2026-11-29)
 
-- **Goal:** covers for posts in the site's AI style without an image API: ComfyUI inside WSL on the RTX 3080 Ti, Apache 2.0 models (Z-Image-Turbo, Qwen-Image-2512 for drawn titles), `pnpm cover <slug>` and `pnpm cover:pick`. Safety: only safetensors/GGUF weights, no custom nodes beyond ComfyUI-GGUF, listening on 127.0.0.1. Plan: [design/cover-generation.md](../design/cover-generation.md). First job: the 15 posts published without covers on 2026-11-26.
+- **Goal:** covers in the house style without an image API, made with **SwarmUI on Windows** (Alfonso's call; it replaces the plan for ComfyUI in WSL). Branch `feat/cover-generation`. Plan: [design/cover-generation.md](../design/cover-generation.md).
+- **Steps (Alfonso):** 1. choose models and LoRAs (now); 2. a preset we can use from a script; 3. a skill that writes the prompts from each post; 4. make the missing covers through the API; 5. plan (don't build) using it from other machines.
+- **Step 1 (2026-11-30):** Krea 2 Turbo with Typnosis 0.8 + Detail Slider +0.5, 2048 × 1152, 8 steps, English 3D titles (Alfonso chose titles and Typnosis). There's one candidate cover for each of the 24 published posts without one. Still to fix: tilted titles, and titles cut off by the square crop. Then step 2.
+- **Comparison components (2026-11-30):** `:::image-slider` and `:::image-picker` (Devlog `2026-11-30-comparing-images-and-cover-tests`, draft `2026-11-30-blog-covers-from-my-own-gpu`).
+- **Qwen-Image 2.1 is for private comparison only:** its licence is for research and evaluation. Krea 2 is the first choice.
 
 ## Ongoing habits
 

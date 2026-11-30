@@ -24,6 +24,8 @@ vite.config.ts.timestamp-*
 
 # Claude Code (personal, not shared)
 .claude/settings.local.json
+# Someone else's skill, with no licence: local only (github.com/AI-KSK/krea2-prompt-suite)
+.claude/skills/krea2-prompt-suite/
 
 # Playwright MCP screenshots and snapshots
 .playwright-mcp/
