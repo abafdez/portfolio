@@ -6,6 +6,7 @@
 //   :::demo[Title]                  a window around a live demo
 //   :::image-slider[Caption]        two images under one slider
 //   :::image-picker[Caption](a=1, b=2)  choose A and B from several images, same slider
+//   :::theme-demo[Caption]          a cover in every theme: cover, neon mask, detail mask
 // Mistakes fail the build, naming the file and line, like the parse plugins (plugins.ts).
 import type { Bundle, DirectiveContext, NodeView } from 'mdsvex/compile';
 import type { BlockImage } from './directives/images.ts';
@@ -101,6 +102,16 @@ export const directivesPlugin: Bundle = {
 				if (images.length !== 2)
 					throw new Error(
 						`${where(node, ctx)}: :::image-slider needs exactly two images, A then B (it has ${images.length})`
+					);
+				node.attrs.args = { images: JSON.stringify(images) };
+			}
+		},
+		'theme-demo': {
+			parse: (node, ctx) => () => {
+				const images = takeImages(node, ctx, 'theme-demo');
+				if (images.length !== 3)
+					throw new Error(
+						`${where(node, ctx)}: :::theme-demo needs three images: the cover, the neon mask and the detail mask (it has ${images.length})`
 					);
 				node.attrs.args = { images: JSON.stringify(images) };
 			}

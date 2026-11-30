@@ -322,6 +322,101 @@
 @layer components {
 	/* Read by screen readers, not shown: a heading or a hint that the layout already
 	   says to the eye. Not display: none, which hides it from screen readers too. */
+	/* A cover that follows the colour theme (ThemedCover.svelte, :::theme-demo). Its image
+	   is painted in the default theme's colours, so on its own it's a finished cover. Each
+	   layer is one colour, cut out by a mask. color: the layer's hue and saturation with
+	   the image's lightness, so a lit tube still looks lit. isolation: it only blends with
+	   this image, not with the page. */
+	.themed-cover {
+		--cover-neon: var(--brand);
+		--cover-detail: var(--code-type);
+
+		position: relative;
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		isolation: isolate;
+
+		& img {
+			display: block;
+		}
+
+		& > span {
+			position: absolute;
+			inset: 0;
+			display: none;
+			border-radius: inherit;
+			/* Like the image's object-fit: the square card is the middle of the mask too. */
+			mask-position: center;
+			mask-repeat: no-repeat;
+			mask-size: cover;
+			pointer-events: none;
+		}
+
+		& > .cover-neon {
+			background-color: var(--cover-neon);
+			mask-image: var(--neon-mask);
+			mix-blend-mode: color;
+		}
+
+		& > .cover-detail {
+			background-color: var(--cover-detail);
+			mask-image: var(--detail-mask);
+			mix-blend-mode: color;
+		}
+
+		/* More light, where there's neon. Fading a colour layer instead would show the
+		   default theme's colour under it. */
+		& > .cover-glow {
+			background-color: var(--cover-neon);
+			mask-image: var(--neon-mask);
+			mix-blend-mode: screen;
+			opacity: 0;
+		}
+
+		&[data-demo='neon'] > .cover-neon,
+		&[data-demo='detail'] > .cover-detail {
+			background-color: white;
+			mix-blend-mode: normal;
+		}
+
+		&:is([data-demo='neon'], [data-demo='detail']) {
+			background-color: black;
+
+			& img {
+				opacity: 0;
+			}
+		}
+	}
+
+	/* Only another theme needs the layers: a hidden one never downloads its mask. On
+	   paper and in forced colours, the image is enough. */
+	@media screen and (forced-colors: none) {
+		:root[data-palette] .themed-cover:not([data-demo]) > :is(.cover-neon, .cover-detail),
+		.themed-cover[data-demo='result'] > :is(.cover-neon, .cover-detail),
+		.themed-cover[data-demo='neon'] > .cover-neon,
+		.themed-cover[data-demo='detail'] > .cover-detail {
+			display: block;
+		}
+	}
+
+	/* Two slow pulses, 4.8 s in all: something that moves on its own for more than 5 s
+	   needs a way to pause it (WCAG 2.2.2). A card's only plays when it's pointed at. */
+	@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+		.themed-cover[data-glow='load'] > .cover-glow,
+		.themed-cover[data-demo] > .cover-glow,
+		[data-morph-card]:is(:hover, :has(a:focus-visible)) .cover-glow {
+			display: block;
+			animation: cover-glow 2.4s ease-in-out 2;
+		}
+	}
+
+	@keyframes cover-glow {
+		50% {
+			opacity: 0.45;
+		}
+	}
+
 	.visually-hidden {
 		position: absolute;
 		inline-size: 1px;
@@ -926,6 +1021,53 @@
 			}
 
 			& :is(.image-picker-slots, .image-picker-pool legend, .image-picker-pool input) {
+				display: none;
+			}
+		}
+
+		/* :::theme-demo: the cover (.themed-cover, below) and its controls. */
+		/* Without JavaScript the masks show as images: black on nothing, so they need white. */
+		& .theme-demo noscript img {
+			background-color: white;
+		}
+
+		& .theme-demo-controls {
+			display: grid;
+			gap: var(--size-3);
+			justify-items: start;
+			margin-block-start: var(--size-3);
+			font-size: var(--font-size-0);
+
+			& fieldset {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--size-1) var(--size-3);
+				min-inline-size: 0;
+				margin: 0;
+				padding: 0;
+				border: 0;
+			}
+
+			& legend {
+				padding: 0;
+				font-family: var(--font-label);
+			}
+
+			& input {
+				accent-color: var(--brand);
+			}
+
+			& button {
+				padding: var(--size-1) var(--size-3);
+				border: var(--border-size-1) solid var(--text-2);
+				border-radius: var(--radius-2);
+				background-color: var(--surface-2);
+				color: var(--text-1);
+				font: inherit;
+				cursor: pointer;
+			}
+
+			@media (scripting: none) {
 				display: none;
 			}
 		}

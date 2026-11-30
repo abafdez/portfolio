@@ -69,6 +69,7 @@ Put them in the post's folder. The build turns each one into AVIF and WebP copie
 - **Little or no small text.** On a card it's shown at 192 px: small text becomes noise.
 - **Both themes.** The same image shows on the dark and the light theme; a mid or dark background sits well on both, a pure white one glares on dark.
 - **Alt text** goes in the frontmatter as `cover:`. Say what it shows ("The Actions run page with the build job green and deploy skipped"), not "Cover image of…".
+- **Make one with `pnpm covers`** (the guide is [scripts/covers/README.md](../../../scripts/covers/README.md)). Its covers come with two masks, `cover-neon.webp` and `cover-detail.webp`, so their light follows the reader's colour theme. Commit all three files together. A cover without masks works as before.
 - Without a cover, the card shows a tile with the post's first tag. That's fine for a start.
 
 The cover is used four times: the card's thumbnail (square), the top of the post (16:9), and the link preview on LinkedIn, Slack and the like (a 1200 px JPEG, made by the build).
@@ -174,16 +175,17 @@ A box for a note, a tip or a warning. It's a blockquote whose first line is `[!t
 
 A colon, a name and brackets draw a component, with no HTML. `:name[…]` sits in a sentence, `::name[…]` takes a line of its own, and `:::name[…]` opens a block that ends at a line of `:::`. Arguments go in parentheses after the brackets: `(open=true)`.
 
-| Write                                        | You get                                                                                                                              |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `:kbd[Ctrl+Shift+P]`                         | Keycaps, one per key. A `+` at the end is a key: `:kbd[Ctrl++]`.                                                                     |
-| `:::details[The summary]` … `:::`            | A section the reader opens. The summary is required; `(open=true)` starts it open.                                                   |
-| `:::compare` with a heading per side … `:::` | Sides next to each other, stacked on a phone. Start with a heading (`### Before`); headings of that depth start a side. Two or more. |
-| `:::image-slider[Caption]` … `:::`           | Two images under one slider, A then B (see [Comparing images](#comparing-images)).                                                   |
-| `:::image-picker[Caption]` … `:::`           | Three images or more: the reader picks A and B, and compares them with the same slider.                                              |
-| `:::steps` with a heading per step … `:::`   | Numbered steps (mdsvex's plugin).                                                                                                    |
-| `:::tabs` … `:::`                            | Tabs: a heading per tab, or code blocks named after their language (` ```sh [pnpm] `), one tab each (mdsvex's plugin).               |
-| `::toc[On this page]`                        | The post's headings, nested (mdsvex's plugin). `<!-- no-toc -->` in a heading leaves it out.                                         |
+| Write                                        | You get                                                                                                                               |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `:kbd[Ctrl+Shift+P]`                         | Keycaps, one per key. A `+` at the end is a key: `:kbd[Ctrl++]`.                                                                      |
+| `:::details[The summary]` … `:::`            | A section the reader opens. The summary is required; `(open=true)` starts it open.                                                    |
+| `:::compare` with a heading per side … `:::` | Sides next to each other, stacked on a phone. Start with a heading (`### Before`); headings of that depth start a side. Two or more.  |
+| `:::image-slider[Caption]` … `:::`           | Two images under one slider, A then B (see [Comparing images](#comparing-images)).                                                    |
+| `:::image-picker[Caption]` … `:::`           | Three images or more: the reader picks A and B, and compares them with the same slider.                                               |
+| `:::theme-demo[Caption]` … `:::`             | A themed cover in every theme, and the files it's made of. Three images, in this order: the cover, its neon mask and its detail mask. |
+| `:::steps` with a heading per step … `:::`   | Numbered steps (mdsvex's plugin).                                                                                                     |
+| `:::tabs` … `:::`                            | Tabs: a heading per tab, or code blocks named after their language (` ```sh [pnpm] `), one tab each (mdsvex's plugin).                |
+| `::toc[On this page]`                        | The post's headings, nested (mdsvex's plugin). `<!-- no-toc -->` in a heading leaves it out.                                          |
 
 - **Mistakes fail the build**, naming the file and line: an unknown name (`:::kdb`), a `:::details` without a summary, a `:::compare` that doesn't start with a heading or has one side.
 - **A block inside a block** needs more colons on the outer one: `::::tabs` around a `:::details`.

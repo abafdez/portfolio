@@ -75,6 +75,10 @@ Like `::video` and `::yt`, a leaf directive with fixed, checked arguments (for a
 4. The CMS gets an editor component for it automatically (`src/lib/cms/components.ts` reads the same fields).
 5. Document it in `content/blog/posts/README.md`.
 
+## A cover
+
+`pnpm covers` makes one with Krea in SwarmUI. The whole process is in [scripts/covers/README.md](../../scripts/covers/README.md). Its two masks (`cover-neon.webp`, `cover-detail.webp`) let its light follow the colour theme: `ThemedCover.svelte` fills them with the theme's dark `--brand` and `--code-type` (`.themed-cover` in `global.css`). Any other 16:9 image still works as a cover, but its colours won't change. A new colour theme also needs its dark `--brand` and `--code-type` as `cover` in `palettes.ts` (a test checks that they match).
+
 ## A directive that takes images
 
 `:::image-slider` and `:::image-picker` (`src/lib/markdown/directives/`) show how a block can draw its images itself:

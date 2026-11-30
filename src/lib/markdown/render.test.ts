@@ -254,6 +254,27 @@ describe('image comparisons', () => {
 	});
 });
 
+describe('a theme demo', () => {
+	const image = (name: string) => `![The ${name}](./${name}.webp "${name}")`;
+
+	test(':::theme-demo: the cover, its masks as CSS, and a radio per theme and view', async () => {
+		const out = await html(
+			[':::theme-demo[Pick one]', image('cover'), image('neon'), image('detail'), ':::'].join('\n')
+		);
+		expect(out).toContain('<img src="/files/cover.webp" alt="The cover"');
+		expect(out).toContain('--neon-mask: url(/files/neon.webp)');
+		expect(out).toContain('--detail-mask: url(/files/detail.webp)');
+		expect(out.match(/type="radio"/g)).toHaveLength(7 + 4);
+		expect(out).toContain('<figcaption>Pick one</figcaption>');
+	});
+
+	test('it needs its three images', async () => {
+		await expect(html(`:::theme-demo\n${image('cover')}\n:::`)).rejects.toThrow(
+			'needs three images'
+		);
+	});
+});
+
 describe('live demos', () => {
 	test('a ```svelte run block draws its component above its code, named as a demo', async () => {
 		const out = await html(

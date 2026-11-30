@@ -6,6 +6,7 @@
 	import TranslationStatus from './TranslationStatus.svelte';
 	import type { Locale } from '#lib/i18n/locales.ts';
 	import type { Glyph as GlyphData } from '#lib/glyph.ts';
+	import ThemedCover from './ThemedCover.svelte';
 	import Glyph from './Glyph.svelte';
 
 	// Exported so pages can type their lists: const posts: Teaser[] = [...]
@@ -79,22 +80,26 @@
 					     sizes: the card's width (at most 34rem) on top,
 					     12rem beside; the browser picks the smallest copy that's sharp. -->
 					<div class="wide">
-						<enhanced:img
-							src={thumbnail.cover.picture}
-							alt=""
-							sizes="(min-width: 600px) 544px, 100vw"
-							{loading}
-							{fetchpriority}
-						/>
+						<ThemedCover light={thumbnail.cover.light} glow="hover">
+							<enhanced:img
+								src={thumbnail.cover.picture}
+								alt=""
+								sizes="(min-width: 600px) 544px, 100vw"
+								{loading}
+								{fetchpriority}
+							/>
+						</ThemedCover>
 					</div>
 					<div class="square">
-						<enhanced:img
-							src={thumbnail.cover.square}
-							alt=""
-							sizes="192px"
-							{loading}
-							{fetchpriority}
-						/>
+						<ThemedCover light={thumbnail.cover.light} glow="hover">
+							<enhanced:img
+								src={thumbnail.cover.square}
+								alt=""
+								sizes="192px"
+								{loading}
+								{fetchpriority}
+							/>
+						</ThemedCover>
 					</div>
 				{:else if thumbnail.glyph}
 					<div class="tile glyph" aria-hidden="true">

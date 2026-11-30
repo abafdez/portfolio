@@ -2,6 +2,8 @@
 	import { getLocale, languageTags, m } from '#lib/i18n/index.ts';
 	import type { ResolvedPathname } from '$app/types';
 	import type { Picture } from '@sveltejs/enhanced-img';
+	import type { Light } from '#lib/covers.ts';
+	import ThemedCover from './ThemedCover.svelte';
 	import TagList from './TagList.svelte';
 	import PostStatus from './PostStatus.svelte';
 	import TranslationStatus from './TranslationStatus.svelte';
@@ -24,6 +26,7 @@
 		tagHref?: (tag: string) => ResolvedPathname;
 		// A post's cover image (covers.ts) and its alt text, the frontmatter's cover:.
 		coverImage?: Picture;
+		light?: Light;
 		cover?: string;
 		// The text's language and whether a translation has been read (see TeaserCard).
 		locale?: Locale;
@@ -40,6 +43,7 @@
 		status,
 		tagHref,
 		coverImage,
+		light,
 		cover,
 		locale,
 		reviewed
@@ -77,15 +81,18 @@
 	{#if coverImage}
 		<!-- Usually the biggest thing on the page (its LCP): fetchpriority high, never
 		     lazy. sizes: the reading column (80ch, about 740px) or the screen's width. -->
-		<enhanced:img
-			class="cover"
-			data-morph="picture"
-			src={coverImage}
-			alt={cover}
-			{lang}
-			sizes="(min-width: 800px) 740px, 100vw"
-			fetchpriority="high"
-		/>
+		<div class="picture" data-morph="picture">
+			<ThemedCover {light} glow="load">
+				<enhanced:img
+					class="cover"
+					src={coverImage}
+					alt={cover}
+					{lang}
+					sizes="(min-width: 800px) 740px, 100vw"
+					fetchpriority="high"
+				/>
+			</ThemedCover>
+		</div>
 	{/if}
 </header>
 
@@ -101,12 +108,18 @@
 		color: var(--text-2);
 	}
 
-	.cover {
-		inline-size: 100%;
-		block-size: auto;
+	/* The frame is on the wrapper, so the theme's layers match the image exactly. */
+	.picture {
 		margin-block-start: var(--size-5);
 		border: var(--border-size-1) solid var(--surface-3);
 		border-radius: var(--radius-3);
+		overflow: clip;
+	}
+
+	.cover {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
 	}
 
 	.description {

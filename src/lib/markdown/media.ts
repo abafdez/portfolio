@@ -6,7 +6,7 @@
 // Lazy globs: each file is its own chunk, fetched only by a post that uses it, before
 // rendering (a component can't wait). Every file a glob matches still goes into
 // the build, used or not, so drafts' files are left out with '!/:drafts:' (drafts.ts).
-// Covers are left out (covers.server.ts has them, at the sizes cards need). '!**/cover.*',
+// Covers and their masks are left out (covers.server.ts has them, at the sizes cards need). '!**/cover.*',
 // not '!/content/**/cover.*': a negative pattern that starts with / and has ** in the
 // middle excludes nothing.
 import type { Picture } from '@sveltejs/enhanced-img';
@@ -30,6 +30,7 @@ const pictures: Record<string, Load<Picture>> = import.meta.glob<Picture>(
 		'/content/blog/posts/*/*.{avif,png,jpg,jpeg,webp}',
 		'/content/bitacora/*/*.{avif,png,jpg,jpeg,webp}',
 		'!**/cover.*',
+		'!**/cover-{neon,detail}.webp',
 		'!/:drafts:'
 	],
 	// ?enhanced, as mdsvex writes it: an image a post also shows is the same module.

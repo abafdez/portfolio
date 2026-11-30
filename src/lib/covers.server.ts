@@ -44,6 +44,13 @@ const previews: Record<string, Load<string>> = import.meta.glob<string>(
 	{ import: 'default', query: { w: '1200', format: 'jpg' } }
 );
 
+// The masks next to a cover (cover-neon.webp, cover-detail.webp), as they are: no query,
+// so imagetools leaves them alone.
+const lights: Record<string, Load<string>> = import.meta.glob<string>(
+	['/content/**/cover-{neon,detail}.webp', '!/:drafts:'],
+	{ import: 'default' }
+);
+
 // Every cover file, for content.ts to check each has its alt text.
 export const coverFiles = Object.keys(pictures);
 
@@ -54,12 +61,15 @@ const folderOf = (path: string) => path.slice(0, path.lastIndexOf('/'));
 export async function coverOf(folder: string): Promise<Cover | undefined> {
 	const path = coverFiles.find((file) => folderOf(file) === folder);
 	if (!path) return undefined;
-	const [picture, square, preview] = await Promise.all([
+	const masks = [lights[`${folder}/cover-neon.webp`], lights[`${folder}/cover-detail.webp`]];
+	const [picture, square, preview, neon, detail] = await Promise.all([
 		pictures[path](),
 		squares[path](),
-		previews[path]()
+		previews[path](),
+		...masks.map((load) => load?.())
 	]);
-	return { picture, square, preview };
+	const light = neon && detail ? { neon, detail } : undefined;
+	return { picture, square, preview, light };
 }
 
 // An entry with its cover as coverImage (cover is the alt text), for a load function.
