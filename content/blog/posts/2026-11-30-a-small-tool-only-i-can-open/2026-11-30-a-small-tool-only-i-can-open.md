@@ -53,7 +53,7 @@ My site won't load if a post has a cover but no alt text. That's a good rule, bu
 
 So **Use this cover** asks for the alt text first, in every language the post has. The server makes and checks everything, and only then writes any files. If something's wrong with the text, nothing changes. It can't rule out a disk error halfway through, but mistakes are caught before anything is written.
 
-Saving a scene needed care too. I first let a YAML library write the whole file, and it changed the line breaks in almost every scene. One new title would have filled the Git diff. Now it replaces only that scene's lines, then reads the file again to check that nothing else changed.
+Saving a scene needed care too. At first, every scene was in one big settings file. A YAML library wrote the whole file back and changed the line breaks in almost every scene, so one new title would have filled the Git diff. I got around it by replacing only that scene's lines, but the real fix was [keeping each cover's details next to its post](./2026-11-30-keep-the-recipe-with-the-picture). Each file now has only one job, so it's safe to write back.
 
 ## Testing Stop without a GPU
 

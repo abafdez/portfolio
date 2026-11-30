@@ -259,6 +259,8 @@ Covers in use: theme article 5002, Clearer Titles 5001. Memory peaked at 50 GB.
 
 All 84 posts now have a scene in `covers.yaml`. A background run made 174 drafts in 58 minutes: seeds 5002 and 5001 for every post, and 5005 for six. Nothing failed, and memory peaked at 49.9 GB. **No current cover was replaced.** Claude looked at seeds 5002 and 5001 on small sheets, not at full size: 60 posts have a suggested draft (`.covers/picks.txt`) and 24 need another try (`.covers/retry.txt`). 5001 was straight more often than 5002. The usual problems were tilted titles and long lines cut off on the card. Four drafts have spelling mistakes: "SYTNAX" (both Shiki drafts), "YAMAL" (site settings, 5002) and "ACCORDIION" (accordion, 5001).
 
+**These notes mention `.covers/`, where the drafts, `state.json` and `retry.txt` used to be.** On 2026-11-30, everything worth keeping moved to `content/` (see `scripts/covers/README.md`), and drafts became temporary.
+
 ### Round 12, base machines and alt text (2026-11-30)
 
 **Base machines (Alfonso: more generic prompts, to add a title and some changes).** Seed 7001, one image of each of the five bases. Two had an object and a change: a padlock with a key on the display, and a folder with a magnifying glass. Both came out right. Four bases worked. Two of the five images had a title that was tilted or too wide. The first `hub` had its stations **around** a tower, and lost its neon and cables. With its five stations in a row, both new images had them, and the chain link and the squares on its displays were right. The plain one's rack covered part of the top title. Memory peaked at 51.0 GB.

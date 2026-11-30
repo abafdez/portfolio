@@ -51,7 +51,7 @@ Mi web no carga si un artículo tiene portada pero no texto alternativo. Es una 
 
 Por eso, **Use this cover** pide antes el texto alternativo en todos los idiomas del artículo. El servidor lo prepara y lo comprueba todo, y solo entonces escribe los archivos. Si el texto tiene algún problema, no cambia nada. No puede evitar un fallo del disco a mitad de camino, pero los errores se detectan antes de escribir nada.
 
-Guardar una escena también tenía su truco. Primero dejé que una librería de YAML escribiera el archivo entero, y cambió los saltos de línea de casi todas las escenas. Un título nuevo habría llenado el diff de Git. Ahora solo sustituye las líneas de esa escena, y después vuelve a leer el archivo para comprobar que no ha cambiado nada más.
+Guardar una escena también tenía su truco. Al principio, todas las escenas estaban en un único archivo de ajustes. Una librería de YAML reescribía el archivo entero y cambiaba los saltos de línea de casi todas, así que un solo título nuevo habría llenado el diff de Git. Lo evité sustituyendo solo las líneas de esa escena, pero la verdadera solución fue [guardar los datos de cada portada junto a su artículo](./2026-11-30-keep-the-recipe-with-the-picture). Ahora cada archivo tiene una sola función, así que se puede reescribir sin problemas.
 
 ## Probar el botón sin una GPU
 
