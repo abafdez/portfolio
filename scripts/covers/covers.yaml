@@ -1,0 +1,128 @@
+# Everything the covers share. README.md, next to this file, explains it. Each post's own
+# scene is in content/covers.yaml while it waits for a cover, then in its cover.yaml.
+# {neon} and {detail} become the chosen colour pair's words, {top} and {bottom} the titles.
+
+settings:
+  model: krea/Krea_2_Turbo_-_v1-0.safetensors
+  steps: 8
+  cfg: 1 # 1 is "no extra guidance" in SwarmUI; never 0 (Krea's own number for it)
+  # Sizes are multiples of 16. The 12 extra rows are trimmed to make exactly 1600 x 900,
+  # the biggest size the site shows, so a cover is never upscaled.
+  width: 1600
+  height: 912
+  colours: magenta-lime
+  # The rough picture each draft starts from, so it fits the card, which shows the middle
+  # 900 px (layout.ts). Sizes are in px.
+  layout:
+    creativity: 0.875 # Krea skips 1 step of 8. Lower (2 or 3 steps) gives simpler machines
+    title: 740 # the widest a title can be
+    letter: 78 # its width for each letter, up to that
+    block: 660 # the machine
+  # cover.avif is painted with the default theme's dark --brand and --code-type (tokens.css),
+  # as sRGB. Change them here too if they change there, and run "use" again.
+  theme:
+    neon: [89, 237, 123]
+    detail: [96, 219, 212]
+  memory:
+    # GB to leave free below what Windows can promise (its RAM plus its pagefile). Above
+    # that, the image is cancelled. For more room, make the pagefile bigger: a smaller
+    # margin could make other apps fail.
+    margin: 4
+    model: 25 # GB that Krea adds; the second image needs about 1 GB more than the first
+    encoder: 11 # GB that loading only the text encoder adds
+  # Krea's text encoder. It's also a language model that can see, so it writes the alt text.
+  encoder: qwen3vl_4b.safetensors
+  # Saved in each cover.yaml, with the file and its hash. A draft made with another model
+  # or with a LoRA can't be used until its credits have a place here.
+  credits:
+    name: Krea 2 Turbo
+    by: Krea
+    url: https://huggingface.co/krea/Krea-2-Turbo
+    licence: Krea 2 Community
+
+# The colours Krea paints with. They mark where the light is: the site sets the final
+# colours with the masks, so they only need to be easy to tell apart. Magenta and lime
+# were the cleanest of the four pairs tested (design/cover-generation.md, round 9).
+# masks: where each colour is, in OKLCH. hue: from and to, in degrees; soft: how many
+# degrees its edges fade over; chroma: where the mask starts, and where it's solid.
+colours:
+  magenta-lime:
+    neon: pure magenta
+    detail: bright yellowish lime green
+    masks:
+      neon: { hue: [300, 350], soft: 15, chroma: [0.02, 0.08] }
+      detail: { hue: [102, 128], soft: 6, chroma: [0.06, 0.12] }
+
+# The same in every cover, in this order: before, the scene, machine, titles, background.
+style:
+  before: >-
+    A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a
+    high three-quarter angle, like a premium product photograph.
+  machine: >-
+    The machine is made of thin layers of neutral graphite grey brushed metal and perfectly
+    colourless glass, with exposed black circuit boards, grey microchips, fine silver traces,
+    small screws, connectors and neat black cables. It is dense with small working parts, and each
+    station has its own clear shape. All its parts are packed close together in two staggered
+    rows. It has thin sharp edges, realistic materials and crisp reflections. It stands alone in
+    the middle of the image and fills a little less than half of the image height, with empty
+    dark space above and below it. Strong, bright {neon} neon
+    light runs through the whole machine and is easy to see at a small size: thick glowing light
+    tubes along all the main horizontal and vertical edges of every station, thick glowing cables
+    that join each station to the next, and clear reflections of that light on the metal and the
+    floor. Apart from the {neon} light and the one {detail} object, the machine is only grey,
+    black and white.
+  titles: >-
+    At the top, one straight horizontal title line reads "{top}". At the bottom, one straight
+    horizontal title line reads "{bottom}". The titles are not part of the isometric perspective:
+    they face the viewer exactly front-on, like the title on a film poster, perfectly level, with
+    every letter upright and the same height, and their bottom edges form one straight horizontal
+    line. They are solid 3D letters: tall, narrow, bold condensed sans-serif capitals with normal,
+    even spacing, softly rounded edges and a shallow, even depth that goes straight back, away
+    from the viewer. The letters are solid matte ceramic in a warm ivory white, like piano keys. A
+    neutral white studio light from the front makes their flat front faces bright and even, and
+    only their rounded edges are gently shaded. They do not glow. The bottom line casts a soft
+    shadow and a faint reflection on the floor. Both lines are centred, slightly
+    narrower than the machine, complete and easy to read. The first line is high up, close to the
+    top edge of the image, and the whole machine is below it, with a clear gap of empty dark space
+    between them; only something as thin as a lamp arm may cross the edge of a letter. The second
+    line is close to the bottom edge, in front of the machine. The machine and both titles stay together in the
+    centre of the image. The whole left quarter and the whole right quarter of the image are
+    empty dark background.
+  background: >-
+    The floor is smooth, near-black and empty, with only a very faint, fine grey drafting grid that
+    fades into darkness. The background is calm, dark, neutral empty space, continuous from edge
+    to edge of the whole wide image. The only words are the two title lines and the short labels
+    named above, each spelled exactly as written. All other surfaces and displays use only simple
+    shapes.
+
+# Machines that work for any post, so a cover can be just two titles. {object} is the bright
+# object: a cube, unless the post says something else. Each part is easy to name, so a
+# post's changes can say more about one ("The wide display shows a padlock.").
+bases:
+  production line: >-
+    The machine is a production line with five connected stations, read from left to right. First,
+    a tray holds a neat stack of blank cards. Second, a tall checking gate has a large round lens.
+    Third, a press has two thick metal rollers. Fourth, one single large glowing {detail} {object}
+    stands on a round metal platform. Fifth, there is a wide display.
+  workbench: >-
+    The machine is an engineer's workbench with five connected instruments. In the centre, one
+    single large glowing {detail} {object} is held by a precise metal clamp. On the left, a jointed
+    robot arm reaches towards it, next to a small rack of thin tools. On the right, a large round
+    magnifying lens stands on a jointed stand, next to a wide display. In front, a control panel
+    has a row of round knobs.
+  control desk: >-
+    The machine is a control desk with five connected sections, read from left to right. First, a
+    large lever. Second, a panel has two rows of round knobs. Third, one single large glowing
+    {detail} {object} stands in a square metal frame. Fourth, there is a wide display. Fifth, a
+    panel has a column of sliders and a round dial.
+  archive: >-
+    The machine is an automatic archive with five connected parts, read from left to right. First,
+    a tall cabinet has many small drawers, and one of them is open. Second, a robot arm on a
+    vertical rail reaches into the open drawer. Third, a flat tray holds one single large glowing
+    {detail} {object}. Fourth, a scanner has a large round lens. Fifth, there is a wide display.
+  hub: >-
+    The machine is a connection hub with five connected stations, read from left to right. First, a
+    small server rack has rows of drives. Second, a switchboard has many thick cables plugged into
+    it. Third, one single large glowing {detail} {object} stands on a low round metal platform.
+    Fourth, a panel has a keyboard and a round dial. Fifth, there are three small displays on
+    separate stands.

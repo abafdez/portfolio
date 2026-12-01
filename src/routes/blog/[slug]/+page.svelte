@@ -34,6 +34,7 @@
 	<ArticleHeader
 		{...post}
 		coverImage={cover?.picture}
+		light={cover?.light}
 		status={post.draft ? 'draft' : 'published'}
 		tagHref={blogTag}
 	/>

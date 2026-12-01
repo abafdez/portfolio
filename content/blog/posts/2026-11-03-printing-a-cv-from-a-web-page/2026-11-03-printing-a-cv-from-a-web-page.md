@@ -3,7 +3,7 @@ title: Printing a CV from a web page
 date: 2026-11-03
 tags: [css, print]
 description: My CV builder makes its PDF with the browser's own print dialog. A print stylesheet, the light theme on paper, and a page title that becomes the file name.
-cover: A CV on a web page coming out of a printer as paper.
+cover: Printing machine
 ---
 
 My CV builder doesn't generate PDFs. The browser already does: "Save as PDF" in the print dialog gives a PDF with real, selectable text, which is what applicant tracking systems need. My job is a print stylesheet that leaves only the CV on the page.

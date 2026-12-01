@@ -3,6 +3,7 @@ title: A light theme that looks like paper
 date: 2026-11-18
 tags: [css, design-tokens, color, accessibility]
 description: My light theme was the dark one with the lights on. The first fix was too loud; comparing three directions with screenshots found the right one, ink green on warm white, and a test makes sure the grid never takes text below 4.5:1.
+cover: Desk top with multiple themes on paper
 ---
 
 I designed this site dark first, and the light theme was an afterthought: the same cold blue-grey neutrals, lightened. It worked and it was dull. This is how it got fixed, in two rounds, because the first one didn't work either.

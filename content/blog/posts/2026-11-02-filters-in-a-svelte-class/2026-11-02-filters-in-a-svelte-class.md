@@ -3,7 +3,7 @@ title: Search and tag filters in a Svelte class, saved in the URL
 date: 2026-11-02
 tags: [svelte, sveltekit, accessibility]
 description: A $state class for an Awesome list's filters, $derived results, and a URL you can share, on a page that's prerendered.
-cover: A Svelte component sending a stream of items through a filter class.
+cover: Filtering machine
 ---
 
 My site has Awesome lists: curated links in categories, each with a description and tags. Twenty-five links is already too many to scan, so I wanted a search box and tag filters. And if I filter the list down to something useful, I want to send that view as a link.

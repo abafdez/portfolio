@@ -3,7 +3,7 @@ title: Breadcrumbs in SvelteKit, and why I compare route ids
 date: 2026-11-04
 tags: [sveltekit, accessibility, navigation]
 description: A breadcrumb trail from data the routes already have, and the bug I found on the way. My nav's current-page marker was never in the prerendered HTML, because resolve() writes relative links while prerendering.
-cover: A map of routes linking Home, Blog and a post, with breadcrumb labels.
+cover: Icons on a line
 ---
 
 Inside a project or a post it was easy to lose track of where I was on my site. The nav highlighted the current page, but only on the section pages themselves: on `/projects/cv`, nothing was highlighted at all.

@@ -42,8 +42,14 @@ describe('palettes', () => {
 		expect(Object.keys(files).sort()).toEqual(themed.map((palette) => palette.id).sort());
 	});
 
-	describe.each(themed)('$name', ({ id }) => {
+	describe.each(themed)('$name', ({ id, cover }) => {
 		const css = files[id];
+
+		test("its cover colours are the dark ones in its file, for a post's :::theme-demo", () => {
+			const dark = (token: string) =>
+				new RegExp(`--${token}:\\s*light-dark\\([^,]+,\\s*([^)]+)\\)`).exec(css)?.[1];
+			expect(cover).toEqual({ neon: dark('brand'), detail: dark('code-type') });
+		});
 
 		test('applies on <html> and on [data-theme] elements, like tokens.css', () => {
 			expect(css).toContain(`:root[data-palette='${id}']`);

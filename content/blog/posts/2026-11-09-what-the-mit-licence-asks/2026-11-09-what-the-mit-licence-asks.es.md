@@ -1,6 +1,7 @@
 ---
 title: 'Tomar prestado de herramientas de código abierto: lo que pide la licencia, y lo que no'
 description: Mi sitio tiene una caja de herramientas nueva, con ideas escogidas de varias colecciones de código abierto. Antes de tomar nada leí sus licencias, y acabé quitando una línea de crédito que acababa de poner.
+cover: Banco de trabajo con un contrato
 reviewed: false
 ---
 

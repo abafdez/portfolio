@@ -1,6 +1,7 @@
 ---
 title: Un glob es una lista que envías
 description: 'Después de pasar mis artículos a mdsvex, Lighthouse dijo que todos pesaban más: de 13 a 26 kB comprimidos en una primera visita. La culpa era de dos líneas mías: un glob de todos los artículos, enviado a cada artículo, y un import pequeño que se traía un analizador de YAML.'
+cover: Maquina que empaqueta globs
 reviewed: false
 ---
 

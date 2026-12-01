@@ -3,7 +3,7 @@ title: htop bars that fill when you see them, and a border that follows the poin
 date: 2026-11-03
 tags: [css, animation, svelte, svg]
 description: The effects on my about page, and the bugs behind each one. An animation that never animated, an observer that never saw, and 168 KB of duplicate SVG.
-cover: A tablet showing htop-style CPU and memory bars, with UI panels around it.
+cover: Machine with a console
 ---
 
 My about page shows my skills as rows in terminal windows, and each level is an htop-style bar: `[||||||......]`. I tried three different looks on three branches before picking this one. This post is about the effects that made it in, and especially the bugs, because each one taught me something.

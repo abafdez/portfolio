@@ -3,7 +3,7 @@ title: Images next to the post, in plain markdown
 date: 2026-11-06
 tags: [images, markdown, vite, svelte]
 description: Where to keep a blog's images, why ![alt](./x.png) breaks on a prerendered site, and a small Vite plugin step that turns it into optimized, checked images.
-cover: Folders of drafts and published content with people moving files between them.
+cover: Machine doing a painting
 ---
 
 My posts were flat markdown files, and I wanted to add screenshots and diagrams. The first question was where to put them. The second was how to write them, because the obvious way didn't work.

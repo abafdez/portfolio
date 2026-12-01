@@ -322,6 +322,129 @@
 @layer components {
 	/* Read by screen readers, not shown: a heading or a hint that the layout already
 	   says to the eye. Not display: none, which hides it from screen readers too. */
+	/* A cover that follows the colour theme (ThemedCover.svelte, :::theme-demo). Its image
+	   is painted in the default theme's colours, so on its own it's a finished cover. Each
+	   layer is one colour, cut out by a mask. color: the layer's hue and saturation with
+	   the image's lightness, so a lit tube still looks lit. isolation: it only blends with
+	   this image, not with the page. */
+	.themed-cover {
+		--cover-neon: var(--brand);
+		--cover-detail: var(--code-type);
+
+		position: relative;
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		isolation: isolate;
+
+		& img {
+			display: block;
+		}
+
+		& > span {
+			position: absolute;
+			inset: 0;
+			display: none;
+			border-radius: inherit;
+			/* Like the image's object-fit: the square card is the middle of the mask too. */
+			mask-position: center;
+			mask-repeat: no-repeat;
+			mask-size: cover;
+			pointer-events: none;
+		}
+
+		& > .cover-neon {
+			background-color: var(--cover-neon);
+			mask-image: var(--neon-mask);
+			mix-blend-mode: color;
+		}
+
+		& > .cover-detail {
+			background-color: var(--cover-detail);
+			mask-image: var(--detail-mask);
+			mix-blend-mode: color;
+		}
+
+		/* More light, where there's neon. Fading a colour layer instead would show the
+		   default theme's colour under it. */
+		& > .cover-glow {
+			background-color: var(--cover-neon);
+			mask-image: var(--neon-mask);
+			mix-blend-mode: screen;
+			opacity: 0;
+		}
+
+		&[data-demo='neon'] > .cover-neon,
+		&[data-demo='detail'] > .cover-detail {
+			background-color: white;
+			mix-blend-mode: normal;
+		}
+
+		&:is([data-demo='neon'], [data-demo='detail']) {
+			background-color: black;
+
+			& img {
+				opacity: 0;
+			}
+		}
+	}
+
+	/* Only another theme needs the layers: a hidden one never downloads its mask. On
+	   paper and in forced colours, the image is enough. */
+	@media screen and (forced-colors: none) {
+		:root[data-palette] .themed-cover:not([data-demo]) > :is(.cover-neon, .cover-detail),
+		.themed-cover[data-demo='result'] > :is(.cover-neon, .cover-detail),
+		.themed-cover[data-demo='neon'] > .cover-neon,
+		.themed-cover[data-demo='detail'] > .cover-detail {
+			display: block;
+		}
+	}
+
+	/* Two lights, each with its own layer. The neon always breathes, faintly and slowly
+	   (.cover-glow). Pointing at the cover, or reaching its card with the keyboard, fades
+	   in a second light (::after) and keeps it there, below full strength: at 1 it glared. One layer for both
+	   didn't work: the loop kept changing the opacity, so how bright it got, and how
+	   suddenly, depended on where the loop was. With reduced motion there's no loop, and
+	   the second light comes on at once. */
+	@media screen and (forced-colors: none) {
+		.themed-cover:has(> .cover-glow)::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			background-color: var(--cover-neon);
+			mask: var(--neon-mask) center / cover no-repeat;
+			mix-blend-mode: screen;
+			opacity: 0;
+			/* Slower to fade out than in (below), like a tube cooling down. */
+			transition: opacity 900ms ease-out;
+			pointer-events: none;
+		}
+
+		.themed-cover:hover::after,
+		[data-morph-card]:is(:hover, :has(a:focus-visible)) .themed-cover::after {
+			opacity: 0.6;
+			transition-duration: 500ms;
+		}
+
+		.themed-cover:is([data-demo='cover'], [data-demo='neon'], [data-demo='detail'])::after {
+			display: none;
+		}
+	}
+
+	@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+		.themed-cover:not([data-demo='cover'], [data-demo='neon'], [data-demo='detail']) > .cover-glow {
+			display: block;
+			animation: cover-glow 6s ease-in-out infinite;
+		}
+	}
+
+	@keyframes cover-glow {
+		50% {
+			opacity: 0.2;
+		}
+	}
+
 	.visually-hidden {
 		position: absolute;
 		inline-size: 1px;
@@ -674,6 +797,296 @@
 
 			& :not(pre) > code {
 				background-color: var(--surface-3);
+			}
+		}
+
+		/* Two images under one slider (directives/Slider.svelte): A is on top, cut at --at.
+		   The range input covers the stage and is see-through. Its thumb is as tall as the
+		   stage and --thumb wide (a finger can drag it anywhere on the line), and the input
+		   is half a thumb wider on each side, so the thumb's middle is exactly at --at. */
+		& .image-slider {
+			--thumb: 2.75rem;
+		}
+
+		& .image-slider-stage {
+			position: relative;
+			display: grid;
+			overflow: clip;
+			border: var(--border-size-1) solid var(--surface-3);
+			border-radius: var(--radius-3);
+
+			&:has(input:focus-visible) {
+				outline: var(--border-size-2) solid var(--brand);
+				outline-offset: 2px;
+			}
+
+			& > div {
+				grid-area: 1 / 1;
+			}
+
+			& img {
+				display: block;
+				inline-size: 100%;
+				block-size: 100%;
+				border-radius: 0;
+				object-fit: cover;
+			}
+
+			& .image-slider-a {
+				z-index: 1;
+				clip-path: inset(0 calc(100% - var(--at)) 0 0);
+				/* No transition, not even reduced motion's 0.01ms one (top of this file), which
+				   left the cut and the line a step behind the pointer. */
+				transition-property: none;
+			}
+
+			& input {
+				position: absolute;
+				z-index: 3;
+				inset-block: 0;
+				inset-inline-start: calc(var(--thumb) / -2);
+				inline-size: calc(100% + var(--thumb));
+				block-size: 100%;
+				margin: 0;
+				background: none;
+				appearance: none;
+				outline: none;
+				cursor: ew-resize;
+				/* Up and down still scrolls the page. */
+				touch-action: pan-y;
+			}
+
+			/* One rule per browser: a selector list with one it doesn't know is dropped. */
+			& input::-webkit-slider-runnable-track {
+				block-size: 100%;
+			}
+
+			& input::-webkit-slider-thumb {
+				inline-size: var(--thumb);
+				block-size: 100%;
+				appearance: none;
+				opacity: 0;
+			}
+
+			& input::-moz-range-track {
+				block-size: 100%;
+				background: none;
+			}
+
+			& input::-moz-range-thumb {
+				inline-size: var(--thumb);
+				block-size: 100%;
+				border: 0;
+				opacity: 0;
+			}
+		}
+
+		& .image-slider-line {
+			position: absolute;
+			z-index: 2;
+			inset-block: 0;
+			inset-inline-start: var(--at);
+			inline-size: var(--border-size-2);
+			translate: -50%;
+			transition-property: none;
+			background-color: var(--brand);
+
+			&::after {
+				content: '↔';
+				position: absolute;
+				inset-block-start: 50%;
+				inset-inline-start: 50%;
+				display: grid;
+				place-items: center;
+				inline-size: var(--thumb);
+				aspect-ratio: 1;
+				translate: -50% -50%;
+				border: var(--border-size-2) solid var(--brand);
+				border-radius: var(--radius-round);
+				background-color: var(--surface-1);
+				color: var(--text-1);
+			}
+		}
+
+		& .image-slider-labels {
+			display: flex;
+			justify-content: space-between;
+			gap: var(--size-3);
+			margin-block-start: var(--size-2);
+			font-size: var(--font-size-0);
+
+			& span:last-child {
+				text-align: end;
+			}
+
+			& strong {
+				color: var(--brand);
+			}
+		}
+
+		/* :::image-picker: the slot (A or B) and swap, then the images to choose from. */
+		& .image-picker fieldset {
+			min-inline-size: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+
+		& .image-picker legend {
+			padding: 0;
+			font-family: var(--font-label);
+			font-size: var(--font-size-0);
+		}
+
+		& .image-picker-slots {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: end;
+			justify-content: space-between;
+			gap: var(--size-3);
+			margin-block: var(--size-3);
+
+			& legend {
+				float: inline-start;
+				padding-inline-end: var(--size-3);
+			}
+
+			& label {
+				margin-inline-end: var(--size-3);
+			}
+
+			& input {
+				accent-color: var(--brand);
+			}
+
+			& button {
+				padding: var(--size-1) var(--size-3);
+				border: var(--border-size-1) solid var(--text-2);
+				border-radius: var(--radius-2);
+				background-color: var(--surface-2);
+				color: var(--text-1);
+				font: inherit;
+				font-size: var(--font-size-0);
+				cursor: pointer;
+			}
+		}
+
+		& .image-picker-pool {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+			gap: var(--size-2);
+
+			& legend {
+				margin-block-end: var(--size-2);
+			}
+
+			& label {
+				position: relative;
+				padding: var(--size-1);
+				border: var(--border-size-2) solid var(--surface-3);
+				border-radius: var(--radius-2);
+				background-color: var(--surface-2);
+				font-size: var(--font-size-0);
+				line-height: var(--font-lineheight-2);
+				cursor: pointer;
+
+				&:has(.image-picker-badge) {
+					border-color: var(--brand);
+				}
+
+				&:has(:focus-visible) {
+					outline: var(--border-size-2) solid var(--brand);
+					outline-offset: 2px;
+				}
+			}
+
+			& input {
+				position: absolute;
+				inset: 0;
+				inline-size: 100%;
+				block-size: 100%;
+				margin: 0;
+				opacity: 0;
+				cursor: pointer;
+			}
+
+			& img {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+				aspect-ratio: 16 / 9;
+				border-radius: var(--radius-1);
+				object-fit: cover;
+			}
+		}
+
+		& .image-picker-badge {
+			position: absolute;
+			inset-block-start: var(--size-2);
+			inset-inline-start: var(--size-2);
+			padding-inline: var(--size-2);
+			border-radius: var(--radius-1);
+			background-color: var(--surface-1);
+			color: var(--brand);
+		}
+
+		/* No JavaScript, no slider: both images, and the picker's as a plain gallery. */
+		@media (scripting: none) {
+			& .image-slider-stage {
+				gap: var(--size-2);
+
+				& > div {
+					grid-area: auto;
+				}
+
+				& .image-slider-a {
+					clip-path: none;
+				}
+
+				& :is(input, .image-slider-line) {
+					display: none;
+				}
+			}
+
+			& :is(.image-picker-slots, .image-picker-pool legend, .image-picker-pool input) {
+				display: none;
+			}
+		}
+
+		/* :::theme-demo: the cover (.themed-cover, below) and its controls. */
+		/* Without JavaScript the masks show as images: black on nothing, so they need white. */
+		& .theme-demo noscript img {
+			background-color: white;
+		}
+
+		& .theme-demo-controls {
+			display: grid;
+			gap: var(--size-3);
+			justify-items: start;
+			margin-block-start: var(--size-3);
+			font-size: var(--font-size-0);
+
+			& fieldset {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--size-1) var(--size-3);
+				min-inline-size: 0;
+				margin: 0;
+				padding: 0;
+				border: 0;
+			}
+
+			& legend {
+				padding: 0;
+				font-family: var(--font-label);
+			}
+
+			& input {
+				accent-color: var(--brand);
+			}
+
+			@media (scripting: none) {
+				display: none;
 			}
 		}
 

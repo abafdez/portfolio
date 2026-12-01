@@ -1,0 +1,5 @@
+# The posts waiting for a cover, or for a better one. The picker (/covergen) and
+# pnpm covers read and write it, so comments you add won't last: use "reason".
+# A post leaves the list when you choose its cover, and its scene goes to its cover.yaml.
+
+{}

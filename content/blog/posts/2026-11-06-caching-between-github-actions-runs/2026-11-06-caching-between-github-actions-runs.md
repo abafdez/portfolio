@@ -3,7 +3,7 @@ title: 'Caching between GitHub Actions runs: where it lives and how long'
 date: 2026-11-06
 tags: [ci, github-actions, caching, images]
 description: "My build processes every image again on every run. How actions/cache keeps work between runs: where it's stored, when it disappears, which branches can see it, and a key that only redoes new images."
-cover: A glowing cache box between a timer and build artifacts, labelled cache hit.
+cover: Caching machine
 ---
 
 My site's images are processed when it builds: each cover becomes 16 files (three widths in three formats, two square crops, and a JPEG for link previews), and each image in a post becomes 6. On my machine the results are kept in `node_modules/.cache/imagetools`, so the second build skips them. With one cover, a build took 6.5 seconds with an empty cache and 5.0 with a full one: about a second per cover.

@@ -1,0 +1,66 @@
+top: BORROWED CODE
+bottom: GIVE CREDIT
+scene: >-
+  The machine is a lending workshop, with its parts read from left to right. First, an open
+  metal toolbox with a hammer, a wrench and a screwdriver. Second, a robot arm that takes out
+  the wrench. Third, a rolled paper certificate with one round glowing {detail} seal. Fourth, a
+  stamping press. Fifth, a rack of plain labelled parts without text.
+reviewed:
+  picture: true
+  alt: false
+made:
+  date: 2026-11-30
+  seed: 5002
+  steps: 8
+  cfg: 1
+  width: 1600
+  height: 912
+  colours: magenta-lime
+  prompt: >-
+    A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a
+    high three-quarter angle, like a premium product photograph. The machine is a lending
+    workshop, with its parts read from left to right. First, an open metal toolbox with a
+    hammer, a wrench and a screwdriver. Second, a robot arm that takes out the wrench. Third, a
+    rolled paper certificate with one round glowing bright yellowish lime green seal. Fourth, a
+    stamping press. Fifth, a rack of plain labelled parts without text. The machine is made of
+    thin layers of neutral graphite grey brushed metal and perfectly colourless glass, with
+    exposed black circuit boards, grey microchips, fine silver traces, small screws, connectors
+    and neat black cables. It is dense with small working parts, and each station has its own
+    clear shape. All its parts are packed close together in two staggered rows. It has thin
+    sharp edges, realistic materials and crisp reflections. It stands alone in the middle of the
+    image and fills a little less than half of the image height, with empty dark space above and
+    below it. Strong, bright pure magenta neon light runs through the whole machine and is easy
+    to see at a small size: thick glowing light tubes along all the main horizontal and vertical
+    edges of every station, thick glowing cables that join each station to the next, and clear
+    reflections of that light on the metal and the floor. Apart from the pure magenta light and
+    the one bright yellowish lime green object, the machine is only grey, black and white. At
+    the top, one straight horizontal title line reads "BORROWED CODE". At the bottom, one
+    straight horizontal title line reads "GIVE CREDIT". The titles are not part of the isometric
+    perspective: they face the viewer exactly front-on, like the title on a film poster,
+    perfectly level, with every letter upright and the same height, and their bottom edges form
+    one straight horizontal line. They are solid 3D letters: tall, narrow, bold condensed
+    sans-serif capitals with normal, even spacing, softly rounded edges and a shallow, even
+    depth that goes straight back, away from the viewer. The letters are solid matte ceramic in
+    a warm ivory white, like piano keys. A neutral white studio light from the front makes their
+    flat front faces bright and even, and only their rounded edges are gently shaded. They do
+    not glow. The bottom line casts a soft shadow and a faint reflection on the floor. Both
+    lines are centred, slightly narrower than the machine, complete and easy to read. The first
+    line is high up, close to the top edge of the image, and the whole machine is below it, with
+    a clear gap of empty dark space between them; only something as thin as a lamp arm may cross
+    the edge of a letter. The second line is close to the bottom edge, in front of the machine.
+    The machine and both titles stay together in the centre of the image. The whole left quarter
+    and the whole right quarter of the image are empty dark background. The floor is smooth,
+    near-black and empty, with only a very faint, fine grey drafting grid that fades into
+    darkness. The background is calm, dark, neutral empty space, continuous from edge to edge of
+    the whole wide image. The only words are the two title lines and the short labels named
+    above, each spelled exactly as written. All other surfaces and displays use only simple
+    shapes.
+credits:
+  model:
+    name: Krea 2 Turbo
+    by: Krea
+    url: https://huggingface.co/krea/Krea-2-Turbo
+    licence: Krea 2 Community
+    file: krea/Krea_2_Turbo_-_v1-0.safetensors
+    hash: '0x910a6df41ac4d44997670f8920e1bf3427c3bce1890c22ea3d1e7a09bd171ea5'
+  app: SwarmUI 0.9.8.4

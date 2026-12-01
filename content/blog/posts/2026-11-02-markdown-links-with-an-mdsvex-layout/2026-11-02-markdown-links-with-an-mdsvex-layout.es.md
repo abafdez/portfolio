@@ -1,7 +1,7 @@
 ---
 title: 'Enlaces de markdown que conocen la ruta base: un layout de mdsvex'
 description: Mi sitio vive bajo /portfolio en GitHub Pages, así que un enlace de markdown a /about se rompía. Un layout de mdsvex cambia cada enlace por un componente que lo arregla.
-cover: Un archivo markdown con un icono de enlace que fluye hacia un layout de Svelte.
+cover: Maquina con eslabones de cadena
 reviewed: false
 ---
 

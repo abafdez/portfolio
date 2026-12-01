@@ -3,7 +3,7 @@ title: Form validation without a library
 date: 2026-11-03
 tags: [forms, accessibility]
 description: The browser already knows when a field is required, isn't an email or doesn't match a pattern. I only had to decide when to say so, and in which words.
-cover: A form with name, email and password fields, each marked as validated.
+cover: Validating machine
 ---
 
 My CV builder's form needed validation: a CV without a name or an email isn't one. I didn't add a library. HTML already has `required`, `type="email"` and `pattern`, and every field reports what it thinks of its value in `field.validity`.

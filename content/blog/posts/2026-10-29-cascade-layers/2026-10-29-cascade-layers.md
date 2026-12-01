@@ -3,7 +3,7 @@ title: 'Cascade layers: stop fighting specificity'
 date: 2026-10-29
 tags: [css, cascade-layers]
 description: How @layer lets me decide once which global styles win, and why my Svelte component styles beat all of them without extra effort.
-cover: CSS layers stacked.
+cover: Machine with multiple layers
 ---
 
 Every CSS codebase I've seen eventually ends up with selectors like `html body main a:not(.x)` or `!important`, just to beat some earlier rule. Cascade layers fix this by letting you decide priority in one place.

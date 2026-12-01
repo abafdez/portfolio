@@ -1,7 +1,7 @@
 ---
 title: 'Una prueba de humo: ¿sigue cargando cada página?'
 description: Un test de Playwright que pulsa cada enlace del menú de mi sitio, y por qué busca errores que un build no puede ver.
-cover: Un servidor y un portátil con humo que sale de un chip, y una comprobación superada.
+cover: Maquina testadora
 reviewed: false
 ---
 

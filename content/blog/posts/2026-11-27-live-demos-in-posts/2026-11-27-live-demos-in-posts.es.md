@@ -1,6 +1,7 @@
 ---
 title: Demos en vivo en mis artículos, y un sandbox para verlas en la vista previa
 description: 'Un bloque de código de mis artículos ahora puede ejecutarse: la página enseña lo que hace el código encima del propio código. En el CMS, donde vive mi token de GitHub, la misma demo se ejecuta en un marco aislado que no puede alcanzarlo.'
+cover: Maquinas conectadas a una caja de arena
 reviewed: false
 ---
 

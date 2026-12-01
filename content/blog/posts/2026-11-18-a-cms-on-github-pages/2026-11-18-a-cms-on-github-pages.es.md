@@ -1,6 +1,7 @@
 ---
 title: Un CMS en un sitio de GitHub Pages
 description: Mi CMS solo funcionaba en desarrollo. Ahora está dentro del sitio publicado, en /admin, como una segunda compilación de Vite, y el acceso con GitHub pasa por un pequeño Worker de Cloudflare que guarda el único secreto que un sitio estático no puede guardar.
+cover: Panel de una maquina con un cerrojo
 reviewed: false
 ---
 

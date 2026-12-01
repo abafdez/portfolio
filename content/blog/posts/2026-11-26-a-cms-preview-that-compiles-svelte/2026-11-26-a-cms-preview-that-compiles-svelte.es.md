@@ -1,6 +1,7 @@
 ---
 title: Una vista previa del CMS que compila Svelte en el navegador
 description: 'Cuando mis artículos pasaron a ser componentes de Svelte, la vista previa del CMS no tenía nada que montar hasta compilarlos. Así que los compila, en el navegador, igual que la construcción: mdsvex, luego el compilador de Svelte, luego un módulo cuyos imports apuntan a las copias del propio CMS. Los 72 artículos se ven en la vista previa exactamente como en el sitio.'
+cover: Maquina que compila código
 reviewed: false
 ---
 

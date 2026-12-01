@@ -3,6 +3,7 @@ title: "Borrowing from open-source tools: what the licence asks, and what it doe
 date: 2026-11-09
 tags: [open-source, licensing, svelte]
 description: My site has a new toolbox, with ideas picked from several open-source collections. Before borrowing anything I read their licences, and ended up removing a credit line I had just added.
+cover: Tool bench with a contract
 ---
 
 My site has a new corner: a **toolbox** of small tools that run in the browser, starting with a Base64 converter. The ideas come from collections I like, such as [Omatsuri](https://github.com/rtivital/omatsuri), [it-tools](https://github.com/CorentinTh/it-tools), [DevToys](https://github.com/DevToys-app/DevToys) and [tiny-helpers](https://tiny-helpers.dev/). I pick a tool here and there and build it in Svelte, in my site's own style.

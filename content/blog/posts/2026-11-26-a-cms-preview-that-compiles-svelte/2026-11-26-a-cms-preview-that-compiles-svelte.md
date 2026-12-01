@@ -3,6 +3,7 @@ title: A CMS preview that compiles Svelte in the browser
 date: 2026-11-26
 tags: [cms, svelte, mdsvex, security]
 description: "Once my posts became Svelte components, the CMS preview had nothing to mount until the post was compiled. So it compiles it, in the browser, the way the build does: mdsvex, then Svelte's compiler, then a module whose imports point at the CMS's own copies. All 72 posts preview exactly as the site shows them."
+cover: Machine that compiles code
 ---
 
 My CMS, [Sveltia](https://sveltiacms.app), shows a preview next to the editor. Until now it mounted the site's own markdown component in that pane, so what I saw while typing was drawn by the same code as the page. Then I moved my posts to [mdsvex](https://mdsvex.pngwn.at) 1.0, where each post is compiled into a Svelte component, and the preview had a problem: there's no component to mount until the post is compiled.

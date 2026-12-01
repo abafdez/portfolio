@@ -1,7 +1,7 @@
 ---
 title: 'Animaciones de entrada: que decida la página'
 description: Por qué mi componente de portada no se anima a sí mismo, cómo la página le pasa las animaciones como props de CSS y una red de seguridad para la reducción de movimiento que de verdad cubre los retrasos.
-cover: Una maquetación con componentes que entran y salen.
+cover: Maquina con tocadiscos
 reviewed: false
 ---
 

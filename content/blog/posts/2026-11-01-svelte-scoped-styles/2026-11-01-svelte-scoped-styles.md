@@ -3,7 +3,7 @@ title: How Svelte scopes styles, read from the compiler output
 date: 2026-11-01
 tags: [svelte, css]
 description: What the Svelte compiler does to a component's style block, why a page's styles couldn't reach my rendered markdown, and when :global() or a global class is the right fix.
-cover: The Svelte logo in a glass shield, with generated class names around it.
+cover: Style checker machine
 ---
 
 When I rendered my Devlog entries with mdsvex, the page's own styles didn't reach the text of the entry. An `h2` rule in the page's `<style>` didn't style the entry's headings, and the compiler warned that it was unused. Scoped styles felt like magic to me, so I compiled a tiny component and read what came out. It's three plain steps.

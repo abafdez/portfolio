@@ -3,7 +3,7 @@ title: Does every deploy bust my visitors' cache?
 date: 2026-11-06
 tags: [caching, github-pages, performance]
 description: 'I assumed every deploy renamed every file and made visitors download everything again. I built twice and read the headers: half right, for a different reason.'
-cover: Stale data stamped invalidated, and the GitHub mascot checking an ETag.
+cover: Machines
 ---
 
 My site's JavaScript and CSS have names like `start.YPx50nGZ.js`. I knew the random-looking part was a hash, and I assumed every deploy made new ones: deploy twice, even with no changes, and every visitor downloads everything again.

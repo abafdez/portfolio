@@ -1,7 +1,7 @@
 ---
 title: Desplegar SvelteKit 3 en GitHub Pages, paso a paso
 description: Mi configuración de GitHub Actions para un proyecto de SvelteKit 3 en solitario. Las PR pasan comprobaciones, las fusiones a main despliegan y un artefacto conecta los dos jobs.
-cover: Representación visual del pipeline de despliegue.
+cover: Maquina componedora
 reviewed: false
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Markdown dibujado por mis propios componentes de Svelte
 description: Sustituí mdsvex por svelte-markdown. Mis componentes renderizan los posts en el servidor, la vista previa del CMS monta los mismos y todas las páginas pesan menos.
+cover: Imprenta
 reviewed: false
 ---
 

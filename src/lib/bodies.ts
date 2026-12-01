@@ -9,9 +9,14 @@ import type { Media } from '#lib/markdown/media.ts';
 
 // plugin_data.blocks: the ./files the post's blocks name, and the optional ones (a ::yt's
 // picture fetched at build time, maybe not there) (markdown/blocks-plugin.ts).
+// plugin_data['site-directives']: the images in its :::image-slider and :::image-picker
+// (markdown/directives-plugin.ts).
 export type Body = {
 	default: Component;
-	plugin_data?: { blocks?: { files?: string[]; optional?: string[] } };
+	plugin_data?: {
+		blocks?: { files?: string[]; optional?: string[] };
+		'site-directives'?: { files?: string[] };
+	};
 };
 export type Bodies = Record<string, () => Promise<Body>>;
 
@@ -27,7 +32,8 @@ export async function bodyOf(bodies: Bodies, folder: string, path: string) {
 	const load = bodies[`.${path.slice(folder.length)}`];
 	if (!load) throw new Error(`${path}: no markdown file with that path`);
 	const module = await load();
-	const { files = [], optional = [] } = module.plugin_data?.blocks ?? {};
+	const { files: blockFiles = [], optional = [] } = module.plugin_data?.blocks ?? {};
+	const files = [...blockFiles, ...(module.plugin_data?.['site-directives']?.files ?? [])];
 	const media =
 		files.length || optional.length
 			? (await import('#lib/markdown/media.ts')).mediaFor(path, files, optional)

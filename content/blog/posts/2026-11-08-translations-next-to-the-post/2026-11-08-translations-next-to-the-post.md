@@ -3,7 +3,7 @@ title: Translations next to the post
 date: 2026-11-08
 tags: [i18n, content, seo]
 description: Each post's Spanish version is a second file in its folder, with only the words in its frontmatter. How the site reads it, and what a Spanish page shows until it exists.
-cover: An English file sending its content to translated copies, one per flag.
+cover: Translating machine
 ---
 
 My site's interface is in two languages now. Its content is the bigger job: posts, a dev log, a list of skills. This is how a post gets its Spanish version, and what the site does while it doesn't have one.

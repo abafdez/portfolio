@@ -3,7 +3,7 @@ title: My first unit tests found a bug on the first run
 date: 2026-11-04
 tags: [testing, vitest, typescript]
 description: I'd never written a test. Adding Vitest to my SvelteKit site, testing three small functions, and the edge case that turned out to be a real bug.
-cover: Test files flowing into a document with the Vitest logo.
+cover: Testing machine
 ---
 
 I'd never written a test. My site had type checks (`pnpm check`) and a formatter (`pnpm lint`), and I looked at every change in the browser. That catches a lot, but not everything: a function can be typed right, formatted right, look fine on every page I open, and still be wrong for an input I never tried.

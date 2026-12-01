@@ -3,6 +3,7 @@ title: A hire-me panel with five looks
 date: 2026-11-18
 tags: [svelte, animation, css, accessibility]
 description: 'My footer now opens a panel about me and how to hire me, with a top card that changes look every time: a terminal, a spotlight, a business card, an open-to-work card and an ID card in 3D. How each one works, and how to keep five effects calm.'
+cover: Stack of profiles
 ---
 
 My footer used to have a floating green button that scrolled you down to it. It covered text, and the footer it scrolled to was one thin line. Now the footer opens a panel: who I am, how to hire me and where else to find me, with a card on top that has five looks, one per opening.

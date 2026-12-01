@@ -3,7 +3,7 @@ title: A sticky intro with a scroll-spy nav, and gentle scroll snapping
 date: 2026-10-31
 tags: [css, layout, scroll-snap, svelte]
 description: My home page keeps the intro in view while the sections scroll past, and a small nav shows which section you're reading. position sticky, a few lines of measuring on scroll, and proximity snapping that only applies to one page.
-cover: A sticky table of contents beside a page, with a line marking the section being read.
+cover: Machine with roll of tape
 ---
 
 I love the layout of [Brittany Chiang's site](https://brittanychiang.com): on a wide screen, the intro stays on the left while the content scrolls on the right, and a small nav under the intro lights up the section you're reading. This post is how I built my version: the sticky column, the scroll-spy, and some gentle snapping.

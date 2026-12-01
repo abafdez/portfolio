@@ -1,7 +1,7 @@
 ---
 title: 'Tarjetas que se convierten en la página: view transitions con elementos compartidos en SvelteKit'
 description: Pulsa la tarjeta de un artículo y su título, su imagen, su fecha y sus etiquetas vuelan a su sitio en el artículo. Cómo view-transition-name empareja dos elementos a través de una navegación, y las cuatro cosas que hicieron que se viera bien.
-cover: Una rejilla de tarjetas con una que se levanta y crece hasta ser un artículo completo.
+cover: Maquina
 reviewed: false
 ---
 

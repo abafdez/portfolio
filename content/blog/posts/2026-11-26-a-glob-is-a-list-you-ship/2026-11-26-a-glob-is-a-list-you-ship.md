@@ -3,6 +3,7 @@ title: A glob is a list you ship
 date: 2026-11-26
 tags: [performance, vite, sveltekit, mdsvex]
 description: 'After moving my posts to mdsvex, Lighthouse said every post got heavier: 13 to 26 kB gzipped on a first visit. Two lines of mine were to blame: a glob of every post, sent to every post, and one small import that brought a YAML parser along.'
+cover: Machine that packs globs into bundles.
 ---
 
 When I [moved my posts back to mdsvex](/blog/2026-11-26-back-to-mdsvex-measured), every page matched the old build block by block. Matching isn't the same as weighing the same, though, so before merging I ran Lighthouse on five pages of each build: the longest post, one with a video, one with a YouTube card, a code-heavy one and a Devlog entry. Mobile settings, three runs each, keeping the median.

@@ -3,7 +3,7 @@ title: A tag sidebar that fades out
 date: 2026-11-08
 tags: [css, accessibility, svelte]
 description: My blog page opened with a wall of 55 tag links. Now it's a sidebar of coloured chips, most used first, that fades out into a button, and what fades out is really gone for the keyboard too.
-cover: Coloured tag pills arranged around a glowing sphere.
+cover: Machine that tags
 ---
 
 The first thing you saw on my blog page was a wall of words: every tag, A to Z, 55 of them. More than half were on a single post.

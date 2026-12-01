@@ -1,7 +1,7 @@
 ---
 title: 'Animaciones ligadas al scroll: una cabecera que se despega y un pie que avisa'
 description: Animaciones que siguen al scroll en vez de al reloj, solo con CSS. Una cabecera que se eleva hasta ser una barra flotante, un pie que entra deslizándose y una pista de que hay más abajo, todo con alternativa para navegadores antiguos y para la reducción de movimiento.
-cover: Una barra de desplazamiento con un dedo que tira hacia abajo.
+cover: Maquina con rodillos
 reviewed: false
 ---
 

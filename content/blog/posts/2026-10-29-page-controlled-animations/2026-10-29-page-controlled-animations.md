@@ -3,7 +3,7 @@ title: 'Entrance animations: let the page decide'
 date: 2026-10-29
 tags: [css, animation, svelte, accessibility]
 description: Why my hero component doesn't animate itself, how the page passes it animations as CSS props, and a reduced-motion safety net that actually covers delays.
-cover: A layout with components entering and exiting.
+cover: Machine with turntable
 ---
 
 My home page fades its parts in one after another: photo, text, then the posts and projects sections. Getting there took three versions, and each one fixed something the previous one got wrong.

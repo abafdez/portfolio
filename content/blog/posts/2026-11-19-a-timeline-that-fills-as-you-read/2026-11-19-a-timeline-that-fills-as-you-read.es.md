@@ -1,6 +1,7 @@
 ---
 title: Una línea de tiempo que se llena mientras lees
 description: 'Tres animaciones ligadas al desplazamiento en la línea de tiempo de mi Devlog, sin JavaScript: una línea que se llena cuando la pasa el centro de la pantalla, entradas que aparecen barridas y puntos que saltan. Y el truco de los márgenes que hace que la línea siga tu lectura.'
+cover: Maquina con tubos llenos
 reviewed: false
 ---
 

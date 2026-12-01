@@ -3,7 +3,7 @@ title: 'Design tokens: give your colors a job'
 date: 2026-10-27
 tags: [css, design-tokens, open-props]
 description: Why my components use --text-1 instead of --gray-8, and how a small tokens.css made dark mode a one-file change.
-cover: Elements of design tokens on a cog.
+cover: Machine with multiple inputs
 ---
 
 Open Props gives me a palette: `--gray-0` to `--gray-12`, `--blue-0` to `--blue-12`, and so on. It's tempting to use those directly in components. This post explains why I add a layer in between.

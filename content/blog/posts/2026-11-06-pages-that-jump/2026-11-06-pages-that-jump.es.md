@@ -1,7 +1,7 @@
 ---
 title: 'Páginas que saltan: arreglar los saltos de maquetación en un sitio estático'
 description: Tres de mis páginas sacaban menos de 90 en Lighthouse por un solo motivo, contenido que se mueve después de aparecer. Dos causas, las fuentes web y el contenido añadido por JavaScript, y cómo arreglé cada una.
-cover: Un diagrama que representa un salto de maquetación.
+cover: Imprenta
 reviewed: false
 ---
 

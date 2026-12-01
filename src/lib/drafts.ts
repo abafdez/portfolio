@@ -64,7 +64,10 @@ export function drafts(): Plugin {
 		buildStart() {
 			if (build) folders = draftFolders(root);
 		},
-		transform(code) {
+		transform(code, id) {
+			// A post can show the marker in a code sample: it isn't a glob, and replacing it
+			// would put the drafts' names on a published page.
+			if (id.split('?')[0].endsWith('.md')) return;
 			// map: null, the lines don't move: the marker becomes patterns on the same line.
 			if (build && code.includes(marker)) return { code: excludeDrafts(code, folders), map: null };
 		}

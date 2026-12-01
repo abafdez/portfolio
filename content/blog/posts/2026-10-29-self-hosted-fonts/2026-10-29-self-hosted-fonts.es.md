@@ -1,7 +1,7 @@
 ---
 title: Una fuente distinta para cada parte de mi sitio, todas alojadas en él
 description: Fira Code para el código, una fuente manuscrita para mi devlog y la fuente del sistema en todo lo demás. Sin Google Fonts y sin coste extra en las páginas que no las usan.
-cover: Una caja con fuentes de texto.
+cover: Cajones con fuentes
 reviewed: false
 ---
 

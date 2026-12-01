@@ -3,6 +3,7 @@ title: A CMS that only changes what you edit
 date: 2026-11-09
 tags: [cms, markdown, testing, yaml]
 description: I added Sveltia CMS to my site's dev server. Its first save rewrote lines I never touched, so I gave it my own file format and a test that saves every file and compares the bytes.
+cover: Machine press
 ---
 
 My posts are markdown files in a Git repo. I write them in Obsidian, and they're published by a build. I wanted a form for the frontmatter, a picker for images and a dialog for my code-block components, without moving the content anywhere. A git-based CMS does exactly that: it edits the files in the repo and leaves the rest to Git.

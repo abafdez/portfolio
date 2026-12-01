@@ -1,6 +1,7 @@
 ---
 title: Un CMS que solo cambia lo que editas
 description: Añadí Sveltia CMS al servidor de desarrollo de mi sitio. Su primer guardado reescribió líneas que no había tocado, así que le di mi propio formato de archivo y una prueba que guarda cada archivo y compara los bytes.
+cover: Maquina prensadora
 reviewed: false
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Ajustes del sitio sin un analizador de YAML en el navegador
 description: 'Mi nombre, mi lema, los textos de contratación y los enlaces a mis perfiles estaban repartidos entre el código y los archivos de mensajes. Ahora son un solo archivo YAML que edita el CMS, y el navegador los recibe como JSON: un plugin de Vite de nueve líneas analiza el archivo al construir.'
+cover: Consolas de control
 reviewed: false
 ---
 

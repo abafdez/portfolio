@@ -3,7 +3,7 @@ title: 'Markdown links that know the base path: an mdsvex layout'
 date: 2026-11-02
 tags: [mdsvex, sveltekit, links]
 description: My site lives under /portfolio on GitHub Pages, so a markdown link to /about broke. An mdsvex layout swaps every link for a component that fixes it.
-cover: A markdown file with a link icon flowing into a Svelte layout.
+cover: Machine with chain links
 ---
 
 My site is served from `/portfolio`, because that's where GitHub Pages puts a project site. In my Svelte components, every link goes through SvelteKit's `resolve()`, which adds that base path. But my posts are markdown, and a markdown link to `/about` is just `<a href="/about">`. It points at the root of the domain, outside my site, and 404s.

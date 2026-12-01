@@ -1,6 +1,7 @@
 ---
 title: Un tema claro que parece papel
 description: Mi tema claro era el oscuro con las luces encendidas. El primer arreglo quedó demasiado chillón; comparar tres direcciones con capturas dio con la buena, verde tinta sobre blanco cálido, y un test se asegura de que la cuadrícula nunca deje el texto por debajo de 4,5:1.
+cover: Mesa con multiples temas en papel
 reviewed: false
 ---
 

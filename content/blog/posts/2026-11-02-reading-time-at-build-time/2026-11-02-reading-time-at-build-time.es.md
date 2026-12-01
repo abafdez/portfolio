@@ -1,7 +1,7 @@
 ---
 title: El tiempo de lectura, contado una vez al construir el sitio
 description: Dónde calcular el tiempo de lectura de un artículo en SvelteKit, y por qué la respuesta es "donde ya está el texto".
-cover: Un reloj y un documento.
+cover: Maquina con reloj
 reviewed: false
 ---
 

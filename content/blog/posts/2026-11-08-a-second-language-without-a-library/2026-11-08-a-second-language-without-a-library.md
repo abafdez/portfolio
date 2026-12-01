@@ -3,7 +3,7 @@ title: A second language without a library
 date: 2026-11-08
 tags: [i18n, sveltekit, seo]
 description: My site is in English and Spanish now, with a SvelteKit hook, two files of messages and one rule about links. What Paraglide would have done, and what I learned doing it myself.
-cover: A globe surrounded by language codes, with a site switching to another language.
+cover: Translating machina
 ---
 
 I wanted my site in Spanish too: it's my first language, and my CV is useful in both. The usual answer for SvelteKit is [Paraglide JS](https://paraglidejs.com), and it's a good one. I did it by hand instead, and this is why and how.

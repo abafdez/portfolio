@@ -1,7 +1,7 @@
 ---
 title: 'Un marco para los bloques de código: números de línea, saltos de línea y un botón de copiar'
 description: Partir las líneas largas, numerarlas con un contador de CSS y añadir un botón de copiar que solo aparece cuando funciona, alrededor del HTML de Shiki.
-cover: Un bloque de código con números de línea.
+cover: Maquina con rollo de papel
 reviewed: false
 ---
 

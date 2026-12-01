@@ -3,7 +3,7 @@ title: Syntax highlighting with Shiki, colored by my own design tokens
 date: 2026-11-02
 tags: [shiki, mdsvex, css, design-tokens]
 description: Highlighting code blocks at build time with Shiki, and a small TextMate theme whose colors are CSS variables, so code follows my site's themes.
-cover: A window with multicolor code.
+cover: Coloring machine
 ---
 
 My blog's code blocks were highlighted by Prism, mdsvex's default, which warned about languages it couldn't load. I switched to Shiki, which uses the same grammars as VS Code. The harder part was the colors: my site has a light and a dark theme, and I want named themes and themes made by visitors later. Code had to follow all of them.

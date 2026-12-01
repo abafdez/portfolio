@@ -1,7 +1,7 @@
 ---
 title: Un comprobador de contraste que lee sus propios design tokens
 description: Leer custom properties de CSS en el navegador, convertir cualquier color de CSS a sRGB con un canvas, y la sorpresa de light-dark() por el camino.
-cover: Una máquina que evalúa el contraste.
+cover: Maquina comprobación de contraste
 reviewed: false
 ---
 

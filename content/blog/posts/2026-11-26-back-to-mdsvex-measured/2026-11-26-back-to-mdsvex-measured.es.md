@@ -1,6 +1,7 @@
 ---
 title: De vuelta a mdsvex, y esta vez midiendo antes
 description: Dos semanas después de dejar mdsvex por svelte-markdown salió mdsvex 1.0 y volví. Solo cambié cuando todas las páginas del blog y del Devlog, en los dos idiomas, coincidían bloque a bloque con la versión anterior. Esto es lo que cambió, y las dos cosas que un artículo compilado me obligó a repensar.
+cover: Maquina
 reviewed: false
 ---
 

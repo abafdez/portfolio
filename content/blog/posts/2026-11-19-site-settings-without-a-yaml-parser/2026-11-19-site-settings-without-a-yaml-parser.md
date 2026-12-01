@@ -3,6 +3,7 @@ title: Site settings without a YAML parser in the browser
 date: 2026-11-19
 tags: [cms, vite, content]
 description: "My name, tagline, hiring texts and profile links were spread over the code and the message files. Now they're one YAML file the CMS edits, and the browser gets them as plain JSON: a nine-line Vite plugin parses the file at build time."
+cover: Control console
 ---
 
 Some of my site's words weren't content and weren't code either: my name in the header, the footer and every page title; the tagline on the home page; the hiring texts in the footer panel; my GitHub and LinkedIn links. They were spread over a TypeScript file, two message files and half a dozen components. Changing the tagline meant finding all of them. Now they're one file, `content/site.yaml`, with a page of their own in the CMS.

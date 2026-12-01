@@ -1,0 +1,255 @@
+{
+	"about": "Cover styles tested on 2026-11-30 (round 6 in cover-generation.md). A prompt is: trigger + before + scene + ' ' + titles + after + frame. In titles, {top}, {bottom} and {titleLook} are filled in.",
+	"frame": "One continuous scene fills the whole wide image from edge to edge. The diagram and the titles are grouped near the centre, and the far left and right hold only quieter background detail that continues the scene. The only words are the two title lines and the short labels named above, each spelled exactly as written and easy to read. Screens and panels use simple shapes, bars and icons. ",
+	"titles": "At the top, one straight horizontal title line reads \"{top}\". At the bottom, one straight horizontal title line reads \"{bottom}\". Both titles are large, centred, facing the viewer, the same width as the diagram, complete and in front of everything else. They use {titleLook}. ",
+	"styles": {
+		"1-infographic": {
+			"before": "A polished neon technology infographic, crisp digital vector art with subtle depth. ",
+			"after": "Semi-transparent dark glass panels with thin bright cyan, magenta and orange outlines, precise line icons, small arrows, gauges and status dots, fine connecting lines with glowing nodes. Deep navy background with a faint technical grid and tiny circuit traces. Sharp edges, high contrast, dense but well organised. ",
+			"titleLook": "bold condensed sans-serif capitals with crisp flat edges, the top line in a bright cyan to blue gradient and the bottom line in a yellow to orange gradient, with a thin glow"
+		},
+		"2-isotech": {
+			"before": "A highly detailed, realistic isometric 3D render of advanced computer hardware, seen from a high three-quarter angle. ",
+			"after": "Every part of the diagram is a precise physical machine standing on one large dark circuit board: thin layered platforms of brushed black metal and clear glass, fine copper traces, microchips, connectors, ribbon cables, small status lights and floating glass displays. Thin sharp edges, realistic materials and reflections, teal light with orange accents. The circuit board continues into the dark distance on both sides. ",
+			"titleLook": "bold condensed sans-serif capitals made of thin, sharp, brushed metal with lit edges, the top line lit in cyan and the bottom line lit in orange"
+		},
+		"3-blueprint": {
+			"before": "A dark engineering blueprint of a complex machine, a precise technical drawing. ",
+			"after": "Exploded isometric views and cross-sections drawn in bold cyan and white lines on deep navy paper with a fine drafting grid. Thick outlines for the main parts and thin lines for inner parts, hatching, centre lines, dimension arrows, leader lines ending in small circles, and drawing-sheet borders. Orange is used only for the most important part. ",
+			"titleLook": "bold condensed technical drafting capitals with solid fill, the top line in white-cyan and the bottom line in orange"
+		},
+		"4-poster": {
+			"before": "A bold contemporary Swiss-style technology poster with editorial graphic design. ",
+			"after": "Strong asymmetric grid, large cropped shapes, flat areas of deep navy, electric cyan and hot orange, fine black and white technical line drawings, halftone texture, registration marks, crosshairs and thin rules. Layered and dense, but clearly ordered, like a printed design magazine cover. ",
+			"titleLook": "huge heavy condensed grotesque capitals with flat solid colour, the top line in off-white and the bottom line in hot orange"
+		},
+		"5-halfbuilt": {
+			"before": "A striking technical illustration that is half blueprint drawing and half finished machine. ",
+			"after": "The same scene changes from left to right: the left side is only precise glowing phosphor-green blueprint lines on near-black drafting paper, with a fine grid, dimension arrows and construction lines. Across the middle, those lines turn into solid parts. The right side is a fully built, realistic, detailed machine of dark metal, glass, circuit boards and cables, lit by warm amber light. Both halves line up exactly, as one continuous isometric drawing. ",
+			"titleLook": "bold condensed sans-serif capitals that follow the same change: outlined phosphor-green lines on the left become solid metal with amber light on the right"
+		}
+	},
+	"scenes": {
+		"glob": {
+			"top": "A GLOB IS A LIST",
+			"bottom": "YOU SHIP",
+			"scene": "An information-rich diagram of a web build, read from left to right. On the left, a tall column of many small document files with folded corners, labelled \"316 PATHS\". Thin connecting lines run from all of them into a filter funnel in the centre with a star-shaped wildcard symbol on it, labelled \"GLOB\". One thick line leaves the funnel and enters a large, overfull package on the right, labelled \"BUNDLE\", with small files visible through its side. A round weight gauge beside the package, its needle in the red zone, is labelled \"68 KB\". One single file on the left glows orange; it is the only one the page needs."
+		},
+		"least": {
+			"top": "LEAST PRIVILEGE",
+			"bottom": "FOR WORKFLOWS",
+			"scene": "An information-rich diagram of an automated build system, read from left to right. On the left, a stack of source files feeds two separate machines. The large upper machine, labelled \"BUILD\", processes many small packages on an internal line and is closed off by a shield with an open eye symbol, labelled \"READ ONLY\". The small lower machine, labelled \"WRITE\", is locked behind its own gate, and it alone holds one large orange key. Thin lines join both machines to a finished website window on the right with a green check mark, labelled \"DEPLOY\". A dashed barrier separates the two machines."
+		},
+		"mini": {
+			"top": "MINIGAMES",
+			"bottom": "ON A 404 PAGE",
+			"scene": "An information-rich diagram of a web page made of games. In the centre, a large browser window shows a brick-breaking game with rows of small bricks, a ball and a paddle. Four smaller screens surround it, two on the left and two on the right, each joined to the browser by a thin connecting line: one shows a pixel snake chasing a square and is labelled \"SNAKE\", one shows a paddle and bricks and is labelled \"BRICKS\", one shows a wave made of small dashes and is labelled \"WAVE\", and one shows scattered dots joining into a ring and is labelled \"DOTS\". A pair of arrows forming a circle, for choosing one at random, sits at the bottom edge of the browser."
+		}
+	},
+	"finalSizeTests": {
+		"size": "2048x1152",
+		"steps": 8,
+		"cfg": 1,
+		"seed": 1001,
+		"style": "5-halfbuilt",
+		"options": [
+			{
+				"trigger": "neonwireframe, ",
+				"loras": [
+					["krea/Neon_Wireframe_-Krea_2-_-_Neon_Wireframe_-Krea2-_V1", 0.4],
+					["krea/-KREA_2-_Detail_Slider_-_v1-0", 0.5]
+				]
+			},
+			{
+				"trigger": "circuitery_style, ",
+				"loras": [
+					["krea/CircuitCraft_—_Cybernetic_Nature_-_Neon_PCB_Style_-_v1", 0.3],
+					["krea/-KREA_2-_Detail_Slider_-_v1-0", 0.5]
+				]
+			}
+		]
+	},
+	"round7": {
+		"about": "Isometric hardware with solid titles, no LoRAs (round 7). A prompt is: before + scene + ' ' + body + palette.machine + titles + background + end. In titles, {top}, {bottom} and {material} are filled in.",
+		"size": "1344x768",
+		"steps": 8,
+		"cfg": 1,
+		"seed": 1001,
+		"before": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. ",
+		"body": "The machine is made of thin layers of brushed dark metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It has thin sharp edges, realistic materials and crisp reflections. It stands alone, large and compact in the middle of the image, with all its parts close together. ",
+		"titles": "At the top, one straight horizontal title line reads \"{top}\". At the bottom, one straight horizontal title line reads \"{bottom}\". Both titles are centred, facing the viewer, the same width as the machine, complete and in front of everything else, with clear dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. {material} Their front faces are flat, evenly lit and one solid colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. ",
+		"background": "The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. ",
+		"end": "The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+		"palettes": {
+			"a-ivory+teal": {
+				"machine": "Every light on the machine is a small, dim teal light, the metal is graphite grey, and the key part is orange. ",
+				"material": "The letters are solid matte ivory-white ceramic that reflects light and does not glow."
+			},
+			"b-yellow+steel": {
+				"machine": "Every light on the machine is a small, dim ice-blue light, and the metal is cool blue-grey steel. Only the key part is yellow. ",
+				"material": "The letters are solid, glossy, saturated yellow enamel that reflects light and does not glow."
+			},
+			"c-vermilion+silver": {
+				"machine": "The machine has no coloured parts: the metal is pale silver and graphite, the glass is clear, and its few small lights are dim and white. Only the key part is vermilion red-orange. ",
+				"material": "The letters are solid satin vermilion red-orange paint that reflects light and does not glow."
+			},
+			"d-white+green": {
+				"machine": "Every light on the machine is a small phosphor-green light, the circuit boards are dark green, and the metal is black. The key part is bright phosphor green. ",
+				"material": "The letters are pure white, solid acrylic with smooth front faces, softly lit from within, with no coloured glow."
+			},
+			"e-ice+copper": {
+				"machine": "The machine is made of warm copper, brass and bronze with dark wood-brown circuit boards, and its small lights are dim amber. ",
+				"material": "The letters are solid, very pale ice-blue frosted glass, brightly lit from the front, with a clean cold colour."
+			},
+			"f-lime+violet": {
+				"machine": "Every light on the machine is a small, dim violet light, the metal is dark indigo, and the glass has a faint violet tint. Only the key part is lime. ",
+				"material": "The letters are solid, opaque, bright lime-yellow plastic with a smooth satin finish that reflects light and does not glow."
+			}
+		},
+		"scenes": {
+			"glob": {
+				"top": "A GLOB IS A LIST",
+				"bottom": "YOU SHIP",
+				"scene": "A compact machine in three connected parts. On the left, a dense rack holds dozens of thin glass file cards, with fine cables running from every card into the central part. In the centre, a precise metal funnel has a small plate labelled \"GLOB\". On the right, a clear glass container is packed full of file cards and has a small plate labelled \"BUNDLE\"; a round pressure gauge on its front has its needle at the far right. One single file card in the rack is the key part."
+			},
+			"utf8": {
+				"top": "PLAIN TEXT",
+				"bottom": "IS NEVER PLAIN",
+				"scene": "A compact decoding machine in three connected parts. On the left, one large keyboard key stands in a metal cradle, with the single letter \"ñ\" on it. In the centre, a detailed processor with a glass lid, fine pins and cables reads the key. On the right, the processor's output tray holds exactly two identical metal memory blocks side by side, the first labelled \"C3\" and the second labelled \"B1\". The keyboard key is the key part."
+			},
+			"light": {
+				"top": "A LIGHT THEME",
+				"bottom": "LIKE PAPER",
+				"scene": "A compact design workbench machine. In the centre, a large tilted drawing tablet with a thin metal frame holds one thick sheet of warm white paper, printed with a simple web page layout of dark bars and one picture block. A precise articulated metal lamp arm above it lights the paper. On the left, three small glass colour sample plates stand in a metal rack. On the right, a small measuring instrument with a lens on a cable points at the paper, and its display is labelled \"4.5:1\". The sheet of paper is the key part."
+			},
+			"mini": {
+				"top": "MINIGAMES",
+				"bottom": "ON A 404 PAGE",
+				"scene": "A compact arcade machine built from open electronics. In the centre, a large flat display in a thin metal frame stands upright and faces the viewer. It shows a simple brick-breaking game: four straight rows of small rectangular bricks at the top, one round ball in the middle and one flat paddle at the bottom. A smaller display on the left shows one long pixel snake with square corners heading for a single square. A smaller display on the right shows a ring of round dots. Short cables join both to a detailed circuit board under the central display, which has a small joystick and two buttons. The ball is the key part."
+			}
+		}
+	},
+	"round8": {
+		"about": "Ivory titles, teal neon and one green detail, no LoRAs (round 8). Full prompts as sent, one per post; the seeds of each version share it. Size is 1344x768 unless given.",
+		"steps": 8,
+		"cfg": 1,
+		"first": {
+			"images": [
+				{
+					"post": "glob",
+					"seed": 1001
+				},
+				{
+					"post": "utf8",
+					"seed": 1001
+				},
+				{
+					"post": "light",
+					"seed": 1001
+				},
+				{
+					"post": "mini",
+					"seed": 1001
+				},
+				{
+					"post": "glob",
+					"seed": 2002
+				},
+				{
+					"post": "utf8",
+					"seed": 2002
+				},
+				{
+					"post": "light",
+					"seed": 2002
+				},
+				{
+					"post": "mini",
+					"seed": 2002
+				}
+			],
+			"prompts": {
+				"glob": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a production line with five connected stations, read from left to right. First, a tall rack holds dozens of thin glass file cards in three rows. Second, a fan of many fine light cables, one from every card, runs into the next station. Third, a precise metal funnel with a star-shaped opening has a plate labelled \"GLOB\". Fourth, a small press with rollers squeezes file cards into a block. Fifth, a clear glass crate is packed so full that cards stick out of its open lid; it has a plate labelled \"BUNDLE\" and stands on a scale with a large round dial, the needle at the far right end. The key part is exactly one single file card, in the middle row of the rack; all the other cards are plain clear glass. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. It stands alone in the middle of the image as one compact group and fills about half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. The key part, and nothing else, is vivid phosphor green, a bright yellowish green, and it glows more strongly than the teal. At the top, one straight horizontal title line reads \"A GLOB IS A LIST\". At the bottom, one straight horizontal title line reads \"YOU SHIP\". Both titles are centred, facing the viewer, the same width as the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ivory-white ceramic that reflects light and does not glow. Their front faces are flat, evenly lit and one solid ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"utf8": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a decoder with five connected stations, read from left to right. First, one large keyboard key with the letter \"ñ\" on its top stands in a metal cradle. Second, a glass lens on a small arm scans the key. Third, a large open processor with a glass lid, fine pins and many tiny chips receives the scan through a ribbon cable. Fourth, a row of sixteen small round lamps in two groups of eight shows a pattern, some on and some off. Fifth, two identical metal memory blocks stand side by side in sockets, the first labelled \"C3\" and the second labelled \"B1\". The key part is the keyboard key. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. It stands alone in the middle of the image as one compact group and fills about half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. The key part, and nothing else, is vivid phosphor green, a bright yellowish green, and it glows more strongly than the teal. At the top, one straight horizontal title line reads \"PLAIN TEXT\". At the bottom, one straight horizontal title line reads \"IS NEVER PLAIN\". Both titles are centred, facing the viewer, the same width as the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ivory-white ceramic that reflects light and does not glow. Their front faces are flat, evenly lit and one solid ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"light": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a design test bench with six connected instruments. In the centre, a tilted drawing tablet with a thin metal frame holds one thick sheet of warm white paper, printed with a simple web page layout of dark bars and one picture block. Above it, a jointed metal lamp arm lights the paper. On the left, a rack holds three large square glass colour samples, and next to it stands a small printer with a roll of paper. On the right, a lens on a jointed arm points at the paper and is connected by a cable to a measuring instrument with a round dial and a display labelled \"4.5:1\". Below the tablet, an open drawer shows a circuit board and rows of small control knobs. The key part is the display of the measuring instrument. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. It stands alone in the middle of the image as one compact group and fills about half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. The key part, and nothing else, is vivid phosphor green, a bright yellowish green, and it glows more strongly than the teal. At the top, one straight horizontal title line reads \"A LIGHT THEME\". At the bottom, one straight horizontal title line reads \"LIKE PAPER\". Both titles are centred, facing the viewer, the same width as the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ivory-white ceramic that reflects light and does not glow. Their front faces are flat, evenly lit and one solid ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"mini": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is an open arcade console with six connected parts. In the centre, one large flat landscape display in a thin metal frame stands upright and faces the viewer. It shows a brick-breaking game that fills the whole screen: five full rows of wide rectangular bricks across the top, one round ball below them and one long flat paddle at the bottom. On the left, a smaller display shows a long snake made of connected squares that turns two corners towards one separate square. On the right, a smaller display shows many dots arranged in a wave. A round selector wheel with an arrow pointer sits under the large display, with cables running to all three displays. In front are a control panel with a joystick and three round buttons, and an open circuit board with chips and a speaker. The key part is the round ball in the brick-breaking game. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. It stands alone in the middle of the image as one compact group and fills about half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. The key part, and nothing else, is vivid phosphor green, a bright yellowish green, and it glows more strongly than the teal. At the top, one straight horizontal title line reads \"MINIGAMES\". At the bottom, one straight horizontal title line reads \"ON A 404 PAGE\". Both titles are centred, facing the viewer, the same width as the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ivory-white ceramic that reflects light and does not glow. Their front faces are flat, evenly lit and one solid ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes."
+			}
+		},
+		"second": {
+			"images": [
+				{
+					"post": "glob",
+					"seed": 1001
+				},
+				{
+					"post": "utf8",
+					"seed": 1001
+				},
+				{
+					"post": "light",
+					"seed": 1001
+				},
+				{
+					"post": "mini",
+					"seed": 1001
+				},
+				{
+					"post": "glob",
+					"seed": 2002
+				},
+				{
+					"post": "utf8",
+					"seed": 2002
+				},
+				{
+					"post": "light",
+					"seed": 2002
+				},
+				{
+					"post": "mini",
+					"seed": 2002
+				}
+			],
+			"prompts": {
+				"glob": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a production line with five connected stations, read from left to right. First, a tall rack holds dozens of thin, plain, colourless glass file cards. One single card in the middle, solid glowing phosphor green, is pulled up halfway out of the rack, above all the others. Second, a fan of many fine light cables, one from every card, runs into the next station. Third, a precise metal funnel with a star-shaped opening has a plate labelled \"GLOB\". Fourth, a small press with rollers squeezes file cards into a block. Fifth, a clear glass crate is packed so full that cards stick out of its open lid; it has a plate labelled \"BUNDLE\" and stands on a scale with a large round dial, the needle at the far right end. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"A GLOB IS A LIST\". At the bottom, one straight horizontal title line reads \"YOU SHIP\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"utf8": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a decoder with five connected stations, read from left to right. First, one large keyboard key made of solid glowing phosphor green plastic, with a black letter \"ñ\" on its top, stands in a metal cradle. Second, a glass lens on a small arm scans the key. Third, a large open processor with a glass lid, fine pins and many tiny chips receives the scan through a ribbon cable. Fourth, sixteen small round white lamps in two groups of eight show a pattern, some on and some off. Fifth, two identical metal memory blocks stand side by side in sockets, the first labelled \"C3\" and the second labelled \"B1\". The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"PLAIN TEXT\". At the bottom, one straight horizontal title line reads \"IS NEVER PLAIN\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"light": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a design test bench with six connected instruments. In the centre, a tilted drawing tablet with a thin metal frame holds one thick sheet of warm white paper, printed with a simple web page layout of dark bars and one picture block. Above it, a jointed metal lamp arm lights the paper. On the left, a rack holds three large square sample plates, one white, one grey and one black, and next to it stands a small printer with a roll of paper. On the right, a lens on a jointed arm points at the paper and is connected by a cable to a large measuring instrument with a round dial and a wide, solid, glowing phosphor green display that shows \"4.5:1\" in black. Below the tablet, an open drawer shows a circuit board and rows of small control knobs. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"A LIGHT THEME\". At the bottom, one straight horizontal title line reads \"LIKE PAPER\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"mini": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is an open arcade console with six connected parts. In the centre, one large flat landscape display in a thin metal frame stands upright and faces the viewer. It shows a brick-breaking game that fills the whole screen: four full rows of wide white rectangular bricks across the top, one large, round, glowing phosphor green ball in the empty middle, and one long flat white paddle at the bottom. On the left, a smaller display shows a long white snake made of connected squares that turns two corners towards one separate square. On the right, a smaller display shows many white dots arranged in a wave. A round selector wheel with an arrow pointer sits under the large display, with cables running to all three displays. In front are a control panel with a joystick and three round buttons, and an open circuit board with chips and a speaker. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"MINIGAMES\". At the bottom, one straight horizontal title line reads \"ON A 404 PAGE\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes."
+			}
+		},
+		"finalSize": {
+			"images": [
+				{
+					"post": "glob",
+					"seed": 2002,
+					"w": 2048,
+					"h": 1152
+				},
+				{
+					"post": "utf8",
+					"seed": 2002,
+					"w": 2048,
+					"h": 1152
+				},
+				{
+					"post": "light",
+					"seed": 1001,
+					"w": 2048,
+					"h": 1152
+				},
+				{
+					"post": "mini",
+					"seed": 2002,
+					"w": 2048,
+					"h": 1152
+				}
+			],
+			"prompts": {
+				"glob": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a production line with five connected stations, read from left to right. First, a tall rack holds dozens of thin, plain, colourless glass file cards. One single thin file card, glowing bright yellowish phosphor green like fresh lime, stands upright alone on top of the rack, held by a small metal clip; every card inside the rack is colourless. Second, a fan of many fine light cables, one from every card, runs into the next station. Third, a precise metal funnel with a star-shaped opening has a plate labelled \"GLOB\". Fourth, a small press with rollers squeezes file cards into a block. Fifth, a clear glass crate is packed so full that cards stick out of its open lid; it has a plate labelled \"BUNDLE\" and stands on a scale with a large round dial, the needle at the far right end. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"A GLOB IS A LIST\". At the bottom, one straight horizontal title line reads \"YOU SHIP\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"utf8": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a decoder with five connected stations, read from left to right. First, one large keyboard key in solid bright yellowish phosphor green plastic, the colour of fresh lime and softly glowing, with a black letter \"ñ\" on its top, stands in a metal cradle. Second, a glass lens on a small arm scans the key. Third, a large open processor with a glass lid, fine pins and many tiny chips receives the scan through a ribbon cable. Fourth, sixteen small round white lamps in two groups of eight show a pattern, some on and some off. Fifth, two identical metal memory blocks stand side by side in sockets, the first labelled \"C3\" and the second labelled \"B1\". The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"PLAIN TEXT\". At the bottom, one straight horizontal title line reads \"IS NEVER PLAIN\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"light": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is a design test bench with six connected instruments. In the centre, a tilted drawing tablet with a thin metal frame holds one thick sheet of warm white paper, printed with a simple web page layout of dark bars and one picture block. Above it, a jointed metal lamp arm lights the paper. On the left, a rack holds three large square sample plates, one white, one grey and one black, and next to it stands a small printer with a roll of paper. On the right, a lens on a jointed arm points at the paper and is connected by a cable to a large measuring instrument with a round dial and a wide display, completely lit in bright yellowish phosphor green, the colour of fresh lime, that shows \"4.5:1\" in black. Below the tablet, an open drawer shows a circuit board and rows of small control knobs. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"A LIGHT THEME\". At the bottom, one straight horizontal title line reads \"LIKE PAPER\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes.",
+				"mini": "A highly detailed, realistic isometric 3D render of precise miniature hardware, seen from a high three-quarter angle, like a premium product photograph. The machine is an open arcade console with six connected parts. In the centre, one large flat landscape display in a thin metal frame stands upright and faces the viewer. It shows a brick-breaking game that fills the whole screen: four full rows of wide white rectangular bricks across the top, one large round ball, glowing bright yellowish phosphor green, the colour of fresh lime, in the empty middle, and one long flat white paddle at the bottom. On the left, a smaller display shows a long white snake made of connected squares that turns two corners towards one separate square. On the right, a smaller display shows many white dots arranged in a wave. A round selector wheel with an arrow pointer sits under the large display, with cables running to all three displays. In front are a control panel with a joystick and three round buttons, and an open circuit board with chips and a speaker. The machine is made of thin layers of graphite grey brushed metal and clear glass, with exposed circuit boards, microchips, fine copper traces, small screws, connectors and neat cables. It is dense with small working parts, and each station has its own clear shape. It has thin sharp edges, realistic materials and crisp reflections. All its parts are packed tightly together in two staggered rows, so the whole group is about as wide as it is tall. It stands alone in the middle of the image and fills a little less than half of the image height. Deep blue-teal neon light runs clearly through the whole machine: thin glowing light strips along the metal edges, glowing cores inside the clear cables, lit edges on the glass and small status lights, with soft teal reflections on the nearby metal and floor. At the top, one straight horizontal title line reads \"MINIGAMES\". At the bottom, one straight horizontal title line reads \"ON A 404 PAGE\". Both titles are centred, facing the viewer, slightly narrower than the machine, complete and in front of everything else. Both lines are level with the top and bottom edges of the image and do not follow the angle of the machine, with a band of empty dark space between each title and the machine. They use bold condensed sans-serif capitals made of thin, sharp, solid physical material. The letters are solid matte ceramic in a warm ivory white, like piano keys, lit by a neutral white studio light, and they do not glow. Their front faces are flat, evenly lit and one solid warm ivory colour, and their sides are dark. The bottom title stands on the floor and casts a soft shadow and a faint reflection. The floor is smooth, near-black and empty, with only a very faint, fine drafting grid that fades into darkness. The background is calm, dark empty space with nothing in it, continuous from edge to edge of the whole wide image. The only words are the two title lines and the short labels named above, each spelled exactly as written. All other surfaces and displays use only simple shapes."
+			}
+		}
+	}
+}

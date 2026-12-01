@@ -3,7 +3,7 @@ title: 'A theme toggle that reveals itself: SVG masks and view transitions'
 date: 2026-10-30
 tags: [css, view-transitions, svg, svelte, dark-mode]
 description: My theme toggle became a sun that turns into a moon, and the new theme now grows out of the button in a circle. An SVG mask, one number token, and the View Transition API.
-cover: A switch with a moon and a sun.
+cover: Machine with a sun and the moon
 ---
 
 My [theme toggle](./2026-10-29-dark-mode) worked, but it was a plain button that said "Dark theme". I wanted something with more personality, and I loved the one on [Adam Argyle's site](https://nerdy.dev): a sun that turns into a moon, and the new theme spreading out of the button in a circle. This post covers how I rebuilt it in Svelte, in two parts: the icon and the reveal.

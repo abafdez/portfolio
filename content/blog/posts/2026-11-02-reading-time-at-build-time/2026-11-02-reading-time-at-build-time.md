@@ -3,7 +3,7 @@ title: Reading time, counted once while the site builds
 date: 2026-11-02
 tags: [sveltekit, vite, content]
 description: Where to compute a post's reading time in SvelteKit, and why the answer is "where the text already is".
-cover: A clock and a document.
+cover: Machine with a clock
 ---
 
 Every post and Devlog entry on my site now says how long it takes to read: `· 6 min read`, next to the date. The code is one small function. The interesting part was where to put it.

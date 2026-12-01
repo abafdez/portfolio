@@ -3,7 +3,7 @@ title: Markdown pages with mdsvex, and a lesson in Vite plugin order
 date: 2026-10-31
 tags: [sveltekit, mdsvex, markdown, vite]
 description: Turning a folder of markdown files into prerendered SvelteKit pages with mdsvex, why the usual preprocess setup broke on my own posts, and how Vite really orders plugins.
-cover: A markdown file turning into a Svelte component.
+cover: Printing machine
 ---
 
 The Devlog and this blog are folders of markdown files. Until now the site only read their frontmatter, to list the latest ones on the home page. This post renders the bodies too: every file in `content/bitacora/` becomes its own prerendered page, and adding a file is the only step to publish one.

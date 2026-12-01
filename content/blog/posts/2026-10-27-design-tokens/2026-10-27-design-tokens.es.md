@@ -1,7 +1,7 @@
 ---
 title: 'Design tokens: dales un trabajo a tus colores'
 description: Por qué mis componentes usan --text-1 en vez de --gray-8, y cómo un pequeño tokens.css convirtió el modo oscuro en un cambio de un solo archivo.
-cover: Elementos de design tokens sobre un engranaje.
+cover: Maquina con multiples entradas
 reviewed: false
 ---
 

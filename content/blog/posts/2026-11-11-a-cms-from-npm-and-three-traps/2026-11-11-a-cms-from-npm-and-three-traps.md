@@ -3,6 +3,7 @@ title: My CMS from npm, and three traps on the way
 date: 2026-11-11
 tags: [cms, vite, svelte, react]
 description: 'Importing Sveltia CMS from npm instead of serving its files made my setup half the size. On the way: a deadlock with no error, a bundler that lost the fonts, and a React effect that returned the wrong thing.'
+cover: Machine with multiple stages
 ---
 
 My site's CMS, [Sveltia](https://sveltiacms.app/en/docs), runs only in development, at `/admin`. Until this week, a small Vite plugin of mine served everything it needed: an HTML page, the CMS's configuration, and Sveltia's own build, file by file, straight out of `node_modules`. The CMS code lived in a `cms/` folder next to `src/`, and Vite had to be told it was allowed to serve that folder.

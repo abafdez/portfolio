@@ -67,6 +67,17 @@ export const en = {
 	codeCopy: () => 'copy',
 	codeCopied: () => 'copied',
 	codeCopyFailed: () => "couldn't copy",
+	imageSliderLabel: () => 'How much of image A to show',
+	imageSliderValue: (percent: number) => `${percent}% A, ${100 - percent}% B`,
+	imagePickerSlot: () => 'Change',
+	imagePickerPool: (slot: string) => `Choose image ${slot}`,
+	imagePickerSwap: () => 'Swap A and B',
+	themeDemoTheme: () => 'Theme',
+	themeDemoView: () => 'Show',
+	themeDemoResult: () => 'Themed cover',
+	themeDemoCover: () => 'Original cover',
+	themeDemoNeon: () => 'Neon mask',
+	themeDemoDetail: () => 'Detail mask',
 	// A live demo in a post (markdown/Pre.svelte): the region's name and the button that
 	// loads a demo that only runs in the browser.
 	demoLabel: () => 'Live demo',

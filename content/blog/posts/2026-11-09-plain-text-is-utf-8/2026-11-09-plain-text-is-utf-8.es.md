@@ -1,6 +1,7 @@
 ---
 title: 'El texto plano nunca es plano: UTF-8 en un artículo'
 description: Caracteres, puntos de código y bytes son tres cosas distintas. Cómo UTF-8 convierte unos en otros, por qué "ñ" a veces aparece como "Ã±", y qué significa para HTML, CSS y JavaScript.
+cover: Maquina con la letra ñ
 reviewed: false
 ---
 

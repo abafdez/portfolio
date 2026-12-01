@@ -3,7 +3,7 @@ title: A form that remembers, with a $state class and localStorage
 date: 2026-11-03
 tags: [svelte, forms, local-storage]
 description: My CV builder keeps what I type in the browser, never on a server. One $state object, an $effect to save it, and a select that taught me events don't always arrive in the order I think.
-cover: A curriculum with arrows to forms.
+cover: Machine for input
 ---
 
 I'm building a tool on this site that makes a CV for each kind of job I apply for. The skills come from the site's own data. The personal part (name, phone, email, where I live, a short letter) can't go in the repo or the build: this is a public site. So it's typed into a form and stays in the browser, in `localStorage`.

@@ -27,6 +27,7 @@
 		"data:symbols": "node scripts/symbols.ts",
 		"data:cursor-gif": "node scripts/cursor-gif.ts",
 		"content:format": "node scripts/content-format.ts",
+		"covers": "node scripts/covers/covers.ts",
 		"image-cache:link": "node scripts/image-cache-link.ts",
 		"image-cache:tidy": "node scripts/image-cache-tidy.ts"
 	},

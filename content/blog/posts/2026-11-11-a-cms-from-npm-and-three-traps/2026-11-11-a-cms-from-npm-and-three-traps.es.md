@@ -1,6 +1,7 @@
 ---
 title: Mi CMS desde npm, y tres trampas por el camino
 description: Importar Sveltia CMS desde npm en lugar de servir sus archivos dejó mi configuración en la mitad. Por el camino, un bloqueo sin ningún error, un empaquetador que perdió las fuentes y un efecto de React que devolvía lo que no debía.
+cover: Maquina con multiples estaciones
 reviewed: false
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 'Caché entre ejecuciones de GitHub Actions: dónde vive y cuánto dura'
 description: 'Mi build vuelve a procesar todas las imágenes en cada ejecución. Cómo guarda actions/cache el trabajo entre ejecuciones: dónde se almacena, cuándo desaparece, qué ramas pueden verlo y una clave que solo rehace las imágenes nuevas.'
-cover: Una caja de caché brillante entre un cronómetro y los artefactos del build, con la etiqueta cache hit.
+cover: Maquina apiladora
 reviewed: false
 ---
 
