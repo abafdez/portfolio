@@ -2,7 +2,7 @@
 
 The posts planned for `/homelab`, in reading order. Each one stands on its own. They go in `content/homelab/`; read its README first (**this repo is public, drafts included**). Add only what's safe to publish today: no real addresses, names or domains, and nothing about pending work.
 
-**All 13 were written on 2026-11-29** (English and Spanish, `draft: true`, no covers); each can be published on its own. A post's date is the day the work was done.
+**All 13 were written on 2026-11-29** (English and Spanish, `draft: true`; their cover scenes were written on 2026-12-01); each can be published on its own. A post's date is the day the work was done.
 
 ## Network
 
