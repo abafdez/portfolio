@@ -1,7 +1,7 @@
 ---
 title: Maquetación adaptable (casi) sin media queries
 description: Rejillas de tarjetas que eligen su número de columnas, una portada que se adapta a su contenedor en vez de a la pantalla y una cabecera que se reorganiza con áreas de grid.
-cover: Elementos que cambian de tamaño.
+cover: Maquina que elige diferentes tamaños
 reviewed: false
 ---
 

@@ -3,6 +3,7 @@ title: Markdown drawn by my own Svelte components
 date: 2026-11-11
 tags: [markdown, svelte, sveltekit, performance]
 description: I replaced mdsvex with svelte-markdown. Posts are rendered on the server by my own components, the CMS preview mounts the same ones, and every page got lighter.
+cover: Print press
 ---
 
 My posts are markdown files. Until now, [mdsvex](./2026-10-31-markdown-with-mdsvex) turned each one into a Svelte component at build time, and a stack of plugins around it added what my site needs: callouts, code-block components, Shiki, linked headings, optimised images. It worked, but it had grown hacks: a Vite plugin to run before enhanced-img, a rewrite of the Svelte 4 syntax mdsvex still writes, regexes over its HTML for images, and a second, slightly different pipeline for my CMS's preview.

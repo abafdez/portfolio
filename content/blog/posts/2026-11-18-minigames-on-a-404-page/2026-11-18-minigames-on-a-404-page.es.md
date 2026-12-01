@@ -1,6 +1,7 @@
 ---
 title: Minijuegos en una página 404
 description: Mi página 404 elige ahora al azar uno de cuatro juguetes, Breakout, Snake, una onda ASCII y puntos sueltos, todos hechos con el propio 404. Cómo funciona en GitHub Pages y por qué las reglas de los juegos no tienen canvas.
+cover: Fila de maquinas recreativas
 reviewed: false
 ---
 

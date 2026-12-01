@@ -3,7 +3,7 @@ title: Linkable headings in markdown, and a build that checks them
 date: 2026-11-06
 tags: [markdown, accessibility, sveltekit]
 description: Two rehype plugins give every heading in my posts an id and a link to itself. Why I wrap the heading instead of adding a "#" link, and how SvelteKit fails the build on a broken one.
-cover: A heading with a hash sign and an anchor linking to a list of sections.
+cover: Machine with chain links
 ---
 
 I wanted to link to a section of a post: "see the part about the base path", straight to it. That needs an `id` on the heading, and my markdown headings had none. `## The base path` became a plain `<h2>The base path</h2>`.

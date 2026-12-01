@@ -3,6 +3,7 @@ title: Code colours as classes, not inline styles
 date: 2026-11-26
 tags: [css, markdown, design-tokens, performance]
 description: My code blocks used to carry a style attribute on every word, written by Shiki from a theme file. Now twinkleplop gives each token a class and the site's CSS colours it. I compared the two builds character by character before keeping it.
+cover: Machine converting colours
 ---
 
 My posts have a lot of code, and every block was coloured by [Shiki](https://shiki.style) at build time. It worked well, but it had two habits I never liked. It wrote the colour on every single token, as `style="color:var(--code-keyword)"`, so the colours lived in the HTML instead of in the CSS. And it loaded its languages asynchronously, so before a post could be drawn, something had to collect the languages it used and wait for them.

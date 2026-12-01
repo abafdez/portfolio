@@ -3,6 +3,7 @@ title: Live demos in my posts, and a sandbox to preview them
 date: 2026-11-27
 tags: [mdsvex, svelte, cms, security]
 description: "A code block in my posts can now run: the page shows what the code makes above the code itself. In the CMS, where my GitHub token lives, the same demo runs in a sandboxed frame that can't reach it."
+cover: Machines connected to a sand box.
 ---
 
 The reason I moved my posts to [mdsvex](https://mdsvex.pngwn.at) was this: a post about a component should be able to show the component, working, next to its code. mdsvex calls it [code that runs](https://mdsvex.pngwn.at/docs/reference/code-that-runs). Write `run` after the language of a code block, and the block is shown as code and is also a module the page imports.

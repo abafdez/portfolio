@@ -3,6 +3,7 @@ title: Least privilege for a GitHub Pages workflow
 date: 2026-11-18
 tags: [ci, security, github]
 description: My build job could push to main, and it runs code from hundreds of packages. Splitting the one job that writes from the ones that build, pinning actions to commits, and a faster smoke test on the runner's own Chrome.
+cover: Security machine
 ---
 
 My deploy workflow commits one thing back to the repo: the cache of encoded images, so the next build doesn't encode them again. To do that, the whole build job had `contents: write`, and `actions/checkout` left the token in `.git/config`.

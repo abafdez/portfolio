@@ -3,7 +3,7 @@ title: 'Cards that become the page: shared-element view transitions in SvelteKit
 date: 2026-11-08
 tags: [view-transitions, sveltekit, css, animation]
 description: Click a post card and its title, picture, date and tags fly into their places on the post. How view-transition-name pairs two elements across a navigation, and the four things that made it look right.
-cover: A grid of cards with one lifting out and growing into a full article.
+cover: Machine
 ---
 
 Until now, opening a post from my blog list was a fade: the list went, the post came. Now the card you click turns into the page. Its title grows into the post's heading, its thumbnail into the cover, and the date, description and tags slide to where the post has them, while the other cards drop away. Back plays it in reverse.

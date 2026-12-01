@@ -1,6 +1,7 @@
 ---
 title: Una vista previa del CMS hecha con mi propio build
 description: Mi CMS mostraba la vista previa de algo que no era mi sitio. Cuatro intentos después, dibuja el post con los mismos componentes de Svelte que la página, en el navegador, mientras escribo.
+cover: Consolas
 reviewed: false
 ---
 

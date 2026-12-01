@@ -3,6 +3,7 @@ title: Components in my posts, written as directives
 date: 2026-11-27
 tags: [markdown, mdsvex, svelte, components]
 description: "Since my posts are Svelte components, they can hold components too. I write them as directives: a colon, a name and some brackets, no HTML. Keycaps, a section you open, two things side by side, steps, tabs and a table of contents, each one a few lines of Svelte and drawn in the site's own look."
+cover: Machines as components
 ---
 
 My posts are compiled by [mdsvex](https://mdsvex.pngwn.at), so each one is a Svelte component. That was the reason to move back to it: a component can hold other components. The question was how to write them in markdown without writing HTML, which my build refuses in a post.

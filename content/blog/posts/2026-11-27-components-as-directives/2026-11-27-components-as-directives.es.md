@@ -1,6 +1,7 @@
 ---
 title: Componentes en mis artículos, escritos como directivas
 description: 'Como mis artículos son componentes de Svelte, también pueden contener componentes. Los escribo como directivas: dos puntos, un nombre y unos corchetes, sin HTML. Teclas, una sección que se abre, dos cosas lado a lado, pasos, pestañas y un índice, cada uno con unas pocas líneas de Svelte y dibujado con el aspecto del propio sitio.'
+cover: Maquinas como componentes
 reviewed: false
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Open Props en SvelteKit solo con las variables que usas
 description: Cómo configuré Open Props con postcss-jit-props en un proyecto con SvelteKit 3. La configuración va en vite.config.ts, y explico por qué CSS necesita un plugin para hacer tree-shaking.
-cover: Un árbol de dependencias
+cover: Maquina de laboratorio
 reviewed: false
 ---
 

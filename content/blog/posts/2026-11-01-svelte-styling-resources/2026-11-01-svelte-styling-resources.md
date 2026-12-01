@@ -3,7 +3,7 @@ title: 'Learning Svelte styling: the resources I am using'
 date: 2026-11-01
 tags: [svelte, css, resources]
 description: Where to learn how Svelte styles components, from the official tutorial to videos, plus the playground experiments that finally made scoped styles click for me.
-cover: The Svelte logo surrounded by CSS snippets, design tokens and a paintbrush.
+cover: Styling machine
 ---
 
 Svelte's scoped styles confused me for a while. Why did a rule in my page not reach a component inside it? Why did a rule for something I passed into a card still apply? I wrote down [how scoping works](./2026-11-01-svelte-scoped-styles), and this is the list of what I'm using to learn it properly.

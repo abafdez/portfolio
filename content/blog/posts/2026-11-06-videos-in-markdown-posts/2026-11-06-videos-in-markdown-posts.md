@@ -3,7 +3,7 @@ title: Videos in markdown posts, and why not a GIF
 date: 2026-11-06
 tags: [markdown, video, performance, accessibility]
 description: 'Short screen recordings next to a post: why not a GIF, how the build finds the files, and the attributes that keep a video from jumping or autoplaying.'
-cover: A video player on a screen, with markdown code and MP4 and WebM files.
+cover: Filming machine
 ---
 
 Some things are easier to show than to describe: a page that jumps while it loads, a button that animates. I wanted short screen recordings in my posts, next to the markdown like my images.

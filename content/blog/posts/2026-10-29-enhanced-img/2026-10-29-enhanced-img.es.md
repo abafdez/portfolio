@@ -1,7 +1,7 @@
 ---
 title: Imágenes adaptables con @sveltejs/enhanced-img
 description: La foto de la portada en AVIF, WebP y JPEG a dos densidades, sin saltos de maquetación, a partir de un solo import.
-cover: El flujo de trabajo de una función que procesa imágenes.
+cover: Maquina de agrandado de imagenes
 reviewed: false
 ---
 

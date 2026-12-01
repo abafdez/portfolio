@@ -3,6 +3,7 @@ title: Minigames on a 404 page
 date: 2026-11-18
 tags: [games, canvas, svelte, accessibility]
 description: My 404 page now picks one of four toys at random, Breakout, Snake, an ASCII wave and loose dots, all made of the 404 itself. How it works on GitHub Pages, and why the game rules have no canvas in them.
+cover: Row of arcade machines
 ---
 
 A 404 page is a dead end, so I wanted mine to be a nice one to hit. Sites like [404s.design](https://404s.design/) collect pages where the error itself is the toy. Mine now shows the status, the address you asked for, links to every section, and one of four variants at random:

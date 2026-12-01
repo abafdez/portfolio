@@ -3,7 +3,7 @@ title: Callouts that read well everywhere
 date: 2026-11-07
 tags: [markdown, accessibility, sveltekit]
 description: GitHub and Obsidian both draw "> [!note]" as a callout box. A small rehype plugin makes my site draw it too, and it's still a plain blockquote anywhere else.
-cover: Markdown callout syntax turning into note, warning and tip boxes.
+cover: Machine with a highlighted icon
 ---
 
 I wanted boxes in my posts: a tip, a warning, a "careful, this breaks on GitHub Pages". There are two ways to get them, and only one of them still reads well when the markdown isn't on my site.

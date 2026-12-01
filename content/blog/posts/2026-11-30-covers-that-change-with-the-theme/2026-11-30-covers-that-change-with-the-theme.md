@@ -1,6 +1,5 @@
 ---
 title: Covers that change with your theme
-draft: true
 date: 2026-11-30
 tags: [css, images, color, svelte, design-tokens]
 description: My site has seven colour themes, but a cover is one image. An AI model paints the light in two colours I never show, a script turns them into masks, and CSS recolours it to match the theme.

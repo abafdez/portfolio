@@ -3,7 +3,7 @@ title: Brand-colored icons at my theme's lightness
 date: 2026-11-03
 tags: [css, oklch, icons, design-tokens]
 description: Every logo on my about page keeps its brand's hue but takes its lightness from the theme, with a little OKLab math and CSS relative colors.
-cover: Colourful app tiles connected around a central logo.
+cover: Coloring machine
 ---
 
 My about page lists what I work with, and each skill has its logo: Svelte, Laravel, PostgreSQL, GitHub. Logos in their brand colors look great, until you switch themes. GitHub's logo is black, so it disappears on my dark theme. JavaScript's is yellow, so it's barely there on the light one. Brand colors were picked for the brand's own background, not mine.

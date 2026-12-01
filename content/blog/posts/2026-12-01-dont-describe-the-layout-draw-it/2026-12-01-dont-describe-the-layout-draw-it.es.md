@@ -1,6 +1,7 @@
 ---
 title: No describas la composición, dibújala
 description: Mis portadas hechas con IA no cabían en las tarjetas del blog, por mucho que cambiara el prompt. Darle al modelo un boceto borroso como punto de partida arregló los títulos sin cambiar el estilo.
+cover: Maquina comparadora
 reviewed: false
 ---
 

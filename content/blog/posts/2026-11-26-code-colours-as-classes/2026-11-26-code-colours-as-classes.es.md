@@ -1,6 +1,7 @@
 ---
 title: Los colores del código como clases, no como estilos en línea
 description: Mis bloques de código llevaban un atributo style en cada palabra, escrito por Shiki a partir de un archivo de tema. Ahora twinkleplop da a cada token una clase y el CSS del sitio lo colorea. Comparé las dos versiones carácter a carácter antes de quedármelo.
+cover: Una maquina convirtiendo colores
 reviewed: false
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: Mi modelo de imágenes ya podía escribir texto alternativo
 description: Escribir el texto alternativo en dos idiomas era lo más lento de hacer mis portadas. El codificador de texto del modelo ya podía hacerlo en mi PC, siempre que yo revise cada respuesta.
+cover: Imprenta
 reviewed: false
 ---
 

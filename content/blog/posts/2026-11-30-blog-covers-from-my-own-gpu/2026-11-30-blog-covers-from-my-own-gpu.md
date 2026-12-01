@@ -1,9 +1,9 @@
 ---
 title: Blog covers from my own GPU, compared with a slider
-draft: true
 date: 2026-11-30
 tags: [images, svelte, components, accessibility]
 description: 24 of my posts had no cover, so I spent a day testing Krea 2 on my own PC. What each prompt change and LoRA did, where the memory went, and the two components I built to compare the images.
+cover: A rig of machines for image generation
 ---
 
 24 of my published posts had no cover. The older ones came from an online AI service, and I wanted to make the rest on my own PC: same style, no copying and pasting, and one day a single command that does them all.

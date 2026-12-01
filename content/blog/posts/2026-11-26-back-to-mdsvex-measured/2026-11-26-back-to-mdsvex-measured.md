@@ -3,6 +3,7 @@ title: Back to mdsvex, and this time I measured first
 date: 2026-11-26
 tags: [markdown, mdsvex, sveltekit, testing]
 description: Two weeks after leaving mdsvex for svelte-markdown, mdsvex 1.0 came out and I moved back. I only switched once every blog and Devlog page, in both languages, matched the old build block by block. Here's what changed, and the two things a compiled post forced me to rethink.
+cover: Machine
 ---
 
 On 2026-11-11 I [replaced mdsvex with svelte-markdown](/blog/2026-11-11-markdown-drawn-by-my-own-components): mdsvex 0.12 clashed with enhanced-img, shipped more JavaScript per post, and I wanted the markdown drawn by my own components. A week later mdsvex 1.0 came out, a rewrite with its own parser, its own highlighter and a plugin system. The reason to look again wasn't any of the old problems. It was that I want **components and live demos in my posts**, and svelte-markdown can't give me that: it draws markdown, it doesn't compile it.

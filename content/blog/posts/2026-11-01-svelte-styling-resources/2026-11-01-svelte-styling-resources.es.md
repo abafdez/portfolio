@@ -1,7 +1,7 @@
 ---
 title: 'Aprender los estilos de Svelte: los recursos que estoy usando'
 description: Dónde aprender cómo da estilo Svelte a los componentes, del tutorial oficial a los vídeos, más los experimentos en el playground con los que por fin entendí el ámbito de los estilos.
-cover: El logo de Svelte rodeado de fragmentos de CSS, tokens de diseño y un pincel.
+cover: Maquina de estilizado
 reviewed: false
 ---
 

@@ -3,7 +3,7 @@ title: 'A smoke test: does every page still load?'
 date: 2026-11-06
 tags: [testing, playwright, ci]
 description: One Playwright test that clicks every link in my site's nav, and why it checks for errors a build can't see.
-cover: A server and a laptop with smoke rising from a chip, and a passing check.
+cover: Testing machine
 ---
 
 My unit tests check small functions. They can't tell me whether the site works: whether a page loads, whether its JavaScript starts, whether a link goes where it should. For that, something has to open the site in a browser and click around, like I do before every merge. That's an **end-to-end test**: it tests the whole thing, from one end to the other.

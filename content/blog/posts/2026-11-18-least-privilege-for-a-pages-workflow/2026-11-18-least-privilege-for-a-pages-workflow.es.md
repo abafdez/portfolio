@@ -1,6 +1,7 @@
 ---
 title: Mínimo privilegio para un workflow de GitHub Pages
 description: Mi job de build podía hacer push a main, y ejecuta código de cientos de paquetes. Separar el único job que escribe de los que compilan, fijar las actions a commits y un test de humo más rápido con el Chrome del propio runner.
+cover: Maquina de seguridad
 reviewed: false
 ---
 

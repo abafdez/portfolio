@@ -1,9 +1,9 @@
 ---
 title: My image model could already write alt text
-draft: true
 date: 2026-11-30
 tags: [ai, accessibility, tooling]
 description: Writing alt text in two languages was the slowest part of making my covers. The image model's text encoder could already do it on my PC, as long as I check every answer.
+cover: Printing machine
 ---
 
 I make my blog covers on my own PC with an image model called Krea 2, and choose them in [a small page I built](./2026-11-30-a-small-tool-only-i-can-open). Choosing is quick. What slowed me down was the alt text: every cover needs it in English and Spanish. After dozens of covers, I was writing things like "Machine with buttons". That's true, but it doesn't help anyone who can't see the picture.

@@ -3,7 +3,7 @@ title: Responsive layouts with (almost) no media queries
 date: 2026-10-29
 tags: [css, grid, container-queries, responsive]
 description: Card grids that pick their own column count, a hero that adapts to its container instead of the screen, and a header that rearranges itself with grid areas.
-cover: Elements resizing.
+cover: Machine that selects different sizes
 ---
 
 My portfolio's home page has to work from a 320px phone to a wide desktop. I ended up with a single media query in the whole page. Here's how.

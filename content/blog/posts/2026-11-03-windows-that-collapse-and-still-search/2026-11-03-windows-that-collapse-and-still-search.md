@@ -3,7 +3,7 @@ title: Windows that collapse, open as you read, and still show up in Ctrl+F
 date: 2026-11-03
 tags: [svelte, accessibility, html, css]
 description: A collapsible section that works without JS, opens by itself as you scroll, respects what you chose, and doesn't hide its content from find in page.
-cover: A stack of windows folding down, with a finger tapping the top one.
+cover: Magnifying glass looking at frames
 ---
 
 My about page groups my skills into terminal windows, ten of them, about ninety skills in all. That's a long page, so I made the windows collapse, Mac style: collapsed, a window keeps its name, a line about it, a few skills as chips, and its icons in the title bar.

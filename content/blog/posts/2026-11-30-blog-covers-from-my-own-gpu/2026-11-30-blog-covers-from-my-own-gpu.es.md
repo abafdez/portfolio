@@ -1,6 +1,7 @@
 ---
 title: Portadas hechas en mi propia GPU, comparadas con un deslizador
 description: 24 de mis artículos no tenían portada, así que pasé un día probando Krea 2 en mi ordenador. Qué hizo cada cambio de prompt y cada LoRA, adónde fue la memoria y los dos componentes que hice para comparar las imágenes.
+cover: Maquinas para generación de imágenes
 reviewed: false
 ---
 

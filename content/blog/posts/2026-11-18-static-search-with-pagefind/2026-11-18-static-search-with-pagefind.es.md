@@ -1,6 +1,7 @@
 ---
 title: Búsqueda estática con Pagefind, y resultados que vuelan a la página
 description: Búsqueda en un sitio estático sin servidor, en dos idiomas, desde un botón en la cabecera. Después las animaciones, y la trampa de transformar un resultado en una página mientras la caja de búsqueda sigue en pantalla.
+cover: Maquina buscando en un archivador de documentos
 reviewed: false
 ---
 

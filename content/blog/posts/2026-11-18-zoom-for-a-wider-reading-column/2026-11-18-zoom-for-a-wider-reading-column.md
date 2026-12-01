@@ -3,6 +3,7 @@ title: Zoom for a wider reading column, and a text size control
 date: 2026-11-18
 tags: [css, accessibility, layout, fonts]
 description: Full screen on a big monitor, my pages were a narrow strip. Wider pages, a reading column that keeps 80 characters a line but grows, a text size control that's restored before the first paint, and one font fewer.
+cover: Screen whit dials
 ---
 
 On a laptop my pages looked right. Full screen on a big monitor they were a narrow strip with wide empty margins: every page was capped at 70rem, 1120 pixels.

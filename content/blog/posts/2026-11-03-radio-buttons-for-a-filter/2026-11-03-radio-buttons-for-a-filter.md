@@ -3,7 +3,7 @@ title: Radio buttons for a filter, styled with :has()
 date: 2026-11-03
 tags: [svelte, css, accessibility]
 description: My about page now filters skills by the kind of job I'm applying for. One choice at a time means radio buttons, and :has() lets me style them without giving up what the browser does for free.
-cover: Cards passing through a filter, with radio buttons for category and date.
+cover: Machine with buttons
 ---
 
 I apply for different kinds of jobs: web development, IT support, mainframe. My about page lists every skill I have, and for a support job, half of them are noise. So the page got a filter: `/about?profile=support` shows only the skills that matter for support, and that's a link I can send.

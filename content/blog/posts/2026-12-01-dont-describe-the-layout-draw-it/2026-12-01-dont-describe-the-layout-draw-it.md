@@ -1,9 +1,9 @@
 ---
 title: Don't describe the layout, draw it
-draft: true
 date: 2026-12-01
 tags: [ai, design, tooling]
 description: My AI-generated covers wouldn't fit my blog cards, however I worded the prompt. Giving the model a blurry sketch to start from fixed the titles without changing the style.
+cover: comparation machine
 ---
 
 My blog covers are 16:9, but their cards only show **the square in the middle**. I make the covers with an image model called Krea 2, so each one needs its title and machine in the middle, with empty space on both sides.

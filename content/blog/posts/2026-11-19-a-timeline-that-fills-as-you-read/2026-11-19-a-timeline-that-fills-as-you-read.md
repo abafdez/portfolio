@@ -3,6 +3,7 @@ title: A timeline that fills as you read
 date: 2026-11-19
 tags: [css, animation, scroll-driven-animations]
 description: 'Three scroll-driven animations on my Devlog timeline, no JavaScript: a line that fills as the middle of the screen passes it, entries that wipe in, dots that pop. And the one inset trick that makes the line follow your reading.'
+cover: Machine with tubes filling
 ---
 
 My Devlog is a timeline: entries grouped by phase, with a line down the side and a dot for each entry. It was static. Now it moves with your reading, and all of it is CSS: scroll-driven animations, where an animation's progress follows a scroll position instead of a clock.

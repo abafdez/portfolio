@@ -3,7 +3,7 @@ title: Responsive images with @sveltejs/enhanced-img
 date: 2026-10-29
 tags: [images, sveltekit, performance]
 description: My hero photo in AVIF, WebP and JPEG at two densities, with no layout shift, from a single import.
-cover: Workflow of an image processing function.
+cover: Enlarging picture machine
 ---
 
 My portfolio's hero has a photo. I wanted it self-hosted (no hot-linking my GitHub avatar), in modern formats, and without the page jumping when it loads.

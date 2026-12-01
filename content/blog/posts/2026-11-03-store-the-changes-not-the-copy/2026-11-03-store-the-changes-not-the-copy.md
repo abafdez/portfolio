@@ -3,7 +3,7 @@ title: Store the changes, not the copy
 date: 2026-11-03
 tags: [svelte, local-storage]
 description: My CV builder lets me edit the skills for each job profile. Saving my changes to the list, instead of a copy of it, kept the site's data in charge, and one ??= taught me about Svelte's proxies.
-cover: A broken form being repaired, wired to client-side storage and sync.
+cover: Copying machine
 ---
 
 My CV builder takes its skills from my site's data, a YAML file. For a real application I want to change them: leave one out of the mainframe CV, word another differently, add one that isn't on the site. Those edits are mine, so they live in the browser, like the rest of the form.

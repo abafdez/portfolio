@@ -3,7 +3,7 @@ title: 'Pages that jump: fixing layout shift on a static site'
 date: 2026-11-06
 tags: [performance, lighthouse, fonts, svelte]
 description: Three of my pages scored under 90 in Lighthouse for one reason, content moving after it appears. Two causes, web fonts and content added by JavaScript, and how I fixed each.
-cover: Diagram representing layout shift.
+cover: Press machine
 ---
 
 You start reading, or reach for a link, and the page jumps. That's a **layout shift**, and Lighthouse measures it as **CLS**, Cumulative Layout Shift: how much visible content moved, and how far. Under 0.1 is good.

@@ -1,9 +1,9 @@
 ---
 title: A small tool only I can open
-draft: true
 date: 2026-11-30
 tags: [vite, svelte, security, testing]
 description: I had more than 200 cover drafts to choose from, so I built a page to pick them. It's a Vite plugin that only runs in development, uses the same code as my commands, and turns away requests from other sites.
+cover: Toolbox
 ---
 
 I can make [covers that follow my site's theme](./2026-11-30-covers-that-change-with-the-theme) with two commands, one to make drafts and one to use my favourite. It works, but choosing was slow. I had more than 200 drafts in dozens of folders, and they're magenta and lime until I use one. I couldn't see a draft the way my readers would.

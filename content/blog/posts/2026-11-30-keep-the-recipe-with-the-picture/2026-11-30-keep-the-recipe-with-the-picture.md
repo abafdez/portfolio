@@ -1,9 +1,9 @@
 ---
 title: Keep the recipe with the picture
-draft: true
 date: 2026-11-30
 tags: [content, git, ai, tooling]
 description: My cover tool kept its data in a hidden folder that Git ignored. Now each AI-generated cover has its prompt, credits and original next to it, and none of them are published.
+cover: Printing machine
 ---
 
 When I'd finished choosing most of my covers in [my cover picker](./2026-11-30-a-small-tool-only-i-can-open), I asked a simple question: what do I do with its folder now? It had 434 MB of drafts, a list of posts to try again, and a file that recorded which draft each cover came from. Git ignored all of it, so **the only record of how my covers were made was on one computer**.

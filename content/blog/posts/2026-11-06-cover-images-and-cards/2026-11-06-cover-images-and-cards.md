@@ -3,7 +3,7 @@ title: 'One cover image, four jobs: cards, posts and link previews'
 date: 2026-11-06
 tags: [images, components, seo, accessibility]
 description: How one cover.png next to a post becomes a card thumbnail, the post's hero, and its link preview, with the right sizes, the right alt text and one clickable card.
-cover: A hand placing an image onto a blog post card, with thumbnails around it.
+cover: Multiple pictures on a machine
 ---
 
 Once my posts could have images, the list of posts looked bare: every card was a box of text. So each post can now have a **cover image**, and that one file does four jobs:

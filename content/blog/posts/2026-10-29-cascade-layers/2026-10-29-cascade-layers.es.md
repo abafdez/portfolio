@@ -1,7 +1,7 @@
 ---
 title: 'Cascade layers: deja de pelearte con la especificidad'
 description: Cómo @layer me deja decidir una sola vez qué estilos globales ganan, y por qué los estilos de mis componentes Svelte les ganan a todos sin esfuerzo extra.
-cover: Capas de CSS apiladas.
+cover: Maquina con multiples capas
 reviewed: false
 ---
 

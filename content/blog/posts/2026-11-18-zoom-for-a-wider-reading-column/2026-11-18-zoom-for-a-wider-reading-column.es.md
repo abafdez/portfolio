@@ -1,6 +1,7 @@
 ---
 title: Zoom para una columna de lectura más ancha, y un control de tamaño de texto
 description: A pantalla completa en un monitor grande, mis páginas eran una franja estrecha. Páginas más anchas, una columna de lectura que mantiene 80 caracteres por línea pero crece, un control de tamaño de texto que se recupera antes del primer pintado y una fuente menos.
+cover: Pantalla con controles
 reviewed: false
 ---
 

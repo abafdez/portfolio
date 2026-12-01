@@ -1,6 +1,7 @@
 ---
 title: Guarda la receta junto a la imagen
 description: Mi herramienta de portadas guardaba sus datos en una carpeta oculta que Git ignoraba. Ahora cada portada hecha con IA tiene al lado su prompt, sus créditos y su original, y nada de eso se publica.
+cover: Imprenta
 reviewed: false
 ---
 

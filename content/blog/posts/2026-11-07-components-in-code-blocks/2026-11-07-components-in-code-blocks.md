@@ -3,7 +3,7 @@ title: Components in code blocks
 date: 2026-11-07
 tags: [markdown, sveltekit, video]
 description: A code block whose language is a component name, with YAML inside, becomes that component on my site. Everywhere else it's a readable block of YAML. And the build checks every field.
-cover: A code block with a component tag flowing through a cube into a chart preview.
+cover: Machine line
 ---
 
 My posts needed a video, and markdown has no syntax for one. I could write the HTML, and I did for a while, but six attributes and two `<source>`s in the middle of my prose read badly in Obsidian and on GitHub. So now a video looks like this:

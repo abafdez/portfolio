@@ -1,6 +1,7 @@
 ---
 title: Un panel de "contrátame" con cinco estilos
 description: 'Mi pie de página abre ahora un panel sobre mí y cómo contratarme, con una tarjeta arriba que cambia de estilo cada vez: una terminal, un foco, una tarjeta de visita, una tarjeta de "disponible" y un carné en 3D. Cómo funciona cada uno y cómo mantener cinco efectos tranquilos.'
+cover: Pila de perfiles
 reviewed: false
 ---
 

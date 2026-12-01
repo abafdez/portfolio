@@ -1,7 +1,7 @@
 ---
 title: 'Borradores que nunca se publican: un glob, import.meta.env.DEV y código muerto'
 description: Por qué filtrar los borradores no bastaba en un blog estático con SvelteKit, y cómo un glob solo para desarrollo deja todos los borradores fuera del build.
-cover: Un embudo que filtra artículos.
+cover: Imprenta
 reviewed: false
 ---
 

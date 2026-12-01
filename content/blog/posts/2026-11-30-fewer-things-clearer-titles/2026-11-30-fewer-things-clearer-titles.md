@@ -1,6 +1,5 @@
 ---
 title: 'Fewer things, clearer titles: finding a style for my covers'
-draft: true
 date: 2026-11-30
 tags: [images, typography, color, accessibility]
 description: My first AI covers looked like toys and said very little. How I went from five styles to one, with a calmer background, machines that explain the post, and titles you can read on a small card.

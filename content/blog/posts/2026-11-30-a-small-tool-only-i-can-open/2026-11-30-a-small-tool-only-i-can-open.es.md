@@ -1,6 +1,7 @@
 ---
 title: Una pequeña herramienta que solo puedo abrir yo
 description: Tenía más de 200 borradores de portadas, así que hice una página para elegir. Es un plugin de Vite que solo funciona en desarrollo, usa el mismo código que mis comandos y rechaza las peticiones de otras webs.
+cover: Caja de herramientas
 reviewed: false
 ---
 

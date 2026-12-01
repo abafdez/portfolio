@@ -1,7 +1,7 @@
 ---
 title: 'Una imagen de portada, cuatro trabajos: tarjetas, artículos y vistas previas de enlaces'
 description: Cómo un cover.png junto a un artículo se convierte en la miniatura de una tarjeta, la imagen principal del artículo y la vista previa de su enlace, con los tamaños adecuados, el texto alternativo adecuado y una sola tarjeta que se puede pulsar.
-cover: Una mano que coloca una imagen en la tarjeta de un artículo, con miniaturas alrededor.
+cover: Maquina con multiples imagenes
 reviewed: false
 ---
 

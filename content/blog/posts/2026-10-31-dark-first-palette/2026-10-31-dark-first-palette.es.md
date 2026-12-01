@@ -1,7 +1,7 @@
 ---
 title: 'Diseñar primero en oscuro: una paleta en oklch y tipografía monoespaciada'
 description: Sustituí los grises de Open Props por mi propia escala de gris azulado en oklch, elegí un verde de terminal y diseñé primero el tema oscuro. Por qué oklch hace uniforme una escala, y qué significa "primero en oscuro" con light-dark().
-cover: Elementos variados con estilo oscuro.
+cover: Maquina con diferentes niveles de negro
 reviewed: false
 ---
 

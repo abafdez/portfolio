@@ -3,7 +3,7 @@ title: Icons as data, and an SVG sprite from a SvelteKit endpoint
 date: 2026-11-03
 tags: [sveltekit, svg, performance, yaml]
 description: My skills moved from TypeScript to a YAML file. The icons came along as data, the icon libraries stopped shipping to the browser, and the page lost half its weight.
-cover: App icons flowing into an SVG sprite, then onto a web page.
+cover: Machine with a highlighted icon
 ---
 
 My about page lists about seventy skills, each with an icon: a brand logo from Simple Icons, or a generic one from Lucide. At first the list was a TypeScript file that imported every icon. It worked, but it had two problems:

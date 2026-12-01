@@ -3,7 +3,7 @@ title: Smooth scrolling, only where you mean it
 date: 2026-11-03
 tags: [sveltekit, css]
 description: One line of CSS made every page change in my SvelteKit site glide up from wherever the last page was scrolled. The fix is a data attribute and two navigation hooks.
-cover: A finger on a scrollbar, with an ease-in-out curve beside it.
+cover: Slide machine
 ---
 
 I had this in my global CSS, so in-page links (my "on this page" nav, a "scroll down" hint) would glide instead of jump:

@@ -3,7 +3,7 @@ title: Tag pages on a static SvelteKit blog
 date: 2026-11-02
 tags: [sveltekit, blog, accessibility]
 description: One prerendered page per tag, a list of tags built from the posts, and a build that fails on a bad tag.
-cover: A document with multiple tags going into folders.
+cover: Machine
 ---
 
 Every post on my blog has tags in its frontmatter. I wanted each one to be a link to a page that lists the posts with that tag. The site is static, so every tag page has to exist as a file after the build.

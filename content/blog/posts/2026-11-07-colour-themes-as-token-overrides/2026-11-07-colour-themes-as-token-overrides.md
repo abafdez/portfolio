@@ -3,7 +3,7 @@ title: Six colour themes as token overrides
 date: 2026-11-07
 tags: [css, design-tokens, accessibility]
 description: My site now has six colour themes, from Tokyo Night to Solarized. Each is one CSS file, no component changed, and a unit test checks every theme's contrast.
-cover: Three colour theme palettes on a screen, with a key unlocking them.
+cover: Machine organizing layouts
 ---
 
 My site has a light and a dark mode. Now it also has colour themes: a palette button in the header switches the whole site to Tokyo Night, Dracula, Catppuccin, Rosé Pine, Gruvbox or Solarized, each in light and in dark. Adding them didn't touch a single component.

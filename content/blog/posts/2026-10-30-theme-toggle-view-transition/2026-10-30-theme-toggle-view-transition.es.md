@@ -1,7 +1,7 @@
 ---
 title: 'Un selector de tema que se revela solo: máscaras SVG y view transitions'
 description: Mi selector de tema se convirtió en un sol que se transforma en luna, y el tema nuevo ahora crece desde el botón en un círculo. Una máscara SVG, un token numérico y la View Transition API.
-cover: Un interruptor con una luna y un sol.
+cover: Maquina con el sola y la luna
 reviewed: false
 ---
 

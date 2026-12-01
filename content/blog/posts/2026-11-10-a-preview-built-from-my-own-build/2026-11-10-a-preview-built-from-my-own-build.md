@@ -3,6 +3,7 @@ title: A CMS preview built from my own build
 date: 2026-11-10
 tags: [cms, markdown, svelte, vite]
 description: My CMS showed a preview of something that wasn't my site. Four tries later, it draws the post with the same Svelte components as the page, in the browser, as I type.
+cover: Console machine
 ---
 
 My posts are markdown files, and I edit them in [Sveltia CMS](https://sveltiacms.app/en/docs) now. Its preview pane draws the markdown as you type, which is what a preview should do. But it drew something that wasn't my site: no styles, my callouts as plain quotes, my code-block components as YAML.

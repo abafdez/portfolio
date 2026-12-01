@@ -3,6 +3,7 @@ title: A CMS on a GitHub Pages site
 date: 2026-11-18
 tags: [cms, github, security, vite]
 description: My CMS only ran in development. Now it's built into the live site at /admin, as a second Vite build, and GitHub sign-in goes through a small Cloudflare Worker that keeps the one secret a static site can't.
+cover: Machine panel with a lock
 ---
 
 My site's CMS, [Sveltia](https://sveltiacms.app/en/docs), edits the posts, the Devlog and the Awesome lists. Until now it only ran in development: `pnpm dev`, open `/admin`, pick the repo folder. Useful at my desk, useless anywhere else. Now it's part of the live site.

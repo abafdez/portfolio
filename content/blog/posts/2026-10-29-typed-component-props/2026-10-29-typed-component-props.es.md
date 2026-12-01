@@ -1,7 +1,7 @@
 ---
 title: Props y enlaces tipados en componentes de Svelte 5
 description: Cómo tipé las props de mi componente de portada, hice enlaces que no pueden apuntar a una página que no existe y resolví las listas vacías, con algunos trucos de TypeScript por el camino.
-cover: Un esquema con SvelteKit y TypeScript construyendo un componente tipado
+cover: Maquina con agujeros para formas
 reviewed: false
 ---
 

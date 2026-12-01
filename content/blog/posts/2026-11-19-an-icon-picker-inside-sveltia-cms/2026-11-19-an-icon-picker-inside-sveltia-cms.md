@@ -3,6 +3,7 @@ title: An icon picker inside Sveltia CMS
 date: 2026-11-19
 tags: [cms, svelte, vite]
 description: My Awesome lists each have a Lucide icon, chosen by name. Typing names from a website is no way to pick an icon, so the CMS got a field of its own, a Svelte component inside a React app, with the icon names read from the package at build time.
+cover: Machine that picks icons
 ---
 
 Each of my Awesome lists has an icon on its card: `icon: sparkles` in its YAML, a Lucide icon chosen by name. The build checks the name exists, but in the CMS it was a text box with a link to lucide.dev. Nobody picks an icon by typing its name from memory, so the CMS got a field of its own: search, a grid of the real icons, click.

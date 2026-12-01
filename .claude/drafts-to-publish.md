@@ -59,6 +59,8 @@ All four only make sense once `feat/mdsvex` is merged. Each has an `.es.md` with
 
 ## Covers, 2026-11-30 (branch `feat/cover-generation`)
 
+**2026-12-01 (Alfonso's call):** `draft: true` was removed from all seven. They go live when the branch is merged and deployed. Every post has its cover now, so "no cover yet" below is out of date. No cover's alt text has its review mark yet.
+
 - `2026-11-30-blog-covers-from-my-own-gpu`: choosing Krea 2 by its licence, CFG 0 and CFG 1, the pagefile, what the prompt words and each LoRA did, titles, size, `:::image-slider` and `:::image-picker`, and the first 24 covers. It has 33 images made with Krea 2 (no embedded prompts) and no cover, plus an `.es.md` with `reviewed: false`. It links to the published directives post and to the two drafts below: **publish all three together.** Octane Render's author is credited, as its licence asks. **Before publishing:** read Krea's acceptable use policy, and check that the memory numbers and the PC details are fine to share. Needs the branch merged.
 - `2026-11-30-fewer-things-clearer-titles`: why the toy style went, five styles with the same diagram, the calmer background, the title wording, colours checked in grey, and one colour for one idea. It has a cover and 18 images, and an `.es.md` with `reviewed: false`. Links to the other two.
 - `2026-11-30-covers-that-change-with-the-theme`: why `hue-rotate()` and AI masks don't work for this, choosing colours for the masks, OKLCH, `mix-blend-mode: color`, the fallback, the number that looked better than the picture, and the glow. It has a cover and a `:::theme-demo`, and an `.es.md` with `reviewed: false`. Links to the toy-to-hardware post above. **Before publishing:** check it in Firefox and Safari.

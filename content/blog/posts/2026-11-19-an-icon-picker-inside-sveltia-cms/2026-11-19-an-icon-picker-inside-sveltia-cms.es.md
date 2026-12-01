@@ -1,6 +1,7 @@
 ---
 title: Un selector de iconos dentro de Sveltia CMS
 description: Cada una de mis listas Awesome tiene un icono de Lucide, elegido por su nombre. Escribir nombres sacados de una web no es forma de elegir un icono, así que el CMS tiene ahora un campo propio, un componente de Svelte dentro de una aplicación de React, con los nombres de los iconos leídos del paquete al construir.
+cover: Maquina que elige iconos
 reviewed: false
 ---
 

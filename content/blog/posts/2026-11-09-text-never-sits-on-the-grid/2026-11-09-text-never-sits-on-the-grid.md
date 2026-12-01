@@ -3,6 +3,7 @@ title: Text never sits on the grid
 date: 2026-11-09
 tags: [css, accessibility, design-tokens]
 description: My site's background is a blueprint grid that lights up around the mouse. It looked great and read badly. How I found every piece of text sitting on it, and the one rule that fixed them all.
+cover: Grid on a machine
 ---
 
 My site's background is a blueprint grid: thin lines, a `+` at every major crossing, and a glow that follows the mouse. It's the first thing people notice, and I like it. But reading on it was tiring. A week ago I measured the contrast of muted text over the lit lines and fixed the colours ([Decoration under text still needs contrast](/blog/2026-11-04-decoration-under-text-needs-contrast)). The ratios passed. It still read badly.

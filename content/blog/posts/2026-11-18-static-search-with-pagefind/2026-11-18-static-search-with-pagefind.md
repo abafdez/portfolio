@@ -3,6 +3,7 @@ title: Static search with Pagefind, and results that fly into the page
 date: 2026-11-18
 tags: [search, sveltekit, view-transitions, animation]
 description: Search on a static site with no server, in two languages, from a button in the header. Then the animations, and the trap of morphing a search result into a page while the search box is still on screen.
+cover: Machine looking in a folder cabinet
 ---
 
 This site has no server: it's static files on GitHub Pages. Search still works, because [Pagefind](https://pagefind.app/) builds the index from the finished HTML after the build, as more static files. A magnifying glass in the header opens a box under it, `/` opens it from anywhere, and a search downloads only the small slices of index it needs.
