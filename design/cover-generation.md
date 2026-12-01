@@ -273,6 +273,24 @@ All 84 posts now have a scene in `covers.yaml`. A background run made 174 drafts
 
 It added about 10 GB of committed memory (peak 39.6 GB, starting from 29), and gave it back when freed. The first answer took about 43 s, and the next ones about 4 s.
 
+### Round 13, fitting the card (2026-11-30 and 2026-12-01)
+
+**The problem:** a card shows the middle 900 px, and in 94 of 113 drafts of the hardest posts, a title didn't fit. 13 of 78 finished covers had a title past the edge, 12 of them by 16 px or less (`blueprint-background` by 97). The prompt only mentioned the empty sides at word 499 of 581. Titles were measured by their ivory colour, and everything else was judged by eye, mostly on small previews. All images were 1600 x 912.
+
+- **Square drafts with added sides:** Alfonso doesn't want them.
+- **Krea's `complexity` slider:** these sliders are LoRAs in Krea's API. They aren't among the LoRAs on Krea's Hugging Face page. The Zoom Slider LoRA wasn't tested: its author says [their prompting guide](https://civitai.com/articles/32410/controlling-zoom-with-words-alone) works much better.
+- **Describing the space first** (from that guide): "isolated" and "distant" made everything tiny. "Poster" was straight and centred, but too small.
+- **V67 Negative Space LoRA:** at 0.2 and 0.4 it tilted the poster prompt's titles, and didn't make the current prompt fit. At 0.8, tested only with "isolated", everything was tiny and one image had no machine. **Alfonso: the style is too different.**
+- **A poster column half the image wide:** 5 of 8 fit and all were straight, but it looked flatter. "Fills the height" made it wider or moved it to the right. A longer realistic text that said the titles stand on the floor: 0 of 24 fit, with tilted and misspelled titles and missing machines. More machine detail made it a little wider.
+- **The same style with the empty sides first ("space first"):** 0 of 4.
+- **A layout picture as the init image, with the current prompt unchanged:** 16 of 16 fit. Creativity 0.875 (1 step skipped) keeps the style. 0.75 gives simpler machines. At 0.625, the letters are blurry and the block shows.
+- **Bars or title text, at 0.875** (9 posts, seeds 7501 to 7503): with bars, 27 of 27 titles had at least 15 px to spare. With the text, 25 did, one had 2 px and one was 11 px past the edge. Titles looked straight and spelled right in both. The neon went past the edge in 4 and 3 images, all with seed 7503. **Bars it is:** they're simpler and need no font.
+- **A narrower block** (9 posts, seeds 7503 and 7601; 660, 528 and 429 px): the neon went past the edge in 4, 4 and 5 images, and its median width was 781, 793 and 794 px. **Kept at 660.** Seed 7601 had none past the edge. With both tests together, the bars at 660 px fit 36 of 36 titles.
+
+**Built:** `layout.ts`, on by default. Its pictures are within 3 of 255 of the test ones. Two real drafts were made from the picker page, and one with `--no-layout`.
+
+**Memory:** the 201 test images that day peaked at 47.0 GB (limit 67.9). None was cancelled for memory. The pagefile's peak since Windows started was 3.8 GB.
+
 ## Covers that follow the site's theme (built on 2026-11-30)
 
 **What was built** (the trial below came first; the Devlog is `2026-11-30-covers-that-follow-the-theme`):
@@ -312,7 +330,7 @@ It added about 10 GB of committed memory (peak 39.6 GB, starting from 29), and g
 
 - **Why:** in a batch that started at 28.5 GB, the first image after loading Krea peaked at 51.2 to 51.6 GB. The next was cancelled at 52.4 to 52.7, and tried again after reloading Krea. That happened with almost every image: about 121 s each instead of 20. The 22 GB estimate was too low: Krea needs about **24.3 GB** from the second image on, so the check now allows 25.
 - **Trying again:** once per job. Then it stops, and keeps the finished drafts.
-- **The pagefile:** it held 3.7 GB at most since Windows started that morning, with all of that day's runs. Most committed memory is promised, not used. Alfonso is setting it to a fixed 40 GB on E: (a SATA SSD). **Still to check:** how much of it a real batch uses.
+- **The pagefile:** it held 3.7 GB at most since Windows started that morning, with all of that day's runs. Most committed memory is promised, not used. Alfonso is setting it to a fixed 40 GB on E: (a SATA SSD). **Checked on 2026-12-01:** after 201 test images, its peak since Windows started was 3.8 GB, so the bigger pagefile mostly raises the limit.
 - **Tested without Krea,** with stand-ins for SwarmUI and the memory readings: not enough room at the start, going over twice, a 40 GB pagefile, and a reading that fails before or during an image.
 
 Measured earlier on 2026-11-30 with `mem.csv`, one line a second:

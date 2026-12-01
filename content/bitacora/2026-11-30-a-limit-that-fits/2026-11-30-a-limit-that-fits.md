@@ -21,7 +21,7 @@ tags: [tooling, ai, windows]
 ## Problems & fixes
 
 - With almost every image, the script loaded Krea, made one image, went over the limit on the next, then unloaded Krea and started again. Each image took about 121 seconds instead of 20, and it only went over by 0.4 to 0.7 GB.
-- I tested the fix without the GPU, with stand-ins for SwarmUI and the memory readings. They copied the same problem, then went over the limit twice, tried a 40 GB pagefile, and made a reading fail. **I haven't run a real batch with the new limit yet.**
+- I tested the fix without the GPU, with stand-ins for SwarmUI and the memory readings. They copied the same problem, then went over the limit twice, tried a 40 GB pagefile, and made a reading fail. **Update, 2026-12-01:** I've now made 201 real test images with the 40 GB pagefile. None was cancelled for memory, and it peaked at 47 GB, with the limit at 67.9 GB. Since Windows started, the pagefile had never held more than 3.8 GB, so making it bigger mostly raised the limit.
 
 ## Links
 
@@ -29,5 +29,4 @@ tags: [tooling, ai, windows]
 
 ## Next
 
-- Set the pagefile to 40 GB, run a real batch, and check how much of the pagefile it uses.
 - Try Krea on the NVMe SSD, so it loads faster.

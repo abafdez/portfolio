@@ -19,7 +19,7 @@ reviewed: false
 ## Problemas y soluciones
 
 - Con casi todas las imágenes, el script cargaba Krea, hacía una imagen, superaba el límite en la siguiente, descargaba Krea y volvía a empezar. Cada imagen tardaba unos 121 segundos en vez de 20, y solo se pasaba del límite entre 0,4 y 0,7 GB.
-- Probé la solución sin usar la GPU, con sustitutos de SwarmUI y de las lecturas de memoria. Reprodujeron el mismo problema y después superaron el límite dos veces, probaron un archivo de paginación de 40 GB e hicieron fallar una lectura. **Todavía no he hecho una tanda real con el nuevo límite.**
+- Probé la solución sin usar la GPU, con sustitutos de SwarmUI y de las lecturas de memoria. Reprodujeron el mismo problema y después superaron el límite dos veces, probaron un archivo de paginación de 40 GB e hicieron fallar una lectura. **Actualización, 2026-12-01:** ya he hecho 201 imágenes de prueba reales con el archivo de paginación de 40 GB. Ninguna se canceló por falta de memoria, y el máximo fue de 47 GB, con el límite en 67,9 GB. Desde que arrancó Windows, el archivo de paginación nunca había tenido más de 3,8 GB, así que ampliarlo sirvió sobre todo para subir el límite.
 
 ## Enlaces
 
@@ -27,5 +27,4 @@ reviewed: false
 
 ## Siguiente
 
-- Poner el archivo de paginación en 40 GB, hacer una tanda real y ver cuánto lo usa.
 - Probar Krea en el SSD NVMe, para que cargue más rápido.
