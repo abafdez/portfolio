@@ -5,7 +5,15 @@ import { parse } from 'yaml';
 import { altFrom, altPrompt } from './alt.ts';
 import { config, promptFor } from './config.ts';
 import { barWidth, layoutImage } from './layout.ts';
-import { coverFile, postSlugs, readQueue, readRecord, tidyScene, toYaml } from './library.ts';
+import {
+	coverFile,
+	postSlugs,
+	readQueue,
+	readRecord,
+	sectionOf,
+	tidyScene,
+	toYaml
+} from './library.ts';
 import { pick, sceneProblem, sceneText, type Scene } from './scene.ts';
 import { belongs, chromaAndHue, makeCover, size, tint } from './masks.ts';
 
@@ -109,6 +117,13 @@ describe('the posts', () => {
 	test.each(Object.entries(readQueue()))('%s, waiting, has a post and a scene', (slug, scene) => {
 		expect(postSlugs()).toContain(slug);
 		complete(scene);
+	});
+
+	test('come from both sections, and each name is used once', () => {
+		const slugs = postSlugs();
+		expect(new Set(slugs).size).toBe(slugs.length);
+		expect(new Set(slugs.map(sectionOf))).toEqual(new Set(['blog', 'homelab']));
+		expect(() => sectionOf('not-a-post')).toThrow('not-a-post');
 	});
 
 	const made = postSlugs().filter((slug) => readRecord(slug));

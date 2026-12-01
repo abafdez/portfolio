@@ -30,6 +30,8 @@ The rest of this guide uses the terminal. Everything works the same way in both.
 
 ## Where everything is
 
+Blog posts are in `content/blog/posts/` and homelab posts in `content/homelab/`. Covers work the same way in both, and **Section** in the picker shows one or the other. A post's name can only be used once. **A homelab cover's scene, titles, prompt and alt text are public as soon as you push them,** so they follow the same rules as its post: see [content/homelab/README.md](../../content/homelab/README.md).
+
 Everything worth keeping is in `content/`, so **commit it all together**. None of these files needs a backup of its own once you've committed and pushed it.
 
 | File                                                        | What it's for                                                                                                                                                                                                                                      |

@@ -30,10 +30,12 @@
 		'No scene': (post) => !post.scene
 	};
 	let filter = $state('All');
+	let section = $state<'all' | Post['section']>('all');
 	let query = $state('');
 	const posts = $derived(data?.posts ?? []);
+	const inSection = $derived(posts.filter((p) => section === 'all' || p.section === section));
 	const shown = $derived(
-		posts.filter(
+		inSection.filter(
 			(post) =>
 				filters[filter](post) &&
 				`${post.title} ${post.slug}`.toLowerCase().includes(query.trim().toLowerCase())
@@ -191,10 +193,18 @@
 		<p><a href="/">Site</a> · <a href="/admin">Content</a></p>
 		<label>Find a post <input type="search" bind:value={query} /></label>
 		<label>
+			Section
+			<select bind:value={section}>
+				<option value="all">Blog and homelab</option>
+				<option value="blog">Blog</option>
+				<option value="homelab">Homelab</option>
+			</select>
+		</label>
+		<label>
 			Show
 			<select bind:value={filter}>
 				{#each Object.entries(filters) as [name, test] (name)}
-					<option value={name}>{name} ({posts.filter(test).length})</option>
+					<option value={name}>{name} ({inSection.filter(test).length})</option>
 				{/each}
 			</select>
 		</label>
@@ -492,7 +502,7 @@
 		position: sticky;
 		inset-block-start: 0;
 		display: grid;
-		grid-template-rows: repeat(5, auto) minmax(0, 1fr);
+		grid-template-rows: repeat(6, auto) minmax(0, 1fr);
 		gap: var(--size-2);
 		block-size: 100vh;
 		padding: var(--size-3);
