@@ -2,6 +2,7 @@
 // and turns a scene into the prompt Krea gets.
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import type { Layout } from './layout.ts';
 import { pick, sceneText, type Bases, type Scene } from './scene.ts';
 
 // Where a colour is in OKLCH, so masks.ts can find it: its hues, the softness of the edges
@@ -24,6 +25,7 @@ export type Config = {
 		theme: { neon: [number, number, number]; detail: [number, number, number] };
 		memory: { margin: number; model: number; encoder: number };
 		encoder: string;
+		layout: Layout;
 		// Who made the model. Its file and hash come from each image.
 		credits: { name: string; by: string; url: string; licence: string };
 	};

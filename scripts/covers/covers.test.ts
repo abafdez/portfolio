@@ -4,6 +4,7 @@ import sharp from 'sharp';
 import { parse } from 'yaml';
 import { altFrom, altPrompt } from './alt.ts';
 import { config, promptFor } from './config.ts';
+import { barWidth, layoutImage } from './layout.ts';
 import { coverFile, postSlugs, readQueue, readRecord, tidyScene, toYaml } from './library.ts';
 import { pick, sceneProblem, sceneText, type Scene } from './scene.ts';
 import { belongs, chromaAndHue, makeCover, size, tint } from './masks.ts';
@@ -166,6 +167,40 @@ describe('a scene', () => {
 		expect(problem({ base: 'toString' })).toContain('toString');
 		expect(problem({ base: 'hub', object: '{neon} key' })).toContain('object');
 		expect(problem({ base: 'hub', changes: 'A {detail} key.' })).toContain('already');
+	});
+});
+
+describe('the layout', () => {
+	const { layout } = config.settings;
+	const titles = { top: 'A', bottom: 'VERY LONG TITLES STILL FIT THE CARD' };
+	// A card shows the middle square of the cover.
+	const [from, to] = [(width - size.height) / 2, (width + size.height) / 2];
+
+	test('a longer title has a wider bar, up to a limit', () => {
+		expect(barWidth('AB', layout)).toBe(2 * layout.letter);
+		expect(barWidth(titles.bottom, layout)).toBe(layout.title);
+	});
+
+	test('it is as big as a draft, and dark outside the card', async () => {
+		const { data, info } = await sharp(await layoutImage(titles, layout, { width, height }))
+			.raw()
+			.toBuffer({ resolveWithObject: true });
+		expect(info).toMatchObject({ width, height, channels: 3 });
+		let brightest = 0;
+		for (let i = 0; i < data.length; i++) {
+			const x = Math.floor(i / 3) % width;
+			if (x < from || x >= to) brightest = Math.max(brightest, data[i]);
+		}
+		expect(brightest).toBeLessThan(30);
+		// The bottom title is there.
+		expect(data[((height - 100) * width + width / 2) * 3]).toBeGreaterThan(200);
+	});
+
+	test('the same titles always give the same picture', async () => {
+		const [one, two] = await Promise.all(
+			[1, 2].map(() => layoutImage(titles, layout, { width, height }))
+		);
+		expect(one.equals(two)).toBe(true);
 	});
 });
 

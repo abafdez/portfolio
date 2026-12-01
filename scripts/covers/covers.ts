@@ -7,6 +7,7 @@
 //       --seeds 4        how many drafts for each post
 //       --from 1001      the first seed, or "next" for each post's next free one
 //       --steps 8        how many steps (covers.yaml's, unless you say)
+//       --no-layout      don't start from the layout that keeps the sides empty (layout.ts)
 //       --keep           Krea is already loaded, so don't unload it first
 //       --free           unload it at the end, to give Windows its memory back
 //   pnpm covers free
@@ -23,6 +24,7 @@ import sharp from 'sharp';
 import { altFrom, altPrompt } from './alt.ts';
 import { config, promptFor } from './config.ts';
 import * as library from './library.ts';
+import { layoutImage } from './layout.ts';
 import { sceneProblem, type Scene } from './scene.ts';
 import { OutOfMemory, Swarm } from './swarm.ts';
 
@@ -78,6 +80,7 @@ const { positionals, values } = parseArgs({
 		steps: { type: 'string', default: String(config.settings.steps) },
 		colours: { type: 'string', default: config.settings.colours },
 		waiting: { type: 'boolean', default: false },
+		'no-layout': { type: 'boolean', default: false },
 		keep: { type: 'boolean', default: false },
 		free: { type: 'boolean', default: false },
 		// For the picker: alt answers with JSON.
@@ -117,9 +120,9 @@ function wholeNumber(name: 'seeds' | 'from' | 'steps', min: number, max: number)
 // again, with the model unloaded and the memory checked first. Only once in each job: if
 // it happens again, Krea doesn't fit, and loading it again for every image takes forever.
 let retried = false;
-async function imageWithRetry(swarm: Swarm, prompt: string, seed: number, steps: number) {
+async function imageWithRetry(swarm: Swarm, ...what: Parameters<Swarm['image']>): Promise<Buffer> {
 	try {
-		return await swarm.image(prompt, seed, steps);
+		return await swarm.image(...what);
 	} catch (error) {
 		if (stopping || !(error instanceof OutOfMemory)) throw error;
 		if (retried) {
@@ -130,7 +133,7 @@ async function imageWithRetry(swarm: Swarm, prompt: string, seed: number, steps:
 		retried = true;
 		console.log(`  ${error.message}. Trying again, once…`);
 		await swarm.makeRoom();
-		return imageWithRetry(swarm, prompt, seed, steps);
+		return imageWithRetry(swarm, ...what);
 	}
 }
 
@@ -139,6 +142,7 @@ async function draft() {
 	const posts = postsToDraft();
 	const count = wholeNumber('seeds', 1, 50);
 	const steps = wholeNumber('steps', 1, 50);
+	const layout = values['no-layout'] ? undefined : config.settings.layout;
 	const from = values.from === 'next' ? undefined : wholeNumber('from', 1, 999_999);
 	// Also checks every prompt before the first image.
 	const jobs = posts.map((slug) => {
@@ -178,11 +182,20 @@ async function draft() {
 			if (!values.keep && !stopping) await swarm.makeRoom();
 			for (const [i, { slug, scene, prompt, seed }] of missing.entries()) {
 				if (stopping) break;
-				const start = performance.now();
+				const began = performance.now();
 				console.log(`${i + 1}/${missing.length} ${slug}, seed ${seed}…`);
-				const image = await imageWithRetry(swarm, prompt, seed, steps);
-				library.saveDraft(slug, colours, seed, image, { scene, prompt, steps });
-				console.log(`  ${Math.round((performance.now() - start) / 1000)} s`);
+				const start = layout && {
+					image: await layoutImage(scene, layout, config.settings),
+					creativity: layout.creativity
+				};
+				const image = await imageWithRetry(swarm, prompt, seed, steps, start);
+				library.saveDraft(slug, colours, seed, image, {
+					scene,
+					prompt,
+					steps,
+					layout
+				});
+				console.log(`  ${Math.round((performance.now() - began) / 1000)} s`);
 			}
 		} catch (error) {
 			// Stopping makes the image fail: that's not a problem to report.

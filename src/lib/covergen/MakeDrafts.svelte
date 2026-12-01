@@ -20,6 +20,7 @@
 	let first = $state(6001);
 	// svelte-ignore state_referenced_locally
 	let steps = $state(usual);
+	let layout = $state(true);
 	let keep = $state(false);
 	let free = $state(true);
 
@@ -34,6 +35,7 @@
 		[
 			`pnpm covers draft ${posts.join(' ')} --seeds ${seeds} --from ${from}`,
 			steps !== usual && `--steps ${steps}`,
+			!layout && '--no-layout',
 			keep && '--keep',
 			free && '--free'
 		]
@@ -43,7 +45,7 @@
 
 	function submit(event: SubmitEvent) {
 		event.preventDefault();
-		ondraft({ posts, seeds, from, steps, keep, free });
+		ondraft({ posts, seeds, from, steps, layout, keep, free });
 		random = randomSeed();
 	}
 </script>
@@ -91,6 +93,9 @@
 		{/if}
 		<label>Steps <input type="number" min="1" max="50" required bind:value={steps} /></label>
 	</div>
+	<label class="check">
+		<input type="checkbox" bind:checked={layout} /> Start from the layout, so it fits the card
+	</label>
 	<label class="check">
 		<input type="checkbox" bind:checked={keep} /> Krea is already loaded: skip the reload and the first
 		memory check

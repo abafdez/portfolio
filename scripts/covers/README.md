@@ -120,7 +120,7 @@ pnpm covers draft --waiting --seeds 2 --from next --free
 - **If memory goes over the limit,** it cancels the image, frees the memory and tries again, **once per job**. If it happens again, or there isn't enough room to try again, it stops and keeps the finished drafts. Trying again for every image would mean loading Krea every time: about 2 minutes an image instead of 20 seconds.
 - **Use new seeds** when a post already has drafts, or they'll be skipped. `--from next` does it for you, for each post.
 
-Other options: `--steps 8`, and `--free` to unload the model at the end. Without `--free` it stays loaded. `pnpm covers free` unloads it and gives Windows its memory back. Don't run it while SwarmUI is making an image.
+Other options: `--no-layout` (see [The layout](#the-layout)), `--steps 8`, and `--free` to unload the model at the end. Without `--free` it stays loaded. `pnpm covers free` unloads it and gives Windows its memory back. Don't run it while SwarmUI is making an image.
 
 **If you change a scene or the style, use new seeds (`--from next`):** seeds that already have a draft are skipped. `pnpm covers list` shows the list, with each reason.
 
@@ -141,6 +141,7 @@ covers.yaml + scene ──config.ts──▶ prompt ──swarm.ts──▶ draf
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | [covers.yaml](covers.yaml)                                        | The settings, the model's credits, the shared style, the colours and the base machines.                                                 |
 | [scene.ts](scene.ts)                                              | Builds a scene from its own text or a base, and checks it. The page uses it too.                                                        |
+| [layout.ts](layout.ts)                                            | Makes the rough picture each draft starts from.                                                                                         |
 | [alt.ts](alt.ts)                                                  | What to ask for the alt text, and how to read the answer.                                                                               |
 | [config.ts](config.ts)                                            | Reads it, and joins the style and a scene into one prompt.                                                                              |
 | [swarm.ts](swarm.ts)                                              | Asks SwarmUI for images, and cancels one if memory goes over the limit.                                                                 |
@@ -183,9 +184,18 @@ Get-CimInstance Win32_PageFileUsage | Select-Object Name, AllocatedBaseSize, Cur
 
 The sizes are in MB, and `PeakUsage` is the most it has held since Windows started.
 
+### The layout
+
+A card only shows the middle 900 px of a cover, and words alone didn't keep the sides empty. So each draft starts from a rough picture made by [layout.ts](layout.ts): dark sides, **a blurred bar where each title goes**, and a block for the machine. SwarmUI adds a lot of noise to it and skips the first of the 8 steps, and Krea draws the cover over it. **The picture guides where things go, and the prompt decides what they are and how they look.** The size and shape of the cover don't change, and nothing is added to it afterwards.
+
+- **It's on by default.** To turn it off, use `--no-layout` or uncheck **Start from the layout** in the picker. Drafts made with it say "from the layout".
+- **In the tests** (9 posts, 4 seeds), all 36 titles fit with at least 15 px to spare. Four machines went past the card's edge, all with the same seed, so still check each card and reject the ones that don't fit. A narrower block didn't help.
+- **The settings** are under `layout:` in [covers.yaml](covers.yaml). Skipping more steps (a lower `creativity`) follows the picture more closely, but makes the machines simpler, and then the letters blurry. Each draft keeps the settings it used, and `use` copies them to `cover.yaml`. It refuses a draft if its `creativity` doesn't match its PNG. The shapes themselves are in `layout.ts`, so to make an old layout again after changing them, use the old version of that file from Git.
+- **Drafts you already have are skipped, even if they didn't use the layout.** Use `--from next` to make new ones with it.
+
 ### The seed
 
-The seed picks the starting noise. **Keeping the same seed, prompt, size and settings should give you the same image**, or one very close to it. Changing the size gives you a different one, so drafts are made at the final size.
+The seed picks the starting noise. **Keeping the same seed, prompt, size, layout and settings should give you the same image**, or one very close to it. Changing the size gives you a different one, so drafts are made at the final size.
 
 ### Why nothing is upscaled
 

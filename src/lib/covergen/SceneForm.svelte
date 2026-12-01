@@ -51,7 +51,8 @@
 		<label>Bottom title <input required bind:value={values.bottom} /></label>
 	</div>
 	<p class="hint">
-		{values.top.length} and {values.bottom.length} characters. Around 13 or fewer usually fit the card.
+		{values.top.length} and {values.bottom.length} characters. With the layout, up to 16 have fit the
+		card. Without it, around 13 or fewer usually do.
 	</p>
 	<label>
 		Machine

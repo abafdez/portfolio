@@ -11,6 +11,13 @@ settings:
   width: 1600
   height: 912
   colours: magenta-lime
+  # The rough picture each draft starts from, so it fits the card, which shows the middle
+  # 900 px (layout.ts). Sizes are in px.
+  layout:
+    creativity: 0.875 # Krea skips 1 step of 8. Lower (2 or 3 steps) gives simpler machines
+    title: 740 # the widest a title can be
+    letter: 78 # its width for each letter, up to that
+    block: 660 # the machine
   # cover.avif is painted with the default theme's dark --brand and --code-type (tokens.css),
   # as sRGB. Change them here too if they change there, and run "use" again.
   theme:

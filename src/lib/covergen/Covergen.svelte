@@ -270,7 +270,7 @@
 							Draft {draft.seed}
 							{#if draft.outdated}<span class="badge">made before the scene or style changed</span
 								>{/if}
-							<small>{draft.steps} steps</small>
+							<small>{draft.steps} steps{draft.layout ? ', from the layout' : ''}</small>
 						{:else}
 							No drafts yet
 						{/if}
@@ -344,7 +344,8 @@
 						<details>
 							<summary>How it was made</summary>
 							<p>
-								Seed {made.seed}, {made.steps} steps, {made.width} × {made.height}, {made.date}.
+								Seed {made.seed}, {made.steps} steps{made.layout ? ', from the layout' : ''}, {made.width}
+								× {made.height}, {made.date}.
 								{credits.model.name} by {credits.model.by} ({credits.model.licence}), in {credits.app}.
 							</p>
 							<p>{made.prompt}</p>

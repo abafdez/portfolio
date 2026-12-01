@@ -74,6 +74,7 @@ export function overview(): Overview {
 					seed,
 					version: `${versionOf(library.draftFile(slug, colours, seed))}-${masks}`,
 					steps: made.steps,
+					layout: made.layout !== undefined,
 					outdated: made.prompt !== prompt
 				};
 			});
@@ -318,7 +319,7 @@ export const actions: Record<string, (body: Body) => void | Alt | Promise<void |
 	}),
 
 	draft(body) {
-		const { posts, seeds, from, steps, keep, free } = body as Partial<DraftOptions>;
+		const { posts, seeds, from, steps, layout, keep, free } = body as Partial<DraftOptions>;
 		if (!Array.isArray(posts) || !posts.length) throw new BadRequest('Choose at least one post');
 		for (const slug of posts) {
 			if (!library.sceneOf(postSlug(slug))) throw new BadRequest(`${slug} needs a scene first`);
@@ -332,6 +333,7 @@ export const actions: Record<string, (body: Body) => void | Alt | Promise<void |
 			from === 'next' ? 'next' : String(whole(from, 'First seed', 1, 999_999)),
 			'--steps',
 			String(whole(steps, 'Steps', 1, 50)),
+			...(layout === false ? ['--no-layout'] : []),
 			...(keep === true ? ['--keep'] : []),
 			...(free === true ? ['--free'] : [])
 		]);

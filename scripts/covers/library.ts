@@ -21,6 +21,7 @@ import { Document, isScalar, parse, visit } from 'yaml';
 import prettierConfig from '../../prettier.config.js';
 import { readEntry, writeEntry } from '../../src/lib/content-files.ts';
 import type { Config } from './config.ts';
+import type { Layout } from './layout.ts';
 import { makeCover } from './masks.ts';
 import { pick, type Scene } from './scene.ts';
 
@@ -87,6 +88,9 @@ export type CoverRecord = Scene & {
 		width: number;
 		height: number;
 		colours: string;
+		// What its first picture was made with (layout.ts), if it started from one. With the
+		// prompt, the seed and the titles, it's all Krea got.
+		layout?: Layout;
 		// What Krea got: the style and the bases may have changed since.
 		prompt: string;
 	};
@@ -166,7 +170,8 @@ export const nextSeed = (slug: string, colours: string) =>
 	1;
 
 // What a draft was made from.
-export type Made = { scene: Scene; prompt: string; steps: number };
+// layout: the one it started from, if it did. Drafts from before 2026-12-01 didn't.
+export type Made = { scene: Scene; prompt: string; steps: number; layout?: Layout };
 
 export function madeWith(slug: string, colours: string, seed: number): Made {
 	return JSON.parse(readFileSync(madeFile(slug, colours, seed), 'utf8'));
@@ -208,7 +213,7 @@ function writeFiles(slug: string, made: Files) {
 
 // How a draft was made, from what SwarmUI wrote in the PNG: the truth about this image,
 // whatever the settings say now.
-export async function recordFor(config: Config, draft: string, colours: string, scene: Scene) {
+async function recordFor(config: Config, draft: string, colours: string, { scene, layout }: Made) {
 	const { comments = [] } = await sharp(draft).metadata();
 	const text = comments.find(({ keyword }) => keyword === 'parameters')?.text;
 	if (!text) throw new Error(`${draft} doesn't say how it was made`);
@@ -218,6 +223,9 @@ export async function recordFor(config: Config, draft: string, colours: string, 
 		const names = models.map(({ name }: { name: string }) => name).join(', ');
 		throw new Error(`covers.yaml has no credits for what made this draft: ${names}`);
 	}
+	// The PNG says if it started from a picture, but not which: that's only in our .json.
+	if (made.initimagecreativity !== layout?.creativity)
+		throw new Error(`${draft} doesn't match the layout saved with it`);
 	return {
 		...tidyScene(scene),
 		reviewed: { picture: false, alt: false },
@@ -229,6 +237,7 @@ export async function recordFor(config: Config, draft: string, colours: string, 
 			width: made.width,
 			height: made.height,
 			colours,
+			...(layout && { layout }),
 			prompt: made.prompt
 		},
 		credits: {
@@ -243,7 +252,7 @@ export async function prepare(config: Config, slug: string, colours: string, see
 	const draft = draftFile(slug, colours, seed);
 	if (!existsSync(draft)) throw new Error(`There's no draft ${draft}`);
 	const made = await coverFrom(config, draft, colours);
-	const record = await recordFor(config, draft, colours, madeWith(slug, colours, seed).scene);
+	const record = await recordFor(config, draft, colours, madeWith(slug, colours, seed));
 	// Lossless: the same pixels, so the same masks, in a smaller file than the PNG.
 	const original = await sharp(draft).webp({ lossless: true, effort: 6 }).toBuffer();
 	return { made, record: await toYaml(record), original };

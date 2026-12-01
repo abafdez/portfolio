@@ -194,8 +194,18 @@ export class Swarm {
 	}
 
 	// Makes one image (a PNG). Checks the memory while it's made, and cancels above the limit.
-	async image(prompt: string, seed: number, steps: number): Promise<Buffer> {
+	// start: the picture to start from (layout.ts), or none.
+	async image(
+		prompt: string,
+		seed: number,
+		steps: number,
+		start?: { image: Buffer; creativity: number }
+	): Promise<Buffer> {
 		const { model, cfg, width, height } = config.settings;
+		const from = start && {
+			initimage: `data:image/png;base64,${start.image.toString('base64')}`,
+			initimagecreativity: start.creativity
+		};
 		const request = call('API/GenerateText2Image', {
 			session_id: this.#session,
 			images: 1,
@@ -206,7 +216,8 @@ export class Swarm {
 			cfgscale: cfg,
 			aspectratio: 'Custom',
 			width,
-			height
+			height,
+			...from
 		});
 		const { answer, peak } = await this.#watch(request, () => this.interrupt());
 		const path = (answer.images as string[] | undefined)?.[0];

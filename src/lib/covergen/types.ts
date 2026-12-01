@@ -7,6 +7,7 @@ export type Draft = {
 	// Changes when the file or the mask settings do, so the browser asks for it again.
 	version: string;
 	steps: number;
+	layout: boolean; // it started from the layout that keeps the sides empty
 	outdated: boolean; // the scene or the style has changed since
 };
 
@@ -45,6 +46,7 @@ export type DraftOptions = {
 	seeds: number;
 	from: number | 'next';
 	steps: number;
+	layout: boolean;
 	keep: boolean;
 	free: boolean;
 };
