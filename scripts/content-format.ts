@@ -8,7 +8,7 @@ import config from '../prettier.config.js';
 import { readEntry, readList, writeEntry, writeList } from '../src/lib/content-files.ts';
 
 const { plugins: _plugins, overrides: _overrides, ...options } = config;
-const entries = globSync('content/{blog,bitacora}/**/*.md').filter(
+const entries = globSync('content/{blog,homelab,bitacora}/**/*.md').filter(
 	(f) => !f.endsWith('README.md') && !f.includes('/.preview')
 );
 const lists = globSync('content/{awesome/*,site}.yaml');

@@ -49,6 +49,10 @@ export function excludeDrafts(code: string, folders: string[]): string {
 	return code.replaceAll(marker, patterns.join(', '));
 }
 
+// Code only, never markdown: a post that shows the marker in a code sample would get
+// the draft folders' names in its text, on the live site. (?raw imports end in .md?raw.)
+export const isMarkdown = (id: string) => /\.md(\?|$)/.test(id);
+
 export function drafts(): Plugin {
 	let build = false;
 	let root = '';
@@ -65,9 +69,7 @@ export function drafts(): Plugin {
 			if (build) folders = draftFolders(root);
 		},
 		transform(code, id) {
-			// A post can show the marker in a code sample: it isn't a glob, and replacing it
-			// would put the drafts' names on a published page.
-			if (id.split('?')[0].endsWith('.md')) return;
+			if (isMarkdown(id)) return;
 			// map: null, the lines don't move: the marker becomes patterns on the same line.
 			if (build && code.includes(marker)) return { code: excludeDrafts(code, folders), map: null };
 		}

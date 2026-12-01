@@ -130,6 +130,29 @@ collections:
       - /content/blog/posts/{{slug}}/cover.webp
     fields: [*title, *draft, *date, *tags, *description, *cover, *focus, *reviewed, *body]
 
+  # The same fields as a blog post, in its own section (/homelab). The repo is public, so
+  # a draft is too: no names, addresses or secrets (content/homelab/README.md).
+  - name: homelab
+    label: Homelab
+    label_singular: Post
+    folder: content/homelab
+    path: '{{slug}}/{{slug}}'
+    slug: '{{year}}-{{month}}-{{day}}-{{title}}'
+    format: entry # cms/formats.ts: our own style, then Prettier
+    media_folder: /content/homelab/{{slug}}
+    public_folder: .
+    i18n: true
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    thumbnail:
+      - /content/homelab/{{slug}}/cover.avif
+      - /content/homelab/{{slug}}/cover.png
+      - /content/homelab/{{slug}}/cover.jpg
+      - /content/homelab/{{slug}}/cover.jpeg
+      - /content/homelab/{{slug}}/cover.webp
+    fields: [*title, *draft, *date, *tags, *description, *cover, *focus, *reviewed, *body]
+
   - name: devlog
     label: Devlog
     label_singular: Entry

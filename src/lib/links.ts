@@ -39,6 +39,7 @@ export const sourceUrl = (path: string): `https://${string}` =>
 export const sections: { href: RouteWithoutParams; label: () => string }[] = [
 	{ href: '/', label: m.navHome },
 	{ href: '/blog', label: m.navBlog },
+	{ href: '/homelab', label: m.navHomelab },
 	{ href: '/awesome', label: m.navAwesome },
 	{ href: '/projects', label: m.navProjects },
 	{ href: '/about', label: m.navAbout },
@@ -54,7 +55,8 @@ export const sections: { href: RouteWithoutParams; label: () => string }[] = [
 export const isInside = (href: RouteWithoutParams, routeId: string | null) =>
 	href !== '/' && !!routeId?.startsWith(`${href}/`);
 
-// A tag's page, in the blog or the Devlog. Cards and headers take these as tagHref to
+// A tag's page, in the blog, the homelab section or the Devlog. Cards and headers take these as tagHref to
 // link their tags. In the page's language.
 export const blogTag = (tag: string) => route('/blog/tags/[tag]', { tag });
+export const homelabTag = (tag: string) => route('/homelab/tags/[tag]', { tag });
 export const devlogTag = (tag: string) => route('/devlog/tags/[tag]', { tag });

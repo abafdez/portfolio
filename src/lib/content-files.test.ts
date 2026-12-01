@@ -11,7 +11,7 @@ const pretty = (text: string, parser: 'markdown' | 'yaml') => format(text, { ...
 // What the CMS saves when nothing was edited must be the file as it is: then a save only
 // ever changes what was edited.
 describe('every content file survives a save unchanged', () => {
-	const entries = globSync('content/{blog,bitacora}/**/*.md').filter(
+	const entries = globSync('content/{blog,homelab,bitacora}/**/*.md').filter(
 		(f) => !f.endsWith('README.md')
 	);
 	const lists = globSync('content/{awesome/*,site}.yaml');

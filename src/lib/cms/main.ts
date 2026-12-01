@@ -36,11 +36,11 @@ function setUp(CMS: typeof import('@sveltia/cms')) {
 	// A Lucide icon, picked from a grid of the real icons (IconPicker.svelte).
 	CMS.registerFieldType('lucide', iconControl(React) as never);
 
-	// The preview pane: posts and Devlog entries drawn with the site's own markdown components
+	// The preview pane: posts (blog and homelab) and Devlog entries drawn with the site's own markdown components
 	// and CSS (preview.ts); the Awesome list, in dev, its page as last saved (hosted, Sveltia's
 	// own preview).
 	CMS.registerPreviewStyle(previewStyles, { raw: true });
-	for (const name of ['posts', 'devlog']) {
+	for (const name of ['posts', 'homelab', 'devlog']) {
 		CMS.registerPreviewTemplate(name, articlePreview(React) as never);
 	}
 	if (import.meta.env.DEV) {

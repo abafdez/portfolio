@@ -15,6 +15,7 @@ export const es = {
 	navLabel: () => 'Navegación principal',
 	navHome: () => 'Inicio',
 	navBlog: () => 'Blog',
+	navHomelab: () => 'Homelab',
 	navAwesome: () => 'Awesome',
 	navProjects: () => 'Proyectos',
 	navAbout: () => 'Sobre mí',
@@ -99,6 +100,13 @@ export const es = {
 			one: '1 artículo con esta etiqueta.',
 			other: `${count} artículos con esta etiqueta.`
 		}),
+
+	homelabTitle: () => 'Homelab',
+	homelabDescription: () =>
+		'Cómo monto la red, el NAS y los servidores de casa: qué elegí, por qué y qué se rompió.',
+	homelabEmpty: () => 'Aún no hay artículos del homelab. Los primeros están en camino.',
+	homelabTagDescription: ({ tag }: { tag: string }) =>
+		`Mis artículos del homelab con la etiqueta #${tag}, los más recientes primero.`,
 
 	devlogTitle: () => 'Devlog',
 	devlogDescription: () =>
