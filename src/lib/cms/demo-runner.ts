@@ -14,7 +14,12 @@ import { client } from './svelte-runtime.ts';
 import { blobModules, importCode, rewriteImports } from './blob-modules.ts';
 
 const urls = blobModules(
-	{ 'svelte/internal/client': client, svelte: svelteApi, 'svelte/internal/disclose-version': {} },
+	{
+		'svelte/internal/client': client,
+		svelte: svelteApi,
+		'svelte/internal/disclose-version': {},
+		'svelte/internal/init-operations': {}
+	},
 	'__demoModules'
 );
 const target = document.querySelector('main')!;

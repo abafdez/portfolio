@@ -69,6 +69,10 @@ All four only make sense once `feat/mdsvex` is merged. Each has an `.es.md` with
 - `2026-11-30-keep-the-recipe-with-the-picture`: where a generated cover's prompt, credits and original live, why they aren't in the frontmatter, and checking them before deleting the old folder. No cover yet, `.es.md` with `reviewed: false`. It links to the picker, themed covers and glob posts, and the picker post links back to it: **publish it with the picker post, with or after the others.**
 - `2026-12-01-dont-describe-the-layout-draw-it`: giving an image model a rough layout to start from (img2img), what didn't work, and how the fit was measured. No cover yet, `.es.md` with `reviewed: false`. Links to the themed covers post: **publish it with or after that one.**
 
+## Live preview, 2026-12-28 (branch `feat/live-preview`)
+
+- `2026-12-28-live-preview-in-sveltia-cms`: Sveltia CMS's Live Preview protocol on a static SvelteKit + mdsvex site (`editor.live_preview`, `preview_path`, `MessageChannel` handshake, opaque-origin asset URLs, dynamic `mdsvex` compilation, 404 fallback for new drafts, and `svelte/internal/init-operations` for Svelte 5.63). No cover yet, no links to drafts, `.es.md` with `reviewed: false`.
+
 ## The homelab section, 2026-11-29 (branch `feat/homelab`)
 
 - `2026-11-29-a-code-sample-that-named-my-drafts`: the drafts plugin changed its marker inside a published code sample, the fix, and searching a build's output. No links to drafts, no cover, `.es.md` with `reviewed: false`. **Publish after the fix is live.**

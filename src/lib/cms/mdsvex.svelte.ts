@@ -35,6 +35,7 @@ const modules: Record<string, Record<string, unknown>> = {
 	// A post whose plugins left data sets it as a context (mdsvex writes the import).
 	svelte: svelteApi,
 	'svelte/internal/disclose-version': {},
+	'svelte/internal/init-operations': {},
 	'preview:components': replacements,
 	// Each plugin's components, under the module name the plugin gives (markdown/options.ts):
 	// our blocks and directives, and mdsvex's steps, tabs and toc.
