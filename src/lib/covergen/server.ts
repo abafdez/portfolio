@@ -82,6 +82,7 @@ export function overview(): Overview {
 			return {
 				slug,
 				title: String(en.title),
+				section: library.sectionOf(slug),
 				scene,
 				drafts,
 				waiting,
@@ -143,13 +144,17 @@ export async function picture(path: string): Promise<{ type: string; data: Buffe
 	const [kind, name, ...rest] = path.split('/').filter(Boolean);
 	if (kind === 'current') {
 		const slug = postSlug(name);
-		const file = { cover: 'cover.avif', neon: 'cover-neon.webp', detail: 'cover-detail.webp' }[
-			rest[0]
-		];
-		if (!file || !existsSync(`${library.posts}${slug}/${file}`)) return undefined;
+		const names = {
+			cover: 'cover.avif',
+			neon: 'cover-neon.webp',
+			detail: 'cover-detail.webp'
+		} as const;
+		if (!Object.hasOwn(names, rest[0])) return undefined;
+		const file = library.coverFile(slug, names[rest[0] as keyof typeof names]);
+		if (!existsSync(file)) return undefined;
 		return {
 			type: file.endsWith('avif') ? 'image/avif' : 'image/webp',
-			data: readFileSync(`${library.posts}${slug}/${file}`)
+			data: readFileSync(file)
 		};
 	}
 	if (kind !== 'image') return undefined;

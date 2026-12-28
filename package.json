@@ -32,30 +32,30 @@
 		"image-cache:tidy": "node scripts/image-cache-tidy.ts"
 	},
 	"devDependencies": {
-		"@fontsource-variable/fira-code": "^5.3.0",
+		"@fontsource-variable/fira-code": "^5.3.1",
 		"@mdsvex/plugin-external-links": "0.1.1",
 		"@mdsvex/plugin-steps": "0.1.1",
 		"@mdsvex/plugin-tabs": "0.1.1",
 		"@mdsvex/plugin-toc": "0.1.2",
 		"@playwright/test": "1.64.1",
-		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/enhanced-img": "^1.0.1",
-		"@sveltejs/kit": "^3.2.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
-		"@sveltia/cms": "0.268.0",
-		"@types/node": "^26.6.6",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/enhanced-img": "^1.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@sveltia/cms": "^5.26.0",
+		"@types/node": "^26.6.12",
 		"lucide": "1.66.0",
 		"mdsvex": "1.1.0",
 		"open-props": "^1.7.23",
 		"pagefind": "1.6.0",
 		"postcss-jit-props": "^1.0.16",
-		"prettier": "^3.10.1",
-		"prettier-plugin-svelte": "^4.1.1",
+		"prettier": "^3.10.3",
+		"prettier-plugin-svelte": "^4.2.0",
 		"sharp": "0.35.5",
-		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.8",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
 		"typescript": "^6.0.3",
-		"vite": "^8.3.8",
+		"vite": "^8.4.6",
 		"vitest": "5.1.0",
 		"yaml": "^2.9.1"
 	},
@@ -64,7 +64,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@lucide/svelte": "^1.73.0",
-		"simple-icons": "^16.38.0"
+		"@lucide/svelte": "^1.96.0",
+		"simple-icons": "^16.42.0"
 	}
 }

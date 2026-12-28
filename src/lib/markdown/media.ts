@@ -29,6 +29,7 @@ type Load<T> = () => Promise<T>;
 const pictures: Record<string, Load<Picture>> = import.meta.glob<Picture>(
 	[
 		'/content/blog/posts/*/*.{avif,png,jpg,jpeg,webp}',
+		'/content/homelab/*/*.{avif,png,jpg,jpeg,webp}',
 		'/content/bitacora/*/*.{avif,png,jpg,jpeg,webp}',
 		'!**/cover.*',
 		'!**/cover-{neon,detail,original}.webp',
@@ -39,7 +40,12 @@ const pictures: Record<string, Load<Picture>> = import.meta.glob<Picture>(
 );
 
 const files: Record<string, Load<string>> = import.meta.glob<string>(
-	['/content/blog/posts/*/*.{mp4,webm,vtt}', '/content/bitacora/*/*.{mp4,webm,vtt}', '!/:drafts:'],
+	[
+		'/content/blog/posts/*/*.{mp4,webm,vtt}',
+		'/content/homelab/*/*.{mp4,webm,vtt}',
+		'/content/bitacora/*/*.{mp4,webm,vtt}',
+		'!/:drafts:'
+	],
 	{ import: 'default', query: '?url' }
 );
 

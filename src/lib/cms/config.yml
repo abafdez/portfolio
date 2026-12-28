@@ -40,6 +40,7 @@ i18n:
   locales: [en, es]
   default_locale: en
   omit_default_locale_from_file_path: true
+  omit_default_locale_from_preview_path: true
   # A new entry starts in English only; Spanish is switched on per entry when translated.
   initial_locales: default
 
@@ -112,6 +113,7 @@ collections:
     folder: content/blog/posts
     path: '{{slug}}/{{slug}}'
     slug: '{{year}}-{{month}}-{{day}}-{{title}}'
+    preview_path: '/{{locale}}/blog/{{slug}}'
     format: entry # cms/formats.ts: our own style, then Prettier
     media_folder: /content/blog/posts/{{slug}}
     public_folder: .
@@ -130,12 +132,37 @@ collections:
       - /content/blog/posts/{{slug}}/cover.webp
     fields: [*title, *draft, *date, *tags, *description, *cover, *focus, *reviewed, *body]
 
+  # The same fields as a blog post, in its own section (/homelab). The repo is public, so
+  # a draft is too: no names, addresses or secrets (content/homelab/README.md).
+  - name: homelab
+    label: Homelab
+    label_singular: Post
+    folder: content/homelab
+    path: '{{slug}}/{{slug}}'
+    slug: '{{year}}-{{month}}-{{day}}-{{title}}'
+    preview_path: '/{{locale}}/homelab/{{slug}}'
+    format: entry # cms/formats.ts: our own style, then Prettier
+    media_folder: /content/homelab/{{slug}}
+    public_folder: .
+    i18n: true
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    thumbnail:
+      - /content/homelab/{{slug}}/cover.avif
+      - /content/homelab/{{slug}}/cover.png
+      - /content/homelab/{{slug}}/cover.jpg
+      - /content/homelab/{{slug}}/cover.jpeg
+      - /content/homelab/{{slug}}/cover.webp
+    fields: [*title, *draft, *date, *tags, *description, *cover, *focus, *reviewed, *body]
+
   - name: devlog
     label: Devlog
     label_singular: Entry
     folder: content/bitacora
     path: '{{slug}}/{{slug}}'
     slug: '{{year}}-{{month}}-{{day}}-{{title}}'
+    preview_path: '/{{locale}}/devlog/{{slug}}'
     format: entry # cms/formats.ts: our own style, then Prettier
     media_folder: /content/bitacora/{{slug}}
     public_folder: .
@@ -159,6 +186,7 @@ collections:
     format: list # cms/formats.ts
     create: true
     slug: { template: '{{title.en}}', editable: [create] }
+    preview_path: '/awesome/{{slug}}'
     summary: '{{title.en}}'
     fields:
       - &both
@@ -202,6 +230,7 @@ singletons:
   - name: site
     label: Site settings
     file: content/site.yaml
+    preview_path: '/'
     format: list # cms/formats.ts
     fields:
       - name: name

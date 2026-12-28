@@ -110,21 +110,25 @@
 							aria-label={m.cvMoveUp({ name: name(row) })}
 							disabled={i === 0}
 							onclick={(event) => move(group, row, -1, event.currentTarget.closest('ul')!)}
-							>↑</button
 						>
+							↑
+						</button>
 						<button
 							type="button"
 							aria-label={m.cvMoveDown({ name: name(row) })}
 							disabled={i === rows.length - 1}
-							onclick={(event) => move(group, row, 1, event.currentTarget.closest('ul')!)}>↓</button
+							onclick={(event) => move(group, row, 1, event.currentTarget.closest('ul')!)}
 						>
+							↓
+						</button>
 						{#if 'own' in row}
 							<button
 								type="button"
 								aria-label={m.cvRemove({ name: name(row) })}
 								onclick={(event) => remove(group, row.key, event.currentTarget.closest('ul')!)}
-								>✕</button
 							>
+								✕
+							</button>
 						{/if}
 					</span>
 				</li>
@@ -134,15 +138,15 @@
 			class="add"
 			type="button"
 			onclick={(event) => add(group, event.currentTarget.parentElement!.querySelector('ul')!)}
-			>{m.cvAddSkill()}<span class="visually-hidden">{m.cvAddSkillTo({ group: group.name })}</span
-			></button
 		>
+			{m.cvAddSkill()}<span class="visually-hidden">{m.cvAddSkillTo({ group: group.name })}</span>
+		</button>
 	</details>
 {/each}
 
-<button type="button" onclick={() => edits.reset(profile.id)}
-	>{m.cvReset({ profile: profile.name })}</button
->
+<button type="button" onclick={() => edits.reset(profile.id)}>
+	{m.cvReset({ profile: profile.name })}
+</button>
 
 <style>
 	.note {

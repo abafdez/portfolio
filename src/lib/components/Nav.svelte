@@ -58,6 +58,14 @@
 			color 150ms var(--ease-out-2);
 	}
 
+	/* Tighter pills until there's room: seven links, in Spanish, wrapped to a second row
+	   in the sticky header on laptops. */
+	@media (width < 90rem) {
+		a {
+			padding-inline: var(--size-2);
+		}
+	}
+
 	a:hover {
 		background-color: var(--surface-2);
 		color: var(--text-1);

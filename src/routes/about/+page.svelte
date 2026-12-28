@@ -58,9 +58,9 @@
 {#snippet cv()}
 	<ul class="cv">
 		<li>
-			<a href={linkedin.url} rel="external"
-				><MessageSquare size="1.25rem" aria-hidden="true" />{m.aboutAskLinkedIn()}</a
-			>
+			<a href={linkedin.url} rel="external">
+				<MessageSquare size="1.25rem" aria-hidden="true" />{m.aboutAskLinkedIn()}
+			</a>
 		</li>
 		<li>
 			<a href={github.url} rel="external"><BrandIcon icon={siGithub} size="1.25rem" />GitHub</a>

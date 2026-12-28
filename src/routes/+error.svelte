@@ -9,9 +9,14 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import Seo from '#lib/components/Seo.svelte';
+	import LiveArticle from '#lib/components/LiveArticle.svelte';
+	import LiveAwesome from '#lib/components/LiveAwesome.svelte';
 	import { m, route, text } from '#lib/i18n/index.ts';
-	import { sections } from '#lib/links.ts';
+	import { blogTag, devlogTag, homelabTag, sections } from '#lib/links.ts';
+	import { getLiveEntry } from '#lib/live-preview.svelte.ts';
 	import { variants } from '#lib/projects/not-found/variants.ts';
+
+	const live = $derived(getLiveEntry());
 
 	const missing = $derived(page.status === 404);
 	let index = $state(-1);
@@ -22,42 +27,52 @@
 	});
 </script>
 
-<Seo
-	title={missing ? m.notFoundTitle() : m.errorTitle()}
-	description={missing ? m.notFoundDescription() : m.errorText()}
-	noindex
-/>
+{#if live?.collection === 'posts'}
+	<LiveArticle collection="posts" tagHref={blogTag} section={m.navBlog()} showStatus />
+{:else if live?.collection === 'homelab'}
+	<LiveArticle collection="homelab" tagHref={homelabTag} section={m.navHomelab()} showStatus />
+{:else if live?.collection === 'devlog'}
+	<LiveArticle collection="devlog" tagHref={devlogTag} section={m.devlogTitle()} />
+{:else if live?.collection === 'awesome'}
+	<LiveAwesome />
+{:else}
+	<Seo
+		title={missing ? m.notFoundTitle() : m.errorTitle()}
+		description={missing ? m.notFoundDescription() : m.errorText()}
+		noindex
+	/>
 
-<header class="sheet">
-	<p class="status" aria-hidden="true">{page.status}</p>
-	<h1>{missing ? m.notFoundTitle() : m.errorTitle()}</h1>
-	<p class="intro">{missing ? m.notFoundText() : m.errorText()}</p>
-	{#if missing}
-		<p class="path">{m.notFoundPath()} <code>{page.url.pathname}</code></p>
+	<header class="sheet">
+		<p class="status" aria-hidden="true">{page.status}</p>
+		<h1>{missing ? m.notFoundTitle() : m.errorTitle()}</h1>
+		<p class="intro">{missing ? m.notFoundText() : m.errorText()}</p>
+		{#if missing}
+			<p class="path">{m.notFoundPath()} <code>{page.url.pathname}</code></p>
+		{/if}
+		<nav aria-label={m.notFoundLinks()}>
+			<ul>
+				{#each sections as { href, label } (href)}
+					<li><a href={route(href)}>{label()}</a></li>
+				{/each}
+			</ul>
+		</nav>
+	</header>
+
+	{#if missing && variant}
+		<section aria-labelledby="variant-title">
+			<div class="bar">
+				<h2 id="variant-title">{text(variant.name)}</h2>
+				<button type="button" onclick={() => (index = (index + 1) % variants.length)}>
+					{m.notFoundAnother()}
+				</button>
+			</div>
+			{#key variant.id}
+				{#await variant.load() then { default: Variant }}
+					<Variant />
+				{/await}
+			{/key}
+		</section>
 	{/if}
-	<nav aria-label={m.notFoundLinks()}>
-		<ul>
-			{#each sections as { href, label } (href)}
-				<li><a href={route(href)}>{label()}</a></li>
-			{/each}
-		</ul>
-	</nav>
-</header>
-
-{#if missing && variant}
-	<section aria-labelledby="variant-title">
-		<div class="bar">
-			<h2 id="variant-title">{text(variant.name)}</h2>
-			<button type="button" onclick={() => (index = (index + 1) % variants.length)}>
-				{m.notFoundAnother()}
-			</button>
-		</div>
-		{#key variant.id}
-			{#await variant.load() then { default: Variant }}
-				<Variant />
-			{/await}
-		{/key}
-	</section>
 {/if}
 
 <style>

@@ -20,6 +20,7 @@
 	import Footer from '#lib/components/Footer.svelte';
 	import Blueprint from '#lib/components/Blueprint.svelte';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import { connectLivePreview } from '#lib/live-preview.svelte.ts';
 
 	let { children }: { children: Snippet } = $props();
 
@@ -109,6 +110,8 @@
 	$effect(() => {
 		document.documentElement.lang = languageTags[getLocale()];
 	});
+
+	$effect(() => connectLivePreview());
 </script>
 
 <svelte:head>

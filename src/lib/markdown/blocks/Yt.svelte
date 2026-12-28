@@ -35,8 +35,9 @@
 		{/if}
 		<span class="yt-row">
 			<!-- A play sign (drawn here, not YouTube's logo, which is theirs). -->
-			<svg class="yt-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" /></svg
-			>
+			<svg class="yt-play" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M9 6.5v11l9-5.5z" />
+			</svg>
 			<span class="yt-text">
 				<span class="yt-title">{@render label()}</span>
 				<span class="yt-where">{watchOnYoutube[fileLocale(file)]}</span>

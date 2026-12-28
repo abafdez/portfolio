@@ -23,9 +23,9 @@
 		     "CSS, Daily" (the comma is hidden from sight, not from it). -->
 		<span class="level">
 			<!-- htop-style: [||||||      ], 3 ticks per level out of 12. -->
-			<span class="bar" style:--ticks={skill.level * 3} aria-hidden="true" {@attach fillOnView}
-				>[<span class="track"><span class="fill">||||||||||||</span></span>]</span
-			>
+			<span class="bar" style:--ticks={skill.level * 3} aria-hidden="true" {@attach fillOnView}>
+				[<span class="track"><span class="fill">||||||||||||</span></span>]
+			</span>
 			<span><span class="visually-hidden">, </span>{m.skillLevel({ level: skill.level })}</span>
 		</span>
 	{/if}
@@ -49,9 +49,9 @@
 					<ul>
 						{#each skill.evidence as evidence (evidence.label)}
 							<li>
-								<a href={evidenceHref(evidence)} rel={'url' in evidence ? 'external' : undefined}
-									>{evidence.label}</a
-								>
+								<a href={evidenceHref(evidence)} rel={'url' in evidence ? 'external' : undefined}>
+									{evidence.label}
+								</a>
 							</li>
 						{/each}
 					</ul>

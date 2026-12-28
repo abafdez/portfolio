@@ -25,6 +25,19 @@ Checklists for the things you'll most often add. Each one lists the files to tou
 
 Everything else (callouts, videos, YouTube cards, headings, links) is in `content/blog/posts/README.md`. Devlog entries go in `content/bitacora/` and follow the `bitacora-entry` skill in `.claude/skills/`.
 
+**A homelab post** is the same, in `content/homelab/YYYY-MM-DD-slug/` (no `posts/` folder), on the site at `/homelab`. Read `content/homelab/README.md` first: what must never be in one, drafts included, because the repo is public.
+
+## A content section
+
+A section of markdown posts, like the blog and `/homelab`:
+
+1. `content.ts`: its glob (with `'!/:drafts:'` if it can have drafts), its list, its tags.
+2. `src/routes/<name>/`: copy the blog's routes. `+page.ts` has its own glob of bodies, so a page only downloads its section's list.
+3. `links.ts`: an entry in `sections` and a tag link. `i18n/en.ts` and `es.ts`: its texts.
+4. The lists of content folders: `markdown/media.ts` (images and videos the blocks use), `markdown/yt-thumbnails.ts`, `scripts/content-format.ts`, `content-files.test.ts`, and the sitemap.
+5. The CMS: a collection in `cms/config.yml`, and its name in the list of previews in `cms/main.ts`.
+6. Until its first post is published, its `[slug]` and `tags/[tag]` routes have no pages and a build fails on them: `handleUnseenRoutes` in `vite.config.ts` lets those two through. Delete the exception afterwards.
+
 ## A project or a tool
 
 **A project** (a card on `/projects` and a page at `/projects/<slug>`):

@@ -69,6 +69,11 @@ const posts = import.meta.glob<string>(['/content/blog/posts/*/*.md', '!/:drafts
 	query: '?raw',
 	import: 'default'
 });
+const homelab = import.meta.glob<string>(['/content/homelab/*/*.md', '!/:drafts:'], {
+	eager: true,
+	query: '?raw',
+	import: 'default'
+});
 const log = import.meta.glob<string>('/content/bitacora/*/*.md', {
 	eager: true,
 	query: '?raw',
@@ -277,6 +282,8 @@ export const isTranslated = (entry: { locales: Locale[] }) =>
 	entry.locales.length === locales.length;
 
 export const allPosts = toList<PostMeta>(posts);
+// The homelab section's posts: the same format as the blog's, drafts included.
+export const allHomelab = toList<PostMeta>(homelab);
 export const allLog = toList<LogMeta>(log);
 
 // Every tag a post uses, once, A to Z. The tag pages are made from this list, so in a
@@ -286,6 +293,13 @@ export const postTags = [...new Set(allPosts.flatMap((post) => post.tags ?? []))
 // The posts with a tag, newest first (allPosts is sorted that way).
 export function postsTagged(tag: string): Entry<PostMeta>[] {
 	return allPosts.filter((post) => post.tags?.includes(tag));
+}
+
+// The same for the homelab section (/homelab/tags/[tag]).
+export const homelabTags = [...new Set(allHomelab.flatMap((post) => post.tags ?? []))].sort();
+
+export function homelabTagged(tag: string): Entry<PostMeta>[] {
+	return allHomelab.filter((post) => post.tags?.includes(tag));
 }
 
 // The same for the Devlog: its tags and an entry list per tag (/devlog/tags/[tag]).

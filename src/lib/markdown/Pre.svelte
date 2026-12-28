@@ -55,8 +55,10 @@
 				hidden
 				data-copy
 				data-copied={t.codeCopied()}
-				data-failed={t.codeCopyFailed()}>{t.codeCopy()}</button
+				data-failed={t.codeCopyFailed()}
 			>
+				{t.codeCopy()}
+			</button>
 		</figcaption>
 		{@render children()}
 	</figure>
@@ -72,9 +74,9 @@
 			{:else if result !== undefined}
 				<output>{result}</output>
 			{:else if load}
-				<button type="button" class="demo-run" onclick={async () => (loaded = await load())}
-					>{t.demoRun()}</button
-				>
+				<button type="button" class="demo-run" onclick={async () => (loaded = await load())}>
+					{t.demoRun()}
+				</button>
 			{/if}
 		</div>
 		{@render block()}

@@ -19,6 +19,7 @@ export const en = {
 	navLabel: () => 'Main navigation',
 	navHome: () => 'Home',
 	navBlog: () => 'Blog',
+	navHomelab: () => 'Homelab',
 	navAwesome: () => 'Awesome',
 	navProjects: () => 'Projects',
 	navAbout: () => 'About',
@@ -109,6 +110,14 @@ export const en = {
 	tagAllPosts: () => '← All posts',
 	tagIntro: ({ count }: Count) =>
 		plural('en', count, { one: '1 post with this tag.', other: `${count} posts with this tag.` }),
+
+	// Homelab: the blog's pages with its own texts (the tag and card texts are shared).
+	homelabTitle: () => 'Homelab',
+	homelabDescription: () =>
+		'Building my home network, NAS and servers: what I chose, why, and what broke.',
+	homelabEmpty: () => 'No homelab posts yet. The first ones are on their way.',
+	homelabTagDescription: ({ tag }: { tag: string }) =>
+		`My homelab posts tagged #${tag}, newest first.`,
 
 	// Devlog.
 	devlogTitle: () => 'Devlog',

@@ -2,7 +2,7 @@
 // (src/lib/covergen/). Everything worth keeping is in content/, and git has it:
 //
 //   content/covers.yaml              the posts waiting for a cover, and their scenes
-//   content/blog/posts/<post>/
+//   content/blog/posts/<post>/ and content/homelab/<post>/
 //     cover.avif, cover-neon.webp, cover-detail.webp   what the site shows
 //     cover-original.webp            the chosen draft, every pixel of it (never published)
 //     cover.yaml                     how it was made, its credits and review marks
@@ -27,7 +27,12 @@ import { pick, type Scene } from './scene.ts';
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 export const drafts = path('../../node_modules/.cache/covergen/');
-export const posts = path('../../content/blog/posts/');
+// Where the posts are. A post's name is only used once, in one of them.
+export const sections = {
+	blog: path('../../content/blog/posts/'),
+	homelab: path('../../content/homelab/')
+};
+export type Section = keyof typeof sections;
 const queueFile = path('../../content/covers.yaml');
 
 // Prettier with the repo's options, like scripts/content-format.ts.
@@ -35,17 +40,30 @@ const { plugins: _plugins, overrides: _overrides, ...options } = prettierConfig;
 
 // --- Posts ---
 
+const isPost = (section: Section, slug: string) =>
+	existsSync(`${sections[section]}${slug}/${slug}.md`);
+
+export function sectionOf(slug: string): Section {
+	const found = (Object.keys(sections) as Section[]).find((section) => isPost(section, slug));
+	if (!found) throw new Error(`There's no post "${slug}"`);
+	return found;
+}
+
+const postFolder = (slug: string) => `${sections[sectionOf(slug)]}${slug}/`;
+
 // A post's markdown file, in English or Spanish.
 export const postFile = (slug: string, locale: 'en' | 'es') =>
-	`${posts}${slug}/${slug}${locale === 'es' ? '.es' : ''}.md`;
+	`${postFolder(slug)}${slug}${locale === 'es' ? '.es' : ''}.md`;
 
 export const postSlugs = () =>
-	readdirSync(posts).filter((slug) => existsSync(postFile(slug, 'en')));
+	(Object.keys(sections) as Section[]).flatMap((section) =>
+		readdirSync(sections[section]).filter((slug) => isPost(section, slug))
+	);
 
 export const coverFile = (
 	slug: string,
 	name: 'cover.avif' | 'cover-neon.webp' | 'cover-detail.webp' | 'cover-original.webp'
-) => `${posts}${slug}/${name}`;
+) => `${postFolder(slug)}${name}`;
 
 // A post's file with a new alt text for its cover, as text to write: the same as
 // pnpm content:format would make it, so nothing else in the file changes.
@@ -100,7 +118,7 @@ export type CoverRecord = Scene & {
 	};
 };
 
-const recordFile = (slug: string) => `${posts}${slug}/cover.yaml`;
+const recordFile = (slug: string) => `${postFolder(slug)}cover.yaml`;
 
 export function readRecord(slug: string): CoverRecord | undefined {
 	return existsSync(recordFile(slug)) ? parse(readFileSync(recordFile(slug), 'utf8')) : undefined;

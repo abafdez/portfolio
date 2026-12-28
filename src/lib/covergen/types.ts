@@ -1,5 +1,5 @@
 // What the picker's server (server.ts) and its page (Covergen.svelte) tell each other.
-import type { CoverRecord } from '../../../scripts/covers/library.ts';
+import type { CoverRecord, Section } from '../../../scripts/covers/library.ts';
 import type { Bases, Scene } from '../../../scripts/covers/scene.ts';
 
 export type Draft = {
@@ -14,6 +14,7 @@ export type Draft = {
 export type Post = {
 	slug: string;
 	title: string;
+	section: Section;
 	scene?: Scene;
 	drafts: Draft[];
 	// On the list of covers to make (content/covers.yaml), and why, if it says.

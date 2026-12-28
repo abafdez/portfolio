@@ -117,9 +117,9 @@
 			<button type="button" onclick={(e) => e.currentTarget.closest('dialog')?.close()}>
 				Cancel
 			</button>
-			<button class="main" disabled={saving || writing}
-				>{saving ? 'Saving…' : draft ? 'Use this cover' : 'Save as reviewed'}</button
-			>
+			<button class="main" disabled={saving || writing}>
+				{saving ? 'Saving…' : draft ? 'Use this cover' : 'Save as reviewed'}
+			</button>
 		</div>
 	</form>
 </dialog>

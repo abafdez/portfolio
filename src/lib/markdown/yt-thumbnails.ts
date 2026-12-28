@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { readArgs, youtubeId } from '../blocks.ts';
 
-const sections = ['content/blog/posts', 'content/bitacora'];
+const sections = ['content/blog/posts', 'content/homelab', 'content/bitacora'];
 // A ::yt line: its label, then its arguments.
 const ytLine = /^::yt(?:\[(?:\\.|[^\]\\])*\])?\((.*)\)\s*$/gm;
 // A fenced code block, which may show a ::yt as a sample (3 backticks or more, closed by

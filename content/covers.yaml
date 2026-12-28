@@ -2,4 +2,135 @@
 # pnpm covers read and write it, so comments you add won't last: use "reason".
 # A post leaves the list when you choose its cover, and its scene goes to its cover.yaml.
 
-{}
+2026-11-22-moving-routing-to-opnsense:
+  top: ONE BOX
+  bottom: ALL THE ROUTING
+  scene: >-
+    The machine is a home routing desk, with its parts read from left to right. First, a plain
+    wall panel has one thick incoming cable. Second, a small, solid metal box with a row of
+    cable sockets has one single large glowing {detail} power button on its front. Third, a
+    long, flat switch has many short cables plugged into it. Fourth, a round, flat wireless
+    access point stands on a short post. Fifth, a small screen, a telephone and a printer stand
+    close together.
+2026-11-23-a-wildcard-certificate-with-nothing-exposed:
+  top: ONE CERTIFICATE
+  bottom: NO OPEN PORTS
+  scene: >-
+    The machine is a certificate sealing machine, with its parts read from left to right. First,
+    a tray holds a stack of blank paper certificates. Second, a heavy press puts one single
+    large glowing {detail} round seal on a certificate. Third, a thick metal door is completely
+    closed and locked. Fourth, a tall branching frame of thin metal tubes has small round tags
+    on only one of its branches. Fifth, three small closed boxes stand in a row.
+2026-11-23-an-os-for-the-nas:
+  top: COPY THE DISK
+  bottom: THEN REPLACE IT
+  scene: >-
+    The machine is a disk copying bench, with its parts read from left to right. First, a large
+    hard drive lies open in a metal cradle. Second, a precise scanning arm hangs above its round
+    platter. Third, a thick cable leads into a heavy press with two metal plates. Fourth, one
+    single small glowing {detail} cube stands on a large round platform. Fifth, a storage box
+    has four open drive bays.
+2026-11-23-what-doesnt-belong-on-a-firewall:
+  top: A FIREWALL
+  bottom: KEPT SIMPLE
+  scene: >-
+    The machine is a parts sorting machine, with its parts read from left to right. First, a
+    deep tray holds many different small electronic modules. Second, a robot arm lifts one
+    module out of the tray. Third, a tall, strong metal shield stands behind a small box with
+    one single large glowing {detail} module in its only slot. Fourth, a short conveyor belt
+    carries the other modules away. Fifth, a wide server rack is full of different modules.
+2026-11-24-a-file-server-in-an-unprivileged-container:
+  top: A FILE SERVER
+  bottom: WITH LESS POWER
+  scene: >-
+    The machine is a key matching machine, with its parts read from left to right. First, a
+    small rack holds a row of plain metal keys. Second, two round metal dials stand side by side
+    and are joined by a chain. Third, one single large glowing {detail} key stands upright in a
+    clamp. Fourth, a sealed, clear glass box holds a small filing cabinet. Fifth, three separate
+    document drawers stand next to each other.
+2026-11-24-a-zfs-pool-for-a-family-nas:
+  top: THREE DISKS
+  bottom: ONE ZFS POOL
+  scene: >-
+    The machine is a storage tank machine, with its parts read from left to right. First, three
+    identical thick hard drives stand upright in a metal frame. Second, three pipes from the
+    drives join into one thick pipe. Third, one single large glowing {detail} valve wheel is
+    fixed to the thick pipe. Fourth, a wide, clear glass tank is divided into separate
+    compartments of different sizes. Fifth, a cabinet has four closed document drawers.
+2026-11-24-where-each-service-lives:
+  top: EVERY SERVICE
+  bottom: IN ITS PLACE
+  scene: >-
+    The machine is a service sorting line, with its parts read from left to right. First, a tray
+    holds a row of plain metal cubes. Second, a conveyor belt leads to a round turntable with
+    three tracks. Third, one single large glowing {detail} cube stands in the middle of the
+    turntable. Fourth, a small, flat network box with cable sockets stands at the end of one
+    track. Fifth, a wide storage box full of hard drives stands at the end of another track.
+    Sixth, a small, compact computer stands at the end of the last track.
+2026-11-25-choosing-three-crowdsec-blocklists:
+  top: THREE LISTS
+  bottom: THREE THREATS
+  scene: >-
+    The machine is a filtering machine, with its parts read from left to right. First, a large
+    hopper is full of small mixed metal shapes. Second, a metal sieve has only round holes.
+    Third, a metal sieve has only square holes. Fourth, a metal sieve has only long, narrow
+    slots. Fifth, one single large glowing {detail} ball is locked in a small metal cage. Sixth,
+    a tray holds a few neat, identical white balls.
+2026-11-25-debugging-firewall-rules:
+  top: FIREWALL RULES
+  bottom: FOUR CHECKS
+  scene: >-
+    The machine is a testing bench with four checks, with its parts read from left to right.
+    First, a panel has two separate rows of cable sockets, and one single large glowing {detail}
+    test plug is in one of them. Second, a large round stopwatch with a white dial stands on a
+    post. Third, a lever and a heavy press hold a blank metal card. Fourth, a metal frame with a
+    small square window slides over a metal grid. Fifth, a flat display shows a simple wavy
+    line.
+2026-11-25-proxmox-on-a-mini-pc:
+  top: A MINI PC
+  bottom: WITHOUT ZFS
+  scene: >-
+    The machine is a computer test bench, with its parts read from left to right. First, a
+    small, compact computer is open and shows its circuit board. Second, one single large
+    glowing {detail} storage drive is held above it by a robot arm. Third, a balance scale has
+    two level plates with one metal block on each. Fourth, a panel has one small cable socket
+    and one much larger cable socket. Fifth, a thick cable leads to a tall backup cabinet with a
+    closed door.
+2026-11-25-zfs-snapshots-as-previous-versions:
+  top: BACK IN TIME
+  bottom: WITH SNAPSHOTS
+  scene: >-
+    The machine is a document time machine, with its parts read from left to right. First, a
+    camera on a jointed arm points down at one sheet of white paper. Second, a round carousel
+    holds a ring of thin, clear glass plates. Third, a robot arm lifts one single large glowing
+    {detail} plate out of the carousel. Fourth, a large round clock has a blank white dial and
+    two hands. Fifth, a wide display shows one simple document.
+2026-11-26-more-containers-than-cores:
+  top: MORE CONTAINERS
+  bottom: THAN CORES
+  scene: >-
+    The machine is a processing plant, with its parts read from left to right. First, ten small,
+    identical metal containers stand in two neat rows. Second, thin pipes from the containers
+    join into one thick pipe. Third, one single large glowing {detail} valve wheel is fixed to
+    the thick pipe. Fourth, a large square computer chip has eight clear glass blocks on top of
+    it. Fifth, a tall pressure gauge has a round white dial.
+2026-11-26-one-backup-server-for-two-proxmox-hosts:
+  top: ONE BACKUP
+  bottom: TWO SERVERS
+  scene: >-
+    The machine is a backup vault, with its parts read from left to right. First, two separate
+    computer towers stand side by side. Second, a separate thick cable from each tower goes
+    through its own small metal gate. Third, a heavy round vault door has one single large
+    glowing {detail} wheel handle. Fourth, open shelves inside the vault are divided into two
+    separate halves full of metal blocks. Fifth, a small press flattens old metal blocks into a
+    tray.
+2026-11-29-a-code-sample-that-named-my-drafts:
+  top: A CODE SAMPLE
+  bottom: NAMED MY DRAFTS
+  scene: >-
+    The machine is a document checking machine, with its parts read from left to right. First, a
+    tall sheet of white paper with simple grey bars stands on an easel. Second, a robot arm
+    holds a small metal stamp. Third, one single large glowing {detail} strip of paper is fixed
+    across a second white sheet. Fourth, a large round magnifying lens stands on a jointed
+    stand. Fifth, a closed metal drawer has a big padlock and a few folders behind its glass
+    front.

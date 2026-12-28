@@ -20,6 +20,7 @@ function setUp(CMS: typeof import('@sveltia/cms')) {
 	// by the yaml package and the `fields:` key that holds them can go: Sveltia would warn
 	// that it doesn't know it.
 	const { fields: _anchors, ...config } = parse(source, { merge: true }) as Record<string, unknown>;
+	if (import.meta.env.DEV) config.site_url = location.origin;
 
 	// How files are read and written: content-files.ts + Prettier.
 	for (const [name, { extension, ...format }] of Object.entries(formats)) {
@@ -36,11 +37,11 @@ function setUp(CMS: typeof import('@sveltia/cms')) {
 	// A Lucide icon, picked from a grid of the real icons (IconPicker.svelte).
 	CMS.registerFieldType('lucide', iconControl(React) as never);
 
-	// The preview pane: posts and Devlog entries drawn with the site's own markdown components
+	// The preview pane: posts (blog and homelab) and Devlog entries drawn with the site's own markdown components
 	// and CSS (preview.ts); the Awesome list, in dev, its page as last saved (hosted, Sveltia's
 	// own preview).
 	CMS.registerPreviewStyle(previewStyles, { raw: true });
-	for (const name of ['posts', 'devlog']) {
+	for (const name of ['posts', 'homelab', 'devlog']) {
 		CMS.registerPreviewTemplate(name, articlePreview(React) as never);
 	}
 	if (import.meta.env.DEV) {
