@@ -26,6 +26,8 @@
 		tagHref?: (tag: string) => ResolvedPathname;
 		// A post's cover image (covers.ts) and its alt text, the frontmatter's cover:.
 		coverImage?: Picture;
+		// An unsaved cover uploaded in CMS live preview (blob: URL).
+		coverSrc?: string;
 		light?: Light;
 		cover?: string;
 		// The text's language and whether a translation has been read (see TeaserCard).
@@ -43,6 +45,7 @@
 		status,
 		tagHref,
 		coverImage,
+		coverSrc,
 		light,
 		cover,
 		locale,
@@ -58,7 +61,7 @@
 <!-- data-morph-*: where a card's parts land when it opens this page (morph.ts).
      data-pagefind-ignore: the date and reading time stay out of search (search.ts). -->
 <header data-morph-page>
-	<div data-morph="meta" data-pagefind-ignore>
+	<div data-morph="meta" data-pagefind-ignore data-key-path="date">
 		<time datetime={date}>{date}</time>
 		{#if minutes}
 			<span class="minutes">· {m.minutesRead({ minutes })}</span>
@@ -71,17 +74,25 @@
 		{/if}
 		<TranslationStatus {locale} {reviewed} />
 	</div>
-	<h1 {lang} data-morph="title">{title}</h1>
+	<h1 {lang} data-morph="title" data-key-path="title">{title}</h1>
 	{#if description}
-		<p class="description" {lang} data-morph="description">{description}</p>
+		<p class="description" {lang} data-morph="description" data-key-path="description">
+			{description}
+		</p>
 	{/if}
 	{#if tags?.length}
-		<div data-morph="tags"><TagList {tags} {tagHref} /></div>
+		<div data-morph="tags" data-key-path="tags"><TagList {tags} {tagHref} /></div>
 	{/if}
-	{#if coverImage}
+	{#if coverSrc}
+		<div class="picture" data-morph="picture" data-key-path="cover">
+			<ThemedCover {light}>
+				<img class="cover" src={coverSrc} alt={cover ?? ''} {lang} />
+			</ThemedCover>
+		</div>
+	{:else if coverImage}
 		<!-- Usually the biggest thing on the page (its LCP): fetchpriority high, never
 		     lazy. sizes: the reading column (80ch, about 740px) or the screen's width. -->
-		<div class="picture" data-morph="picture">
+		<div class="picture" data-morph="picture" data-key-path="cover">
 			<ThemedCover {light}>
 				<enhanced:img
 					class="cover"

@@ -20,6 +20,7 @@ function setUp(CMS: typeof import('@sveltia/cms')) {
 	// by the yaml package and the `fields:` key that holds them can go: Sveltia would warn
 	// that it doesn't know it.
 	const { fields: _anchors, ...config } = parse(source, { merge: true }) as Record<string, unknown>;
+	if (import.meta.env.DEV) config.site_url = location.origin;
 
 	// How files are read and written: content-files.ts + Prettier.
 	for (const [name, { extension, ...format }] of Object.entries(formats)) {
