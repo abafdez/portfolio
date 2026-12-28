@@ -19,6 +19,9 @@ backend:
 # The live site, for the CMS's "view on site" links.
 site_url: https://abafdez.github.io/portfolio
 
+editor:
+  live_preview: true
+
 # Signed in with GitHub, every change goes through a pull request: saving commits to a
 # cms/<collection>/<slug> branch, Publish merges it, and CI builds the pull request
 # first. Two stages (no "In review": GitHub doesn't let you approve your own pull

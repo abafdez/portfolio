@@ -127,17 +127,37 @@ export function connectLivePreview(): () => void {
 
 	const onClick = (event: MouseEvent) => {
 		const target = event.target as Element | null;
-		if (!target || target.closest('a, button, summary, input, select, textarea')) return;
+		if (!target) return;
+		const link = target.closest('a, area');
+		if (link) {
+			const href = link.getAttribute('href') ?? '';
+			if (!href.startsWith('#')) event.preventDefault();
+			return;
+		}
+		if (target.closest('button, summary, input, select, textarea')) return;
 		const keyEl = target.closest('[data-key-path]');
 		const keyPath = keyEl?.getAttribute('data-key-path');
 		if (keyPath) channel.port1.postMessage({ type: 'sveltia-cms:focus', keyPath });
 	};
 
-	document.addEventListener('click', onClick);
+	const onAuxClick = (event: MouseEvent) => {
+		const target = event.target as Element | null;
+		if (target?.closest('a, area')) event.preventDefault();
+	};
+
+	const onSubmit = (event: SubmitEvent) => {
+		event.preventDefault();
+	};
+
+	document.addEventListener('click', onClick, true);
+	document.addEventListener('auxclick', onAuxClick, true);
+	document.addEventListener('submit', onSubmit, true);
 	window.parent.postMessage({ type: 'sveltia-cms:ready', version: 1 }, '*', [channel.port2]);
 
 	return () => {
-		document.removeEventListener('click', onClick);
+		document.removeEventListener('click', onClick, true);
+		document.removeEventListener('auxclick', onAuxClick, true);
+		document.removeEventListener('submit', onSubmit, true);
 		channel.port1.close();
 		revokeActive();
 		entry = undefined;
