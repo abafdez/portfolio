@@ -11,6 +11,6 @@
 	const parts = $derived(splitKeys(keys));
 </script>
 
-<kbd class="keys"
-	>{#each parts as key, index (index)}{#if index > 0}+{/if}<kbd>{key}</kbd>{/each}</kbd
->
+<kbd class="keys">
+	{#each parts as key, index (index)}{#if index > 0}+{/if}<kbd>{key}</kbd>{/each}
+</kbd>

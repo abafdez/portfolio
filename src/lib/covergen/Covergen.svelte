@@ -278,8 +278,9 @@
 					<h3>
 						{#if draft}
 							Draft {draft.seed}
-							{#if draft.outdated}<span class="badge">made before the scene or style changed</span
-								>{/if}
+							{#if draft.outdated}<span class="badge">
+									made before the scene or style changed
+								</span>{/if}
 							<small>{draft.steps} steps{draft.layout ? ', from the layout' : ''}</small>
 						{:else}
 							No drafts yet

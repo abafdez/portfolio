@@ -49,9 +49,9 @@
 		<ul class="stats">
 			{#each stats as { value, plus, label } (label)}
 				<li>
-					<span class="number" aria-hidden="true"
-						>{Math.round(value * progress)}{plus ? '+' : ''}</span
-					>
+					<span class="number" aria-hidden="true">
+						{Math.round(value * progress)}{plus ? '+' : ''}
+					</span>
 					<span class="visually-hidden">{value}{plus ? '+' : ''}</span>
 					<span class="label">{label()}</span>
 				</li>

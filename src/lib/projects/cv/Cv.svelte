@@ -231,11 +231,11 @@
 				     tells a screen reader. -->
 					<div class="field">
 						<label>
-							<span
-								>{input.label()}{#if input.required}<span class="required" aria-hidden="true"
-										>*</span
-									>{/if}</span
-							>
+							<span>
+								{input.label()}{#if input.required}<span class="required" aria-hidden="true">
+										*
+									</span>{/if}
+							</span>
 							<input
 								name={input.name}
 								type={input.type ?? 'text'}

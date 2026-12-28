@@ -69,15 +69,9 @@
 	{/if}
 
 	<div class="options">
-		<label
-			>Drafts for each post <input
-				type="number"
-				min="1"
-				max="20"
-				required
-				bind:value={seeds}
-			/></label
-		>
+		<label>
+			Drafts for each post <input type="number" min="1" max="20" required bind:value={seeds} />
+		</label>
 		<label>
 			Seeds
 			<select bind:value={seedMode}>
@@ -87,9 +81,9 @@
 			</select>
 		</label>
 		{#if seedMode === 'from'}
-			<label
-				>First seed <input type="number" min="1" max="999999" required bind:value={first} /></label
-			>
+			<label>
+				First seed <input type="number" min="1" max="999999" required bind:value={first} />
+			</label>
 		{/if}
 		<label>Steps <input type="number" min="1" max="50" required bind:value={steps} /></label>
 	</div>

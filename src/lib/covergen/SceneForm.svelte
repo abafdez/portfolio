@@ -80,22 +80,22 @@
 		</p>
 		<button type="button" onclick={editAll}>Edit the whole scene</button>
 	{:else}
-		<label
-			>Scene <textarea
+		<label>
+			Scene <textarea
 				rows="7"
 				required
 				placeholder="The machine is a …, read from left to right. First, … Second, one single glowing {'{detail}'} …"
-				bind:value={values.scene}></textarea></label
-		>
+				bind:value={values.scene}></textarea>
+		</label>
 		<p class="hint">
 			5 or 6 parts. Write <code>{'{detail}'}</code> where the one bright object first appears.
 		</p>
 	{/if}
 	<button disabled={!changed || saving}>Save to the list</button>
-	{#if changed}<span class="hint"
-			>Not saved yet. New drafts use the saved text. Saving puts the post on the list of covers to
-			make.</span
-		>{/if}
+	{#if changed}<span class="hint">
+			Not saved yet. New drafts use the saved text. Saving puts the post on the list of covers to
+			make.
+		</span>{/if}
 </form>
 
 <style>
